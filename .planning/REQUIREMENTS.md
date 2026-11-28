@@ -17,10 +17,10 @@ Scoped strictly to **Phase 0** and **Phase 1** per `MASTER_SPEC.md` PART 24.
 
 ## Phase 1: Design System, App Shell & Empty-State Dashboard
 
-- [ ] **P1-01 (Task 6 — Professional Design System):** Create restrained, enterprise-grade design tokens (typography, neutral/slate palette, semantic status colors, spacing, tabular numerals `tabular-nums`, borders) and core UI primitives (`packages/ui` and/or `apps/web/src/styles/`) following PART 20 rules (no neon gradients, no glassmorphism, no random emojis, no fake metrics).
-- [ ] **P1-02 (Task 7 — Application Shell & Navigation):** Build the main LedgerX desktop-first responsive application shell (`AppShell`, structured sidebar navigation grouping the LedgerX ecosystem modules with clear status/availability indicators, top header bar with entity/period context placeholder, and React Router routes).
-- [ ] **P1-03 (Task 8 — Empty-State Dashboard):** Build the initial Home Dashboard (`/`) with clearly identified, honest empty states (no fabricated KPIs, no fake charts, no mock balances), guiding the user on what is not yet configured (Organisation/Entity setup, Chart of Accounts, Journal Entries — deferred to Phase 2+).
-- [ ] **P1-04 (Task 10 — Initial Build, Type Checks & Tests):** Verify workspace-wide `typecheck`, `build` (`apps/web`, `apps/api`, `packages/*`), and automated unit tests (`packages/accounting-core`, `apps/web`, `apps/api`), reporting actual command outputs with zero fabricated results.
+- [x] **P1-01 (Task 6 — Professional Design System):** Create restrained, enterprise-grade design tokens (typography, neutral/slate palette, semantic status colors, spacing, tabular numerals `tabular-nums`, borders) and core UI primitives (`packages/ui` and/or `apps/web/src/styles/`) following PART 20 rules (no neon gradients, no glassmorphism, no random emojis, no fake metrics).
+- [x] **P1-02 (Task 7 — Application Shell & Navigation):** Build the main LedgerX desktop-first responsive application shell (`AppShell`, structured sidebar navigation grouping the LedgerX ecosystem modules with clear status/availability indicators, top header bar with entity/period context placeholder, and React Router routes).
+- [x] **P1-03 (Task 8 — Empty-State Dashboard):** Build the initial Home Dashboard (`/`) with clearly identified, honest empty states (no fabricated KPIs, no fake charts, no mock balances), guiding the user on what is not yet configured (Organisation/Entity setup, Chart of Accounts, Journal Entries — deferred to Phase 2+).
+- [x] **P1-04 (Task 10 — Initial Build, Type Checks & Tests):** Verify workspace-wide `typecheck`, `build` (`apps/web`, `apps/api`, `packages/*`), and automated unit tests (`packages/accounting-core`, `apps/web`, `apps/api`), reporting actual command outputs with zero fabricated results.
 
 ## Out of Scope (Deferred to Future Milestones)
 - Phase 2: Authentication, organisations, and entities
