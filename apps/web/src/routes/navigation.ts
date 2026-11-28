@@ -1,0 +1,177 @@
+export interface NavItem {
+  id: string;
+  label: string;
+  path: string;
+  phase: string;
+  implemented: boolean;
+  description: string;
+}
+
+export interface NavGroup {
+  id: string;
+  label: string;
+  items: readonly NavItem[];
+}
+
+export const NAVIGATION_GROUPS: readonly NavGroup[] = [
+  {
+    id: 'overview',
+    label: 'Overview',
+    items: [
+      {
+        id: 'dashboard',
+        label: 'Home Dashboard',
+        path: '/',
+        phase: 'Phase 1',
+        implemented: true,
+        description: 'System overview and accounting workspace readiness.',
+      },
+      {
+        id: 'workspace',
+        label: 'Workspace',
+        path: '/workspace',
+        phase: 'Phase 1',
+        implemented: true,
+        description: 'Entity, fiscal period, and module readiness overview.',
+      },
+    ],
+  },
+  {
+    id: 'accounting',
+    label: 'Accounting Engine',
+    items: [
+      {
+        id: 'chart-of-accounts',
+        label: 'Chart of Accounts',
+        path: '/modules/chart-of-accounts',
+        phase: 'Phase 4',
+        implemented: false,
+        description: 'Hierarchical Assets, Liabilities, Equity, Income, and Expense accounts.',
+      },
+      {
+        id: 'journal-entries',
+        label: 'Journal Entries',
+        path: '/modules/journal-entries',
+        phase: 'Phase 4',
+        implemented: false,
+        description: 'Double-entry journal creation, approvals, and reversals.',
+      },
+      {
+        id: 'vouchers',
+        label: 'Voucher Management',
+        path: '/modules/vouchers',
+        phase: 'Phase 4',
+        implemented: false,
+        description: 'Sales, Purchase, Receipt, Payment, Contra, and Adjustment vouchers.',
+      },
+      {
+        id: 'general-ledger',
+        label: 'General Ledger',
+        path: '/modules/general-ledger',
+        phase: 'Phase 5',
+        implemented: false,
+        description: 'Account-level running balances and voucher drill-down.',
+      },
+      {
+        id: 'trial-balance',
+        label: 'Trial Balance',
+        path: '/modules/trial-balance',
+        phase: 'Phase 5',
+        implemented: false,
+        description: 'Unadjusted, adjusted, and post-closing trial balances.',
+      },
+    ],
+  },
+  {
+    id: 'reporting',
+    label: 'Financial Reporting',
+    items: [
+      {
+        id: 'financial-statements',
+        label: 'Statement Studio',
+        path: '/modules/financial-statements',
+        phase: 'Phase 7',
+        implemented: false,
+        description: 'Balance Sheet, Profit & Loss, OCI, Equity, and Cash Flow.',
+      },
+      {
+        id: 'standards',
+        label: 'Standards Intelligence',
+        path: '/modules/standards',
+        phase: 'Phase 9',
+        implemented: false,
+        description: 'IFRS, Ind AS, US GAAP, and accounting policy mapping.',
+      },
+      {
+        id: 'schedule-iii',
+        label: 'Schedule III & IFRS 18',
+        path: '/modules/schedule-iii',
+        phase: 'Phase 10',
+        implemented: false,
+        description: 'Division I/II/III statutory formats and IFRS 18 presentation.',
+      },
+    ],
+  },
+  {
+    id: 'assurance',
+    label: 'Assurance & Tax',
+    items: [
+      {
+        id: 'audit',
+        label: 'Audit & Assurance',
+        path: '/modules/audit',
+        phase: 'Phase 13',
+        implemented: false,
+        description: 'Immutable audit trail, working papers, and CARO checks.',
+      },
+      {
+        id: 'taxation',
+        label: 'Taxation',
+        path: '/modules/taxation',
+        phase: 'Phase 14',
+        implemented: false,
+        description: 'GST, Income Tax, TDS/TCS, and Deferred Tax.',
+      },
+    ],
+  },
+  {
+    id: 'intelligence',
+    label: 'Analysis & Academy',
+    items: [
+      {
+        id: 'analysis',
+        label: 'Financial Analysis',
+        path: '/modules/analysis',
+        phase: 'Phase 15',
+        implemented: false,
+        description: 'Ratio analysis, cost accounting, and budgeting.',
+      },
+      {
+        id: 'learning',
+        label: 'Commerce Academy',
+        path: '/modules/learning',
+        phase: 'Phase 17',
+        implemented: false,
+        description: 'CA, ACCA, CMA, and CPA structured learning tracks.',
+      },
+    ],
+  },
+  {
+    id: 'system',
+    label: 'System',
+    items: [
+      {
+        id: 'administration',
+        label: 'Administration',
+        path: '/modules/administration',
+        phase: 'Phase 2',
+        implemented: false,
+        description: 'Organisations, entities, users, roles, and fiscal periods.',
+      },
+    ],
+  },
+];
+
+export const ALL_NAV_ITEMS: readonly NavItem[] = NAVIGATION_GROUPS.flatMap(
+  (group) => group.items,
+);
