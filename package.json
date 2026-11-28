@@ -10,8 +10,10 @@
   "scripts": {
     "dev:web": "npm --workspace=@ledgerx/web run dev",
     "dev:api": "npm --workspace=@ledgerx/api run start:dev",
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:packages": "npm run build --workspace=@ledgerx/shared --workspace=@ledgerx/validation --workspace=@ledgerx/accounting-core --workspace=@ledgerx/standards-core --workspace=@ledgerx/reporting-core --if-present",
+    "build": "npm run build:packages && npm run build --workspace=@ledgerx/api --workspace=@ledgerx/web",
+    "typecheck:packages": "npm run typecheck --workspace=@ledgerx/shared --workspace=@ledgerx/validation --workspace=@ledgerx/accounting-core --workspace=@ledgerx/standards-core --workspace=@ledgerx/reporting-core --workspace=@ledgerx/ui --if-present",
+    "typecheck": "npm run typecheck:packages && npm run typecheck --workspace=@ledgerx/api --workspace=@ledgerx/web",
     "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {
