@@ -1,0 +1,15 @@
+{
+  "mode": "interactive",
+  "granularity": "standard",
+  "parallelization": true,
+  "commit_docs": false,
+  "workflow": {
+    "research": false,
+    "plan_check": true,
+    "verifier": true
+  },
+  "milestone": {
+    "name": "Milestone 1: Phase 0 & Phase 1 (PART 24 Tasks 1-10)",
+    "strict_phase_gating": true
+  }
+}
