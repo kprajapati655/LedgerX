@@ -1,0 +1,20 @@
+{
+  "name": "ledgerx",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LedgerX — Global Accounting, Finance, Commerce, Compliance, Audit and Professional Learning Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@ledgerx/web run dev",
+    "dev:api": "npm --workspace=@ledgerx/api run start:dev",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
