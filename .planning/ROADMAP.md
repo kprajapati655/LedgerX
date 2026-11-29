@@ -7,6 +7,7 @@
 
 - [x] **Phase 0: Project Foundation, Documentation & Architecture** (PART 24 Tasks 1, 2, 3, 4, 5, 9)
 - [x] **Phase 1: Design System, Application Shell & Empty-State Dashboard** (PART 24 Tasks 6, 7, 8, 10)
+- [x] **Phase 2: Authentication, Organisations & Entities** (Milestone 2 — Validated)
 
 ---
 

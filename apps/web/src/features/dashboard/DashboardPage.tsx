@@ -1,5 +1,8 @@
 import { BookOpen, Building2, FileSpreadsheet, Scale } from 'lucide-react';
-import { Badge, EmptyState, PageHeader, Panel } from '@ledgerx/ui';
+import { Link } from 'react-router-dom';
+import { Badge, Button, EmptyState, PageHeader, Panel } from '@ledgerx/ui';
+import { useAuth } from '../../hooks/useAuth';
+import { useTenantContext } from '../../hooks/useTenantContext';
 
 interface ReadinessSlot {
   id: string;
@@ -8,37 +11,6 @@ interface ReadinessSlot {
   phase: string;
   detail: string;
 }
-
-const READINESS_SLOTS: readonly ReadinessSlot[] = [
-  {
-    id: 'organisation',
-    label: 'Organisation & Entity',
-    status: 'Not Configured',
-    phase: 'Phase 2',
-    detail: 'No legal entity or fiscal year created yet.',
-  },
-  {
-    id: 'coa',
-    label: 'Chart of Accounts',
-    status: 'Empty',
-    phase: 'Phase 4',
-    detail: 'Account hierarchy and opening balances pending.',
-  },
-  {
-    id: 'journals',
-    label: 'Journals & Ledger',
-    status: 'Empty',
-    phase: 'Phases 4–5',
-    detail: 'No posted vouchers or general ledger entries.',
-  },
-  {
-    id: 'statements',
-    label: 'Financial Statements',
-    status: 'Unavailable',
-    phase: 'Phase 7',
-    detail: 'Requires balanced trial balance and mappings.',
-  },
-];
 
 const PIPELINE_STAGES: readonly string[] = [
   'Source Document',
@@ -56,18 +28,66 @@ const PIPELINE_STAGES: readonly string[] = [
 ];
 
 export function DashboardPage() {
+  const { isAuthenticated } = useAuth();
+  const { activeOrganisation, activeEntity, activePeriod } = useTenantContext();
+
+  const orgConfigured = Boolean(activeOrganisation && activeEntity);
+
+  const readinessSlots: readonly ReadinessSlot[] = [
+    {
+      id: 'organisation',
+      label: 'Organisation & Entity',
+      status: orgConfigured
+        ? `${activeEntity!.code} (${activeEntity!.accountingFramework})`
+        : isAuthenticated
+          ? 'Setup Required'
+          : 'Not Configured',
+      phase: 'Phase 2',
+      detail: orgConfigured
+        ? `${activeOrganisation!.name} · ${activeEntity!.baseCurrency}${
+            activePeriod ? ` · ${activePeriod.label}` : ''
+          }`
+        : 'No legal entity or fiscal year created yet.',
+    },
+    {
+      id: 'coa',
+      label: 'Chart of Accounts',
+      status: 'Empty',
+      phase: 'Phase 4',
+      detail: 'Account hierarchy and opening balances pending.',
+    },
+    {
+      id: 'journals',
+      label: 'Journals & Ledger',
+      status: 'Empty',
+      phase: 'Phases 4–5',
+      detail: 'No posted vouchers or general ledger entries.',
+    },
+    {
+      id: 'statements',
+      label: 'Financial Statements',
+      status: 'Unavailable',
+      phase: 'Phase 7',
+      detail: 'Requires balanced trial balance and mappings.',
+    },
+  ];
+
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow="Overview"
         title="Home Dashboard"
         description="System overview, entity configuration status, and accounting pipeline readiness."
-        actions={<Badge tone="active">Phase 1 · Shell Ready</Badge>}
+        actions={
+          <Badge tone={orgConfigured ? 'success' : 'active'}>
+            {orgConfigured ? 'Phase 2 · Entity Active' : 'Phase 2 · Auth & Org Ready'}
+          </Badge>
+        }
       />
 
       <section aria-label="Workspace readiness status">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {READINESS_SLOTS.map((slot) => (
+          {readinessSlots.map((slot) => (
             <div
               key={slot.id}
               className="rounded-md border border-slate-200 bg-white p-4"
@@ -76,7 +96,9 @@ export function DashboardPage() {
                 <span className="text-xs font-medium text-slate-500">
                   {slot.label}
                 </span>
-                <Badge tone="planned">{slot.phase}</Badge>
+                <Badge tone={slot.id === 'organisation' && orgConfigured ? 'success' : 'planned'}>
+                  {slot.phase}
+                </Badge>
               </div>
               <p className="mt-2 text-base font-semibold tracking-tight text-slate-900">
                 {slot.status}
@@ -87,17 +109,26 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <Panel
-        title="Accounting Workspace Empty State"
-        description="No organisation, chart of accounts, or transaction data has been created yet."
-      >
-        <EmptyState
-          icon={<Building2 className="h-4 w-4" />}
-          title="No active organisation or accounting ledger"
-          prerequisite="Next: Phase 2 — Authentication, Organisations & Entities"
-          description="LedgerX strictly separates platform foundation from live accounting data. Organisation profiles, fiscal periods, Chart of Accounts, and double-entry voucher posting will become active as Phases 2 through 5 are implemented."
-        />
-      </Panel>
+      {!orgConfigured && (
+        <Panel
+          title="Accounting Workspace Empty State"
+          description="No organisation, chart of accounts, or transaction data has been created yet."
+        >
+          <EmptyState
+            icon={<Building2 className="h-4 w-4" />}
+            title="No active organisation or accounting ledger"
+            prerequisite="Phase 2 — Authentication, Organisations & Entities"
+            description="Sign in and configure your organisation, legal entity, and financial year in Administration. Chart of Accounts and double-entry voucher posting will become active in Phases 3–5."
+            action={
+              <Link to={isAuthenticated ? '/modules/administration' : '/login'}>
+                <Button variant="primary" size="sm">
+                  {isAuthenticated ? 'Configure Organisation & Entity' : 'Sign in to Configure'}
+                </Button>
+              </Link>
+            }
+          />
+        </Panel>
+      )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel

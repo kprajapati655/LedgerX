@@ -165,7 +165,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Administration',
         path: '/modules/administration',
         phase: 'Phase 2',
-        implemented: false,
+        implemented: true,
         description: 'Organisations, entities, users, roles, and fiscal periods.',
       },
     ],

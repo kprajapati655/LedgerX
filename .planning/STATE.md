@@ -1,22 +1,21 @@
 # Project State — LedgerX
 
 ## Current Position
-- **Milestone:** Milestone 1 — Phase 0 & Phase 1 (`MASTER_SPEC.md` PART 24, Tasks 1–10)
-- **Phase:** Milestone 1 Complete (Phase 0 & Phase 1 Validated)
-- **Status:** All 10 tasks in PART 24 completed and verified. Phase 2+ remains out of scope until next milestone.
+- **Milestone:** Milestone 2 — Phase 2: Authentication, Organisations & Entities
+- **Phase:** Phase 2 — Validated (Complete)
+- **Status:** Phase 2 implemented and verified (`build`, `typecheck`, and all workspace tests passing)
 
 ## Verified Environment
 - **Workspace:** `c:\Users\Krishna Prajapati\LedgerX`
 - **OS:** Windows
 - **Node.js:** `v26.13.1`
 - **npm:** `11.20.0`
-- **pnpm:** Not installed (using `npm` workspaces)
-- **git:** Not installed / not in PATH (`commit_docs: false`)
+- **PostgreSQL:** Running locally on `localhost:5432/ledgerx` (migration `init_phase2_identity_orgs` + RBAC seed applied)
 
-## Final Verification Results (Phase 1)
-- `npm run build`: Passed (`shared`, `validation`, `accounting-core`, `standards-core`, `reporting-core`, `api`, `web` built in `4.50s`)
+## Phase 2 Verification Results
+- `npm run build`: Passed (`shared`, `validation`, `accounting-core`, `standards-core`, `reporting-core`, `api`, `web` built in `5.30s`)
 - `npm run typecheck`: Passed (all 6 packages + `api` + `web`)
-- `npm test`: Passed (`@ledgerx/api`: 1/1, `@ledgerx/web`: 2/2, `@ledgerx/accounting-core`: 6/6)
+- `npm test`: Passed (`@ledgerx/api`: 8/8, `@ledgerx/web`: 3/3, `@ledgerx/accounting-core`: 6/6)
 
 ## Next Action
-Milestone 1 is complete. When ready to proceed, initialize the next milestone for **Phase 2: Authentication, Organisations & Entities**.
+Ready to scope and plan **Phase 3: Accounting Core** when requested.

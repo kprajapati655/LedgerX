@@ -22,4 +22,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 
 - **Phase 0 (Foundation & Architecture):** `Validated`
 - **Phase 1 (Design System & App Shell):** `Validated`
-- **Phase 2–19:** `Not Started` (Out of scope for Milestone 1)
+- **Phase 2 (Authentication, Organisations & Entities):** `Validated`
+- **Phase 3–19:** `Not Started`

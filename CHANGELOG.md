@@ -2,6 +2,20 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.2.0] - 2026-11-29 (Milestone 2 — Phase 2)
+
+### Added
+- **PostgreSQL & Prisma ORM (`apps/api`):**
+  - Modeled and migrated `User`, `Session`, `Role`, `Permission`, `RolePermission`, `Organisation`, `UserOrganisationRole`, `Entity`, `Branch`, `FinancialYear`, `AccountingPeriod`, and `AuditLog`.
+  - Added `DatabaseModule` / `PrismaService` and idempotent RBAC seed (`OWNER`, `ADMIN`, `ACCOUNTANT`, `AUDITOR`, `VIEWER`).
+- **Authentication, Sessions & RBAC (`apps/api`):**
+  - Implemented `AuthModule` (`/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`) with `crypto.scrypt` password hashing, JWT tokens, and revocable DB sessions.
+  - Implemented `JwtAuthGuard`, `OrganisationRbacGuard`, `@RequirePermissions`, and `ZodValidationPipe`.
+- **Organisations, Entities & Fiscal Periods (`apps/api`):**
+  - Implemented `OrganisationsModule` and `EntitiesModule` with separate `accountingFramework`, `legalJurisdiction`, and `baseCurrency` per entity, 12-period financial year generation, period lock/unlock, and `AuditLog` recording.
+- **Frontend Auth, Context Switcher & Administration (`apps/web`):**
+  - Added `/login`, `/register`, `AuthProvider`, `TenantProvider`, live `TopBar` Organisation/Entity/Period selectors, `AdministrationPage`, and live `DashboardPage` readiness status.
+
 ## [0.1.0] - 2026-11-28 (Milestone 1 — Phase 0 & Phase 1)
 
 ### Added

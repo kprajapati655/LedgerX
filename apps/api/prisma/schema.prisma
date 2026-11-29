@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountingFramework {
+  IFRS
+  IND_AS
+  US_GAAP
+}
+
+enum FinancialYearStatus {
+  OPEN
+  CLOSED
+}
+
+enum AccountingPeriodStatus {
+  OPEN
+  LOCKED
+  CLOSED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions             Session[]
+  organisationRoles    UserOrganisationRole[]
+  createdOrganisations Organisation[]         @relation("OrganisationCreator")
+  auditLogs            AuditLog[]
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  ipAddress String?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  description String
+  createdAt   DateTime @default(now())
+
+  permissions       RolePermission[]
+  organisationRoles UserOrganisationRole[]
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  description String
+  createdAt   DateTime @default(now())
+
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model Organisation {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy User                   @relation("OrganisationCreator", fields: [createdById], references: [id])
+  members   UserOrganisationRole[]
+  entities  Entity[]
+  auditLogs AuditLog[]
+
+  @@index([createdById])
+}
+
+model UserOrganisationRole {
+  id             String   @id @default(cuid())
+  userId         String
+  organisationId String
+  roleId         String
+  createdAt      DateTime @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  role         Role         @relation(fields: [roleId], references: [id])
+
+  @@unique([userId, organisationId])
+  @@index([organisationId])
+}
+
+model Entity {
+  id                  String              @id @default(cuid())
+  organisationId      String
+  code                String
+  name                String
+  legalName           String
+  accountingFramework AccountingFramework
+  legalJurisdiction   String
+  baseCurrency        String
+  isActive            Boolean             @default(true)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  organisation   Organisation    @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  branches       Branch[]
+  financialYears FinancialYear[]
+
+  @@unique([organisationId, code])
+  @@index([organisationId])
+}
+
+model Branch {
+  id           String   @id @default(cuid())
+  entityId     String
+  code         String
+  name         String
+  isHeadOffice Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, code])
+  @@index([entityId])
+}
+
+model FinancialYear {
+  id        String              @id @default(cuid())
+  entityId  String
+  label     String
+  startDate DateTime
+  endDate   DateTime
+  status    FinancialYearStatus @default(OPEN)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  entity  Entity             @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  periods AccountingPeriod[]
+
+  @@unique([entityId, label])
+  @@index([entityId])
+}
+
+model AccountingPeriod {
+  id              String                 @id @default(cuid())
+  financialYearId String
+  periodNumber    Int
+  label           String
+  startDate       DateTime
+  endDate         DateTime
+  status          AccountingPeriodStatus @default(OPEN)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  financialYear FinancialYear @relation(fields: [financialYearId], references: [id], onDelete: Cascade)
+
+  @@unique([financialYearId, periodNumber])
+  @@index([financialYearId])
+}
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  organisationId String?
+  userId         String?
+  action         String
+  resourceType   String
+  resourceId     String
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  organisation Organisation? @relation(fields: [organisationId], references: [id], onDelete: SetNull)
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([organisationId, createdAt])
+  @@index([userId, createdAt])
+}

@@ -1,18 +1,22 @@
 # LedgerX — Database Schema
 
-**Status:** `Not Started` (Database provisioning and Prisma schema implementation begin in **Phase 2+**)
+**Status:** `Validated` for **Phase 2** (Identity, RBAC, Tenancy, Entities, Fiscal Periods, Audit Logs). Phases 3–19 tables remain `Not Started`.
 
-## Planned Technology
+## Technology
 
-- **Database:** PostgreSQL
-- **ORM:** Prisma
-- **Integrity Rules:** Foreign key constraints, explicit indexes, database transactions for all posting operations, and period-lock enforcement.
+- **Database:** PostgreSQL (`localhost:5432/ledgerx`)
+- **ORM:** Prisma (`apps/api/prisma/schema.prisma`)
+- **Initial Migration:** `init_phase2_identity_orgs` + RBAC seed (`apps/api/prisma/seed.ts`)
 
-## Planned Core Entities (`MASTER_SPEC.md` PART 19)
+## Implemented Phase 2 Tables
 
-- **Identity & Tenancy:** `Users`, `Roles`, `Permissions`, `Organisations`, `Entities`, `Branches`
-- **Fiscal & Currency:** `Financial Years`, `Accounting Periods`, `Currencies`, `Exchange Rates`
+- **Identity & Sessions:** `User`, `Session` (SHA-256 token hash, expiration, `revokedAt`)
+- **RBAC:** `Role` (`OWNER`, `ADMIN`, `ACCOUNTANT`, `AUDITOR`, `VIEWER`), `Permission`, `RolePermission`, `UserOrganisationRole`
+- **Multi-Tenancy & Entities:** `Organisation`, `Entity` (separating `accountingFramework`, `legalJurisdiction`, and `baseCurrency`), `Branch`
+- **Fiscal Calendar & Audit:** `FinancialYear`, `AccountingPeriod` (`OPEN | LOCKED | CLOSED`), `AuditLog`
+
+## Planned Core Entities for Phase 3+ (`MASTER_SPEC.md` PART 19)
+
 - **Core Accounting:** `Accounts`, `Journals`, `Vouchers`, `Voucher Lines`, `Ledger Entries`, `Trial Balances`
 - **Standards & Reporting:** `Standards`, `Standard Versions`, `Official Sources`, `Accounting Policies`, `Account Mappings`, `Financial Statements`, `Equity Movements`, `Disclosures`, `Reconciliations`
-- **Tax, Compliance & Audit:** `Tax Rules`, `Compliance Rules`, `Audit Logs`, `Documents`, `Approvals`
-- **Learning Academy:** `Learning Courses`, `Questions`, `Exam Attempts`
+- **Tax, Compliance & Learning:** `Tax Rules`, `Compliance Rules`, `Documents`, `Approvals`, `Learning Courses`, `Questions`, `Exam Attempts`
