@@ -105,3 +105,16 @@ export function validateJournalEntry(entry: JournalEntryDraft): JournalBalanceSu
 
   return summary;
 }
+
+/**
+ * Generates controlled reversal lines by swapping debit and credit amounts
+ * on every line. Posted entries are never silently deleted or mutated.
+ */
+export function buildReversalLines(lines: readonly JournalLine[]): JournalLine[] {
+  return lines.map((line) => ({
+    accountId: line.accountId,
+    debitMinor: line.creditMinor,
+    creditMinor: line.debitMinor,
+    narration: line.narration ? `Reversal: ${line.narration}` : 'Reversal',
+  }));
+}

@@ -24,6 +24,46 @@ enum AccountingPeriodStatus {
   CLOSED
 }
 
+enum AccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  INCOME
+  EXPENSE
+}
+
+enum NormalBalance {
+  DEBIT
+  CREDIT
+}
+
+enum AccountClassification {
+  CURRENT
+  NON_CURRENT
+}
+
+enum VoucherType {
+  SALES
+  PURCHASE
+  RECEIPT
+  PAYMENT
+  CONTRA
+  JOURNAL
+  DEBIT_NOTE
+  CREDIT_NOTE
+  CASH
+  BANK
+  ADJUSTMENT
+  OPENING_BALANCE
+  REVERSAL
+}
+
+enum VoucherStatus {
+  DRAFT
+  POSTED
+  REVERSED
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -132,6 +172,9 @@ model Entity {
   organisation   Organisation    @relation(fields: [organisationId], references: [id], onDelete: Cascade)
   branches       Branch[]
   financialYears FinancialYear[]
+  accounts       Account[]
+  vouchers       Voucher[]
+  ledgerEntries  LedgerEntry[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -146,7 +189,8 @@ model Branch {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  entity   Entity    @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  vouchers Voucher[]
 
   @@unique([entityId, code])
   @@index([entityId])
@@ -162,8 +206,9 @@ model FinancialYear {
   createdAt DateTime            @default(now())
   updatedAt DateTime            @updatedAt
 
-  entity  Entity             @relation(fields: [entityId], references: [id], onDelete: Cascade)
-  periods AccountingPeriod[]
+  entity   Entity             @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  periods  AccountingPeriod[]
+  vouchers Voucher[]
 
   @@unique([entityId, label])
   @@index([entityId])
@@ -181,6 +226,8 @@ model AccountingPeriod {
   updatedAt       DateTime               @updatedAt
 
   financialYear FinancialYear @relation(fields: [financialYearId], references: [id], onDelete: Cascade)
+  vouchers      Voucher[]
+  ledgerEntries LedgerEntry[]
 
   @@unique([financialYearId, periodNumber])
   @@index([financialYearId])
@@ -201,4 +248,105 @@ model AuditLog {
 
   @@index([organisationId, createdAt])
   @@index([userId, createdAt])
+}
+
+model Account {
+  id                  String                 @id @default(cuid())
+  entityId            String
+  parentId            String?
+  code                String
+  name                String
+  type                AccountType
+  normalBalance       NormalBalance
+  classification      AccountClassification?
+  isGroup             Boolean                @default(false)
+  isSystem            Boolean                @default(false)
+  isActive            Boolean                @default(true)
+  openingBalanceMinor BigInt                 @default(0)
+  openingBalanceSide  NormalBalance          @default(DEBIT)
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  entity        Entity        @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  parent        Account?      @relation("AccountHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children      Account[]     @relation("AccountHierarchy")
+  voucherLines  VoucherLine[]
+  ledgerEntries LedgerEntry[]
+
+  @@unique([entityId, code])
+  @@index([entityId, type])
+  @@index([parentId])
+}
+
+model Voucher {
+  id                  String        @id @default(cuid())
+  entityId            String
+  financialYearId     String
+  accountingPeriodId  String
+  branchId            String?
+  voucherNumber       String
+  voucherType         VoucherType
+  entryDate           DateTime
+  narration           String
+  status              VoucherStatus @default(DRAFT)
+  totalDebitMinor     BigInt
+  totalCreditMinor    BigInt
+  postedAt            DateTime?
+  postedById          String?
+  reversedByVoucherId String?       @unique
+  createdById         String
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  entity            Entity           @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  financialYear     FinancialYear    @relation(fields: [financialYearId], references: [id])
+  accountingPeriod  AccountingPeriod @relation(fields: [accountingPeriodId], references: [id])
+  branch            Branch?          @relation(fields: [branchId], references: [id])
+  reversedByVoucher Voucher?         @relation("VoucherReversal", fields: [reversedByVoucherId], references: [id])
+  reversesVoucher   Voucher?         @relation("VoucherReversal")
+  lines             VoucherLine[]
+  ledgerEntries     LedgerEntry[]
+
+  @@unique([entityId, voucherNumber])
+  @@index([entityId, entryDate])
+  @@index([accountingPeriodId, status])
+}
+
+model VoucherLine {
+  id          String  @id @default(cuid())
+  voucherId   String
+  lineNumber  Int
+  accountId   String
+  debitMinor  BigInt
+  creditMinor BigInt
+  narration   String?
+
+  voucher     Voucher      @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  account     Account      @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  ledgerEntry LedgerEntry?
+
+  @@unique([voucherId, lineNumber])
+  @@index([accountId])
+}
+
+model LedgerEntry {
+  id                 String   @id @default(cuid())
+  entityId           String
+  accountingPeriodId String
+  accountId          String
+  voucherId          String
+  voucherLineId      String   @unique
+  entryDate          DateTime
+  debitMinor         BigInt
+  creditMinor        BigInt
+  createdAt          DateTime @default(now())
+
+  entity           Entity           @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  accountingPeriod AccountingPeriod @relation(fields: [accountingPeriodId], references: [id])
+  account          Account          @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  voucher          Voucher          @relation(fields: [voucherId], references: [id], onDelete: Restrict)
+  voucherLine      VoucherLine      @relation(fields: [voucherLineId], references: [id], onDelete: Restrict)
+
+  @@index([entityId, accountId, entryDate])
+  @@index([voucherId])
 }

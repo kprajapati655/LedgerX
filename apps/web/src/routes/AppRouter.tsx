@@ -3,7 +3,11 @@ import { AppShell } from '../components/layout/AppShell';
 import { AdministrationPage } from '../features/administration/AdministrationPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
+import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccountsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
+import { TrialBalancePage } from '../features/trial-balance/TrialBalancePage';
+import { VouchersPage } from '../features/vouchers/VouchersPage';
 import { ModulePlaceholderPage } from '../features/workspace/ModulePlaceholderPage';
 
 export function AppRoutes() {
@@ -16,6 +20,11 @@ export function AppRoutes() {
         <Route path="/" element={<DashboardPage />} />
         <Route path="/workspace" element={<AdministrationPage />} />
         <Route path="/modules/administration" element={<AdministrationPage />} />
+        <Route path="/modules/chart-of-accounts" element={<ChartOfAccountsPage />} />
+        <Route path="/modules/journal-entries" element={<VouchersPage />} />
+        <Route path="/modules/vouchers" element={<VouchersPage />} />
+        <Route path="/modules/general-ledger" element={<GeneralLedgerPage />} />
+        <Route path="/modules/trial-balance" element={<TrialBalancePage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

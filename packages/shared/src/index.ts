@@ -32,7 +32,14 @@ export type PermissionCode =
   | 'entity:read'
   | 'entity:manage'
   | 'period:lock'
-  | 'audit:read';
+  | 'audit:read'
+  | 'account:read'
+  | 'account:manage'
+  | 'voucher:read'
+  | 'voucher:create'
+  | 'voucher:post'
+  | 'voucher:reverse'
+  | 'ledger:read';
 
 export type AccountingFrameworkCode = 'IFRS' | 'IND_AS' | 'US_GAAP';
 export type FinancialYearStatusCode = 'OPEN' | 'CLOSED';
@@ -107,4 +114,117 @@ export interface FinancialYearSummary {
   endDate: string;
   status: FinancialYearStatusCode;
   periods: AccountingPeriodSummary[];
+}
+
+export type AccountTypeCode = 'ASSET' | 'LIABILITY' | 'EQUITY' | 'INCOME' | 'EXPENSE';
+export type NormalBalanceCode = 'DEBIT' | 'CREDIT';
+export type AccountClassificationCode = 'CURRENT' | 'NON_CURRENT';
+export type VoucherStatusCode = 'DRAFT' | 'POSTED' | 'REVERSED';
+export type VoucherTypeCode =
+  | 'SALES'
+  | 'PURCHASE'
+  | 'RECEIPT'
+  | 'PAYMENT'
+  | 'CONTRA'
+  | 'JOURNAL'
+  | 'DEBIT_NOTE'
+  | 'CREDIT_NOTE'
+  | 'CASH'
+  | 'BANK'
+  | 'ADJUSTMENT'
+  | 'OPENING_BALANCE'
+  | 'REVERSAL';
+
+export interface AccountSummary {
+  id: string;
+  entityId: string;
+  parentId: string | null;
+  code: string;
+  name: string;
+  type: AccountTypeCode;
+  normalBalance: NormalBalanceCode;
+  classification: AccountClassificationCode | null;
+  isGroup: boolean;
+  isSystem: boolean;
+  isActive: boolean;
+  openingBalanceMinor: number;
+  openingBalanceSide: NormalBalanceCode;
+}
+
+export interface VoucherLineSummary {
+  id: string;
+  lineNumber: number;
+  accountId: string;
+  accountCode: string;
+  accountName: string;
+  debitMinor: number;
+  creditMinor: number;
+  narration: string | null;
+}
+
+export interface VoucherSummary {
+  id: string;
+  entityId: string;
+  financialYearId: string;
+  accountingPeriodId: string;
+  branchId: string | null;
+  voucherNumber: string;
+  voucherType: VoucherTypeCode;
+  entryDate: string;
+  narration: string;
+  status: VoucherStatusCode;
+  totalDebitMinor: number;
+  totalCreditMinor: number;
+  postedAt: string | null;
+  reversedByVoucherId: string | null;
+  lines: VoucherLineSummary[];
+}
+
+export interface LedgerEntryRow {
+  entryId: string;
+  voucherId: string;
+  voucherNumber: string;
+  voucherType: string;
+  entryDate: string;
+  narration: string;
+  debitMinor: number;
+  creditMinor: number;
+  runningBalanceMinor: number;
+  runningBalanceSide: NormalBalanceCode;
+}
+
+export interface LedgerReportResponse {
+  account: AccountSummary;
+  openingBalanceMinor: number;
+  openingBalanceSide: NormalBalanceCode;
+  totalDebitMinor: number;
+  totalCreditMinor: number;
+  closingBalanceMinor: number;
+  closingBalanceSide: NormalBalanceCode;
+  rows: LedgerEntryRow[];
+}
+
+export interface TrialBalanceLineResponse {
+  accountId: string;
+  code: string;
+  name: string;
+  type: AccountTypeCode;
+  openingDebitMinor: number;
+  openingCreditMinor: number;
+  periodDebitMinor: number;
+  periodCreditMinor: number;
+  closingDebitMinor: number;
+  closingCreditMinor: number;
+}
+
+export interface TrialBalanceReportResponse {
+  lines: TrialBalanceLineResponse[];
+  totalOpeningDebitMinor: number;
+  totalOpeningCreditMinor: number;
+  totalPeriodDebitMinor: number;
+  totalPeriodCreditMinor: number;
+  totalClosingDebitMinor: number;
+  totalClosingCreditMinor: number;
+  differenceMinor: number;
+  isBalanced: boolean;
 }

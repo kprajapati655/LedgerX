@@ -10,6 +10,13 @@ const PERMISSIONS = [
   { code: 'entity:manage', description: 'Create and update entities, branches, and fiscal years' },
   { code: 'period:lock', description: 'Lock or unlock accounting periods' },
   { code: 'audit:read', description: 'Read organisation audit logs' },
+  { code: 'account:read', description: 'View Chart of Accounts' },
+  { code: 'account:manage', description: 'Create and manage Chart of Accounts' },
+  { code: 'voucher:read', description: 'View vouchers and journal entries' },
+  { code: 'voucher:create', description: 'Create draft vouchers' },
+  { code: 'voucher:post', description: 'Post balanced vouchers to the General Ledger' },
+  { code: 'voucher:reverse', description: 'Reverse posted vouchers' },
+  { code: 'ledger:read', description: 'View General Ledger and Trial Balance' },
 ] as const;
 
 const ROLE_DEFINITIONS = [
@@ -22,26 +29,50 @@ const ROLE_DEFINITIONS = [
   {
     code: 'ADMIN',
     name: 'Administrator',
-    description: 'Manage entities, fiscal calendars, and period locks.',
+    description: 'Manage entities, fiscal calendars, period locks, and accounting setup.',
     permissions: PERMISSIONS.map((p) => p.code),
   },
   {
     code: 'ACCOUNTANT',
     name: 'Accountant',
-    description: 'View organisation/entities and manage day-to-day accounting operations.',
-    permissions: ['org:read', 'entity:read', 'entity:manage'],
+    description: 'Manage Chart of Accounts, create/post/reverse vouchers, and view ledgers.',
+    permissions: [
+      'org:read',
+      'entity:read',
+      'entity:manage',
+      'account:read',
+      'account:manage',
+      'voucher:read',
+      'voucher:create',
+      'voucher:post',
+      'voucher:reverse',
+      'ledger:read',
+    ],
   },
   {
     code: 'AUDITOR',
     name: 'Auditor',
-    description: 'Read-only access to entities, periods, and audit trail.',
-    permissions: ['org:read', 'entity:read', 'audit:read'],
+    description: 'Read-only access to entities, periods, vouchers, ledgers, and audit trail.',
+    permissions: [
+      'org:read',
+      'entity:read',
+      'audit:read',
+      'account:read',
+      'voucher:read',
+      'ledger:read',
+    ],
   },
   {
     code: 'VIEWER',
     name: 'Viewer',
-    description: 'Read-only access to organisation and entity metadata.',
-    permissions: ['org:read', 'entity:read'],
+    description: 'Read-only access to organisation, entities, accounts, and reports.',
+    permissions: [
+      'org:read',
+      'entity:read',
+      'account:read',
+      'voucher:read',
+      'ledger:read',
+    ],
   },
 ] as const;
 

@@ -79,11 +79,99 @@ export const createFinancialYearSchema = z
     path: ['endDate'],
   });
 
+export const accountTypeSchema = z.enum([
+  'ASSET',
+  'LIABILITY',
+  'EQUITY',
+  'INCOME',
+  'EXPENSE',
+]);
+
+export const normalBalanceSchema = z.enum(['DEBIT', 'CREDIT']);
+export const accountClassificationSchema = z.enum(['CURRENT', 'NON_CURRENT']);
+
+export const voucherTypeSchema = z.enum([
+  'SALES',
+  'PURCHASE',
+  'RECEIPT',
+  'PAYMENT',
+  'CONTRA',
+  'JOURNAL',
+  'DEBIT_NOTE',
+  'CREDIT_NOTE',
+  'CASH',
+  'BANK',
+  'ADJUSTMENT',
+  'OPENING_BALANCE',
+  'REVERSAL',
+]);
+
+export const createAccountSchema = z.object({
+  parentId: z.string().min(1).nullable().optional(),
+  code: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z0-9._-]{2,32}$/, 'Account code must be 2–32 alphanumeric/dot/dash characters'),
+  name: z.string().trim().min(2, 'Account name is required').max(140),
+  type: accountTypeSchema,
+  classification: accountClassificationSchema.nullable().optional(),
+  isGroup: z.boolean().default(false),
+  openingBalanceMinor: nonNegativeMinorUnitSchema.default(0),
+  openingBalanceSide: normalBalanceSchema.optional(),
+});
+
+export const voucherLineInputSchema = z
+  .object({
+    accountId: z.string().min(1, 'Account is required'),
+    debitMinor: nonNegativeMinorUnitSchema,
+    creditMinor: nonNegativeMinorUnitSchema,
+    narration: z.string().trim().max(240).optional(),
+  })
+  .refine((line) => !(line.debitMinor > 0 && line.creditMinor > 0), {
+    message: 'A line cannot have both debit and credit amounts',
+  })
+  .refine((line) => line.debitMinor > 0 || line.creditMinor > 0, {
+    message: 'Line must have either a debit or credit amount greater than zero',
+  });
+
+export const createVoucherSchema = z
+  .object({
+    accountingPeriodId: z.string().min(1, 'Accounting period is required'),
+    branchId: z.string().min(1).nullable().optional(),
+    voucherType: voucherTypeSchema,
+    entryDate: isoDateSchema,
+    narration: z.string().trim().min(2, 'Narration is required').max(500),
+    lines: z
+      .array(voucherLineInputSchema)
+      .min(2, 'A double-entry voucher requires at least 2 lines'),
+  })
+  .refine(
+    (data) => {
+      const totalDebit = data.lines.reduce((acc, l) => acc + l.debitMinor, 0);
+      const totalCredit = data.lines.reduce((acc, l) => acc + l.creditMinor, 0);
+      return totalDebit > 0 && totalDebit === totalCredit;
+    },
+    {
+      message: 'TOTAL DEBIT must equal TOTAL CREDIT',
+      path: ['lines'],
+    },
+  );
+
+export const reverseVoucherSchema = z.object({
+  entryDate: isoDateSchema,
+  accountingPeriodId: z.string().min(1, 'Accounting period is required'),
+  narration: z.string().trim().min(2).max(500).optional(),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
 export type CreateEntityInput = z.infer<typeof createEntitySchema>;
 export type CreateBranchInput = z.infer<typeof createBranchSchema>;
 export type CreateFinancialYearInput = z.infer<typeof createFinancialYearSchema>;
+export type CreateAccountInput = z.infer<typeof createAccountSchema>;
+export type CreateVoucherInput = z.infer<typeof createVoucherSchema>;
+export type ReverseVoucherInput = z.infer<typeof reverseVoucherSchema>;
 
 export { z };

@@ -1,10 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './modules/authentication/auth.module';
+import { ChartOfAccountsModule } from './modules/chart-of-accounts/chart-of-accounts.module';
 import { DatabaseModule } from './modules/database/database.module';
 import { EntitiesModule } from './modules/entities/entities.module';
 import { HealthModule } from './modules/health/health.module';
+import { LedgerModule } from './modules/ledger/ledger.module';
 import { OrganisationsModule } from './modules/organisations/organisations.module';
+import { TrialBalanceModule } from './modules/trial-balance/trial-balance.module';
+import { VouchersModule } from './modules/vouchers/vouchers.module';
 
 @Module({
   imports: [
@@ -17,6 +21,10 @@ import { OrganisationsModule } from './modules/organisations/organisations.modul
     HealthModule,
     OrganisationsModule,
     EntitiesModule,
+    ChartOfAccountsModule,
+    VouchersModule,
+    LedgerModule,
+    TrialBalanceModule,
   ],
 })
 export class AppModule {}

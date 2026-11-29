@@ -1,12 +1,12 @@
 # LedgerX — Database Schema
 
-**Status:** `Validated` for **Phase 2** (Identity, RBAC, Tenancy, Entities, Fiscal Periods, Audit Logs). Phases 3–19 tables remain `Not Started`.
+**Status:** `Validated` for **Phase 2** and **Phase 3**. Phases 6–19 tables remain `Not Started`.
 
 ## Technology
 
 - **Database:** PostgreSQL (`localhost:5432/ledgerx`)
 - **ORM:** Prisma (`apps/api/prisma/schema.prisma`)
-- **Initial Migration:** `init_phase2_identity_orgs` + RBAC seed (`apps/api/prisma/seed.ts`)
+- **Migrations:** `init_phase2_identity_orgs`, `add_phase3_accounting_core` + RBAC seed (`apps/api/prisma/seed.ts`)
 
 ## Implemented Phase 2 Tables
 
@@ -15,8 +15,13 @@
 - **Multi-Tenancy & Entities:** `Organisation`, `Entity` (separating `accountingFramework`, `legalJurisdiction`, and `baseCurrency`), `Branch`
 - **Fiscal Calendar & Audit:** `FinancialYear`, `AccountingPeriod` (`OPEN | LOCKED | CLOSED`), `AuditLog`
 
-## Planned Core Entities for Phase 3+ (`MASTER_SPEC.md` PART 19)
+## Implemented Phase 3 Tables
 
-- **Core Accounting:** `Accounts`, `Journals`, `Vouchers`, `Voucher Lines`, `Ledger Entries`, `Trial Balances`
+- **Chart of Accounts:** `Account` (self-referencing `parentId`, `AccountType`, `NormalBalance`, `AccountClassification`, `isGroup`, `BigInt openingBalanceMinor`, `openingBalanceSide`)
+- **Vouchers & Journals:** `Voucher` (`VoucherType` 13 types, `VoucherStatus` `DRAFT | POSTED | REVERSED`, `BigInt totalDebitMinor`, `BigInt totalCreditMinor`, `reversedByVoucherId`), `VoucherLine` (`BigInt debitMinor`, `BigInt creditMinor`)
+- **General Ledger:** `LedgerEntry` (immutable posting rows linked to `Entity`, `AccountingPeriod`, `Account`, `Voucher`, `VoucherLine`)
+
+## Planned Core Entities for Phase 6+ (`MASTER_SPEC.md` PART 19)
+
 - **Standards & Reporting:** `Standards`, `Standard Versions`, `Official Sources`, `Accounting Policies`, `Account Mappings`, `Financial Statements`, `Equity Movements`, `Disclosures`, `Reconciliations`
 - **Tax, Compliance & Learning:** `Tax Rules`, `Compliance Rules`, `Documents`, `Approvals`, `Learning Courses`, `Questions`, `Exam Attempts`

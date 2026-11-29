@@ -2,6 +2,18 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.3.0] - 2026-11-29 (Milestone 3 — Phase 3)
+
+### Added
+- **Pure Accounting Core (`@ledgerx/accounting-core`):**
+  - Added `computeLedgerMovements` (normal-balance-aware running balances), `computeTrialBalance` (closing debit/credit aggregation and equality invariant), and `buildReversalLines`, with unit tests.
+- **Database Schema & RBAC (`apps/api`):**
+  - Modeled and migrated `Account`, `Voucher`, `VoucherLine`, and `LedgerEntry` (`BigInt` minor units) and seeded Phase 3 permissions (`account:*`, `voucher:*`, `ledger:read`).
+- **Accounting Core API (`apps/api`):**
+  - Implemented `ChartOfAccountsModule` (hierarchical CoA + starter CoA seeding), `VouchersModule` (draft creation, transactional posting enforcing `OPEN` period + `TOTAL DEBIT === TOTAL CREDIT`, and controlled `REVERSAL` creation), `LedgerModule`, and `TrialBalanceModule`.
+- **Accounting Core UI (`apps/web`):**
+  - Built `ChartOfAccountsPage`, `VouchersPage` (multi-line composer with live balance indicator, post, and reverse actions), `GeneralLedgerPage`, and `TrialBalancePage` with right-aligned `tabular-nums` financial tables.
+
 ## [0.2.0] - 2026-11-29 (Milestone 2 — Phase 2)
 
 ### Added

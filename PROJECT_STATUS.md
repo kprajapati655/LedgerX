@@ -23,4 +23,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 0 (Foundation & Architecture):** `Validated`
 - **Phase 1 (Design System & App Shell):** `Validated`
 - **Phase 2 (Authentication, Organisations & Entities):** `Validated`
-- **Phase 3–19:** `Not Started`
+- **Phase 3 (Accounting Core — CoA, Vouchers, General Ledger & Trial Balance):** `Validated`
+- **Phase 4–19:** `Not Started`
