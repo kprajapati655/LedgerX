@@ -21,7 +21,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  @ApiOperation({ summary: 'Register a new LedgerX user account' })
+  @ApiOperation({ summary: 'Register a new Arthos user account' })
   register(
     @Body(new ZodValidationPipe(registerSchema)) body: RegisterInput,
     @Req() req: { headers: Record<string, string | string[] | undefined>; ip?: string },

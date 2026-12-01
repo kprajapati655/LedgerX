@@ -55,7 +55,7 @@ export interface AcademyQuestionDefinition {
 }
 
 const LICENSE_NOTICE =
-  'Original LedgerX Open Curriculum (CC-BY-4.0) — Authored independently without third-party copyrighted material.';
+  'Original Arthos Open Curriculum (CC-BY-4.0) — Authored independently without third-party copyrighted material.';
 
 export const STARTER_ACADEMY_COURSES: readonly AcademyCourseDefinition[] = [
   {

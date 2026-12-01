@@ -1,8 +1,8 @@
-# LedgerX — Product Blueprint
+# Arthos — Product Blueprint
 
 ## Core Ecosystem Pipeline
 
-Every module in LedgerX participates in a single traceable financial pipeline:
+Every module in Arthos participates in a single traceable financial pipeline:
 
 ```text
 SOURCE DOCUMENT

@@ -1,4 +1,4 @@
-# LedgerX — Testing Strategy
+# Arthos — Testing Strategy
 
 ## Verification Gates
 

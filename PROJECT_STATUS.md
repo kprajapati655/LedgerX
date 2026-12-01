@@ -1,4 +1,4 @@
-# LedgerX — Project Status
+# Arthos — Project Status
 
 Status values follow `MASTER_SPEC.md` PART 22:
 `Not Started` | `In Progress` | `Implemented` | `Validated` | `Integrated` | `Production Ready`

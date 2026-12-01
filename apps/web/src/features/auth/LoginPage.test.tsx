@@ -18,7 +18,7 @@ describe('LoginPage', () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByRole('heading', { name: 'Sign in to LedgerX' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Sign in to Arthos' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 

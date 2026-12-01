@@ -27,7 +27,7 @@ async function bootstrap(): Promise<void> {
   );
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('LedgerX API')
+    .setTitle('Arthos API')
     .setDescription('Global Accounting, Finance, Compliance & Audit Platform API')
     .setVersion('0.2.0')
     .addBearerAuth()

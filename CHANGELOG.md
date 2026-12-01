@@ -1,6 +1,11 @@
 # Changelog
 
-All notable changes to LedgerX will be documented in this file.
+All notable changes to Arthos will be documented in this file.
+
+## [1.0.1] - 2026-12-01 (Rebrand to Arthos)
+
+### Changed
+- Rebranded all user-facing UI titles, sidebar/navbar branding (`AR` / `Arthos`), login/register headings, API Swagger & health metadata (`Arthos API`, `arthos-api`), and user-facing documentation from `LedgerX` to `Arthos` while preserving internal `@ledgerx/*` workspace package names.
 
 ## [1.0.0] - 2026-12-01 (Milestone 17 — Phase 19: Production Security & Deployment)
 

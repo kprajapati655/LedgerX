@@ -10,7 +10,7 @@ describe('Commerce Learning Academy pure engine', () => {
     const tracks = new Set(STARTER_ACADEMY_COURSES.map((c) => c.track));
     expect(tracks.size).toBe(8);
     for (const course of STARTER_ACADEMY_COURSES) {
-      expect(course.licenseAttribution).toContain('Original LedgerX');
+      expect(course.licenseAttribution).toContain('Original Arthos');
     }
   });
 

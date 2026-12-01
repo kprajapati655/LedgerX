@@ -1,4 +1,4 @@
-# LedgerX — Development Roadmap
+# Arthos — Development Roadmap
 
 Follows the dependency-based sequence defined in `MASTER_SPEC.md` PART 21.
 

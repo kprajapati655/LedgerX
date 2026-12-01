@@ -1,4 +1,4 @@
-# LedgerX — Database Schema
+# Arthos — Database Schema
 
 **Status:** `Validated` for **Phase 2**, **Phase 3**, **Phase 6**, **Phase 7**, **Phase 8**, **Phase 9**, **Phase 10**, **Phase 11**, and **Phase 12**. Phases 13–19 tables remain `Not Started`.
 

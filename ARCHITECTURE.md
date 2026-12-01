@@ -1,4 +1,4 @@
-# LedgerX — Architecture
+# Arthos — Architecture
 
 ## Architectural Principles
 

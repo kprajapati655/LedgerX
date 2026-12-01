@@ -41,7 +41,7 @@ export function RegisterPage() {
           </div>
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-              Create your LedgerX account
+              Create your Arthos account
             </h1>
             <p className="text-xs text-slate-500">
               Set up your user identity before creating an organisation

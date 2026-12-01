@@ -1,8 +1,8 @@
-# LedgerX
+# Arthos
 
 **Global Accounting, Finance, Commerce, Compliance, Audit and Professional Learning Platform**
 
-LedgerX is an interconnected professional ecosystem connecting source documents, transaction recognition, accounting standards, double-entry journals and vouchers, general ledger, trial balance, adjustments, financial statements, disclosures, compliance, and audit trails.
+Arthos is an interconnected professional ecosystem connecting source documents, transaction recognition, accounting standards, double-entry journals and vouchers, general ledger, trial balance, adjustments, financial statements, disclosures, compliance, and audit trails.
 
 ## Monorepo Layout
 

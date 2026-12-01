@@ -1,4 +1,4 @@
-# LedgerX Production Deployment, Security & Recovery Runbook
+# Arthos Production Deployment, Security & Recovery Runbook
 
 ## 1. Security Controls (`MASTER_SPEC.md` PART 19)
 - **Authentication & Sessions:** Password hashing via `scrypt` + per-user random salt, signed bearer tokens (`JWT_SECRET`), and database-backed `Session` records.

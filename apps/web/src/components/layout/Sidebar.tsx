@@ -30,11 +30,11 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               className="flex h-7 w-7 items-center justify-center rounded bg-[#1e3a5f] text-xs font-bold tracking-tight text-white"
               aria-hidden="true"
             >
-              LX
+              AR
             </div>
             <div>
               <span className="block text-sm font-semibold tracking-tight text-slate-900">
-                LedgerX
+                Arthos
               </span>
               <span className="block text-[11px] leading-none text-slate-500">
                 Accounting Ecosystem

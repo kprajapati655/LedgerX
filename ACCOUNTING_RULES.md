@@ -1,4 +1,4 @@
-# LedgerX — Accounting Rules & Invariants
+# Arthos — Accounting Rules & Invariants
 
 **Status:** Foundation types and double-entry validation implemented in `packages/accounting-core` (Phase 0). Full posting, ledger, and adjustment engines are scheduled for Phases 3–6.
 

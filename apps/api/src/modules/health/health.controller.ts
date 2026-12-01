@@ -9,12 +9,12 @@ export class HealthController {
   constructor(private readonly prisma?: PrismaService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Check LedgerX API service health' })
+  @ApiOperation({ summary: 'Check Arthos API service health' })
   @ApiOkResponse({ description: 'Service is operational' })
   getHealth(): HealthStatus {
     return {
       status: 'ok',
-      service: 'ledgerx-api',
+      service: 'arthos-api',
       version: '0.1.0',
       timestamp: new Date().toISOString(),
     };

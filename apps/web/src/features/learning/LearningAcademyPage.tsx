@@ -106,7 +106,7 @@ export function LearningAcademyPage() {
     <div className="space-y-6">
       <PageHeader
         title="Commerce Learning Academy"
-        description="Courses, subjects, chapters, lessons, revision notes, MCQs, numericals, case studies, mock tests, and practical LedgerX simulations."
+        description="Courses, subjects, chapters, lessons, revision notes, MCQs, numericals, case studies, mock tests, and practical Arthos simulations."
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
