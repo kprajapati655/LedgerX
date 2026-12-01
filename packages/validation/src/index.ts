@@ -222,6 +222,55 @@ export const upsertDisclosureNoteSchema = z.object({
   content: z.string().trim().min(1).max(10000),
 });
 
+export const standardBodySchema = z.enum([
+  'IFRS',
+  'IAS',
+  'IFRIC',
+  'SIC',
+  'IFRS_SME',
+  'IND_AS',
+  'COMPANIES_ACT_2013',
+  'MCA_NOTIFICATION',
+  'SCHEDULE_III',
+  'US_GAAP',
+  'FASB_ASC',
+  'SEC',
+]);
+
+export const sourceVerificationStatusSchema = z.enum([
+  'IDENTIFIED',
+  'PENDING_VERIFICATION',
+  'VERIFIED',
+  'SUPERSEDED',
+]);
+
+export const createStandardSchema = z.object({
+  identifier: z.string().trim().min(2).max(40),
+  officialTitle: z.string().trim().min(3).max(200),
+  framework: accountingFrameworkSchema,
+  body: standardBodySchema,
+  topic: z.string().trim().min(2).max(100),
+  currentVersion: z.string().trim().min(1).max(32),
+  effectiveDate: isoDateSchema,
+  paragraphReference: z.string().trim().min(2).max(120),
+  publisher: z.string().trim().min(2).max(160),
+  documentTitle: z.string().trim().min(2).max(200),
+  sourceUrl: z.string().url().nullable().optional(),
+  sourceVerificationStatus: sourceVerificationStatusSchema.default('IDENTIFIED'),
+  treatmentExplanation: z.string().trim().min(5).max(4000),
+});
+
+export const verifyStandardSchema = z.object({
+  sourceVerificationStatus: sourceVerificationStatusSchema,
+});
+
+export const createAccountingPolicySchema = z.object({
+  standardId: z.string().min(1, 'Standard is required'),
+  policyTitle: z.string().trim().min(2).max(160),
+  policyText: z.string().trim().min(5).max(6000),
+  effectiveDate: isoDateSchema,
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -240,6 +289,11 @@ export type UpsertAccountMappingInput = z.infer<
 >;
 export type UpsertDisclosureNoteInput = z.infer<
   typeof upsertDisclosureNoteSchema
+>;
+export type CreateStandardInput = z.infer<typeof createStandardSchema>;
+export type VerifyStandardInput = z.infer<typeof verifyStandardSchema>;
+export type CreateAccountingPolicyInput = z.infer<
+  typeof createAccountingPolicySchema
 >;
 
 export { z };

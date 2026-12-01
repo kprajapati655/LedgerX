@@ -44,7 +44,9 @@ export type PermissionCode =
   | 'adjustment:manage'
   | 'adjustment:post'
   | 'reporting:read'
-  | 'reporting:manage';
+  | 'reporting:manage'
+  | 'standards:read'
+  | 'standards:manage';
 
 export type AccountingFrameworkCode = 'IFRS' | 'IND_AS' | 'US_GAAP';
 export type FinancialYearStatusCode = 'OPEN' | 'CLOSED';
@@ -317,4 +319,16 @@ export interface ReconciliationRunSummary {
   failedCount: number;
   warningCount: number;
   createdAt: string;
+}
+
+export interface AccountingPolicySummary {
+  id: string;
+  entityId: string;
+  standardId: string;
+  standardIdentifier: string;
+  standardTitle: string;
+  policyTitle: string;
+  policyText: string;
+  effectiveDate: string;
+  updatedAt: string;
 }

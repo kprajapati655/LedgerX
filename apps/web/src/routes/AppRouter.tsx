@@ -9,6 +9,7 @@ import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { FinancialStatementStudioPage } from '../features/financial-statements/FinancialStatementStudioPage';
 import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
 import { ReconciliationPage } from '../features/reconciliation/ReconciliationPage';
+import { StandardsIntelligencePage } from '../features/standards/StandardsIntelligencePage';
 import { TrialBalancePage } from '../features/trial-balance/TrialBalancePage';
 import { VouchersPage } from '../features/vouchers/VouchersPage';
 import { ModulePlaceholderPage } from '../features/workspace/ModulePlaceholderPage';
@@ -34,6 +35,7 @@ export function AppRoutes() {
           element={<FinancialStatementStudioPage />}
         />
         <Route path="/modules/reconciliation" element={<ReconciliationPage />} />
+        <Route path="/modules/standards" element={<StandardsIntelligencePage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

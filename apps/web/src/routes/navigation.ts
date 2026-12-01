@@ -115,7 +115,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Standards Intelligence',
         path: '/modules/standards',
         phase: 'Phase 9',
-        implemented: false,
+        implemented: true,
         description: 'IFRS, Ind AS, US GAAP, and accounting policy mapping.',
       },
       {

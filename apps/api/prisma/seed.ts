@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
+import { STARTER_STANDARDS_CATALOG } from '@ledgerx/standards-core';
 
 const prisma = new PrismaClient();
 
@@ -22,6 +23,8 @@ const PERMISSIONS = [
   { code: 'adjustment:post', description: 'Execute period adjustment runs and post adjustment vouchers' },
   { code: 'reporting:read', description: 'View Financial Statement Studio and Notes to Accounts' },
   { code: 'reporting:manage', description: 'Configure statement account mappings and disclosure notes' },
+  { code: 'standards:read', description: 'Search and view accounting standards and entity policies' },
+  { code: 'standards:manage', description: 'Register standards, verify sources, and manage accounting policies' },
 ] as const;
 
 const ROLE_DEFINITIONS = [
@@ -57,6 +60,8 @@ const ROLE_DEFINITIONS = [
       'adjustment:post',
       'reporting:read',
       'reporting:manage',
+      'standards:read',
+      'standards:manage',
     ],
   },
   {
@@ -72,6 +77,7 @@ const ROLE_DEFINITIONS = [
       'ledger:read',
       'adjustment:read',
       'reporting:read',
+      'standards:read',
     ],
   },
   {
@@ -86,6 +92,7 @@ const ROLE_DEFINITIONS = [
       'ledger:read',
       'adjustment:read',
       'reporting:read',
+      'standards:read',
     ],
   },
 ] as const;
@@ -131,6 +138,49 @@ async function main(): Promise<void> {
         },
       });
     }
+  }
+
+  for (const item of STARTER_STANDARDS_CATALOG) {
+    const existing = await prisma.standard.findUnique({
+      where: { identifier: item.identifier },
+    });
+    if (existing) continue;
+
+    const source = await prisma.officialSource.create({
+      data: {
+        publisher: item.officialSource.publisher,
+        documentTitle: item.officialSource.documentTitle,
+        url: item.officialSource.url,
+      },
+    });
+
+    await prisma.standard.create({
+      data: {
+        identifier: item.identifier,
+        officialTitle: item.officialTitle,
+        framework: item.framework,
+        body: item.body,
+        topic: item.topic,
+        currentVersion: item.currentVersion,
+        effectiveDate: new Date(`${item.effectiveDate}T00:00:00.000Z`),
+        paragraphReference: item.paragraphReference,
+        officialSourceId: source.id,
+        sourceVerificationStatus: item.sourceVerificationStatus,
+        treatmentExplanation: item.treatmentExplanation,
+        versions: {
+          create: item.versions.map((v) => ({
+            version: v.version,
+            effectiveDate: new Date(`${v.effectiveDate}T00:00:00.000Z`),
+            paragraphReference: v.paragraphReference,
+            amendmentSummary: v.amendmentSummary,
+            recognitionGuidance: v.recognitionGuidance,
+            measurementGuidance: v.measurementGuidance,
+            presentationGuidance: v.presentationGuidance,
+            disclosureRequirements: v.disclosureRequirements,
+          })),
+        },
+      },
+    });
   }
 }
 

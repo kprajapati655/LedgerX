@@ -2,6 +2,18 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.7.0] - 2026-12-01 (Milestone 7 — Phase 9)
+
+### Added
+- **Pure Standards Core (`@ledgerx/standards-core`):**
+  - Implemented `STARTER_STANDARDS_CATALOG`, `searchStandards`, `compareFrameworksByTopic`, and `compareStandardVersions` with explicit separation of source identification (`IDENTIFIED`) vs verification (`VERIFIED`).
+- **Database Schema & RBAC (`apps/api`):**
+  - Modeled and migrated `OfficialSource`, `Standard`, `StandardVersion`, and `AccountingPolicy` (`add_phase9_standards_intelligence`), and seeded `standards:read`/`standards:manage` plus starter standards.
+- **Standards & Policies API (`apps/api`):**
+  - Implemented `StandardsModule` (`/api/standards`, `/compare`, `/verify`, and entity `/policies`) with `AuditLog` recording.
+- **Standards Intelligence UI (`apps/web`):**
+  - Built `StandardsIntelligencePage` (`/modules/standards`) with Catalogue/Search, Cross-Framework Comparison, Source Verification, and Entity Accounting Policies tabs.
+
 ## [0.6.0] - 2026-12-01 (Milestone 6 — Phase 8)
 
 ### Added

@@ -10,6 +10,7 @@ import { HealthModule } from './modules/health/health.module';
 import { LedgerModule } from './modules/ledger/ledger.module';
 import { OrganisationsModule } from './modules/organisations/organisations.module';
 import { ReconciliationModule } from './modules/reconciliation/reconciliation.module';
+import { StandardsModule } from './modules/standards/standards.module';
 import { TrialBalanceModule } from './modules/trial-balance/trial-balance.module';
 import { VouchersModule } from './modules/vouchers/vouchers.module';
 
@@ -31,6 +32,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     AdjustmentsModule,
     FinancialStatementsModule,
     ReconciliationModule,
+    StandardsModule,
   ],
 })
 export class AppModule {}

@@ -87,6 +87,28 @@ enum DepreciationMethod {
   WRITTEN_DOWN_VALUE
 }
 
+enum StandardBody {
+  IFRS
+  IAS
+  IFRIC
+  SIC
+  IFRS_SME
+  IND_AS
+  COMPANIES_ACT_2013
+  MCA_NOTIFICATION
+  SCHEDULE_III
+  US_GAAP
+  FASB_ASC
+  SEC
+}
+
+enum SourceVerificationStatus {
+  IDENTIFIED
+  PENDING_VERIFICATION
+  VERIFIED
+  SUPERSEDED
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -202,6 +224,7 @@ model Entity {
   accountMappings     AccountMapping[]
   disclosureNotes     DisclosureNote[]
   reconciliationRuns  ReconciliationRun[]
+  accountingPolicies  AccountingPolicy[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -475,4 +498,73 @@ model ReconciliationRun {
   entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
 
   @@index([entityId, createdAt])
+}
+
+model OfficialSource {
+  id            String     @id @default(cuid())
+  publisher     String
+  documentTitle String
+  url           String?
+  createdAt     DateTime   @default(now())
+  standards     Standard[]
+}
+
+model Standard {
+  id                       String                   @id @default(cuid())
+  identifier               String                   @unique
+  officialTitle            String
+  framework                AccountingFramework
+  body                     StandardBody
+  topic                    String
+  currentVersion           String
+  effectiveDate            DateTime
+  paragraphReference       String
+  officialSourceId         String
+  sourceVerificationStatus SourceVerificationStatus @default(IDENTIFIED)
+  treatmentExplanation     String
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+
+  officialSource OfficialSource     @relation(fields: [officialSourceId], references: [id])
+  versions       StandardVersion[]
+  policies       AccountingPolicy[]
+
+  @@index([framework, body])
+  @@index([topic])
+}
+
+model StandardVersion {
+  id                     String   @id @default(cuid())
+  standardId             String
+  version                String
+  effectiveDate          DateTime
+  paragraphReference     String
+  amendmentSummary       String
+  recognitionGuidance    String
+  measurementGuidance    String
+  presentationGuidance   String
+  disclosureRequirements String
+  createdAt              DateTime @default(now())
+
+  standard Standard @relation(fields: [standardId], references: [id], onDelete: Cascade)
+
+  @@unique([standardId, version])
+}
+
+model AccountingPolicy {
+  id            String   @id @default(cuid())
+  entityId      String
+  standardId    String
+  policyTitle   String
+  policyText    String
+  effectiveDate DateTime
+  updatedBy     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  entity   Entity   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  standard Standard @relation(fields: [standardId], references: [id], onDelete: Restrict)
+
+  @@unique([entityId, standardId])
+  @@index([entityId])
 }

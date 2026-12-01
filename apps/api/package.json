@@ -16,6 +16,7 @@
     "@ledgerx/accounting-core": "*",
     "@ledgerx/reporting-core": "*",
     "@ledgerx/shared": "*",
+    "@ledgerx/standards-core": "*",
     "@ledgerx/validation": "*",
     "@nestjs/common": "^11.0.0",
     "@nestjs/config": "^4.0.0",

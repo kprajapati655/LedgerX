@@ -13,6 +13,7 @@
     "@hookform/resolvers": "^4.1.0",
     "@ledgerx/reporting-core": "*",
     "@ledgerx/shared": "*",
+    "@ledgerx/standards-core": "*",
     "@ledgerx/ui": "*",
     "@ledgerx/validation": "*",
     "@tanstack/react-query": "^5.66.0",
