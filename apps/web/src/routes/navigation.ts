@@ -126,6 +126,14 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         implemented: true,
         description: 'Division I/II/III statutory formats and CARO 2020 compliance.',
       },
+      {
+        id: 'ifrs18',
+        label: 'IFRS 18 Engine',
+        path: '/modules/ifrs18',
+        phase: 'Phase 11',
+        implemented: true,
+        description: 'Operating, Investing, Financing P&L categories & MPM reconciliations.',
+      },
     ],
   },
   {

@@ -29,4 +29,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 8 (Cross-Statement Reconciliation — Tie-Outs & Release Gate):** `Validated`
 - **Phase 9 (Standards Intelligence — Catalogue, Search, Verification, Policies):** `Validated`
 - **Phase 10 (Schedule III & CARO 2020 — Divisions I/II/III, Comparatives, Applicability):** `Validated`
-- **Phase 11–19:** `Not Started`
+- **Phase 11 (IFRS & IFRS 18 — 5 Categories, Mandatory Subtotals, MPMs, 2027 Effective Date):** `Validated`
+- **Phase 12–19:** `Not Started`

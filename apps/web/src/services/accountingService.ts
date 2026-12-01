@@ -1,6 +1,7 @@
 import type {
   CrossStatementReconciliationReport,
   FinancialStatementPackage,
+  Ifrs18StatementPackage,
   ScheduleIIIDivision,
   ScheduleIIIStatementPackage,
 } from '@ledgerx/reporting-core';
@@ -11,6 +12,7 @@ import type {
   CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
+  Ifrs18ConfigSummary,
   LedgerReportResponse,
   ReconciliationRunSummary,
   TrialBalanceReportResponse,
@@ -19,6 +21,7 @@ import type {
 import type {
   CreateAccountInput,
   CreateAdjustmentScheduleInput,
+  CreateIfrs18MpmInput,
   CreateVoucherInput,
   ReverseVoucherInput,
   RunAdjustmentInput,
@@ -26,6 +29,8 @@ import type {
   UpsertCaroClauseInput,
   UpsertComplianceProfileInput,
   UpsertDisclosureNoteInput,
+  UpsertIfrs18ClassificationInput,
+  UpsertIfrs18ConfigInput,
 } from '@ledgerx/validation';
 import { apiRequest } from './apiClient';
 
@@ -327,6 +332,75 @@ export const accountingService = {
         organisationId,
         body: JSON.stringify(input),
       },
+    );
+  },
+
+  getIfrs18Config(
+    organisationId: string,
+    entityId: string,
+  ): Promise<Ifrs18ConfigSummary | null> {
+    return apiRequest<Ifrs18ConfigSummary | null>(
+      `/organisations/${organisationId}/entities/${entityId}/ifrs18/config`,
+      { organisationId },
+    );
+  },
+
+  upsertIfrs18Config(
+    organisationId: string,
+    entityId: string,
+    input: UpsertIfrs18ConfigInput,
+  ): Promise<Ifrs18ConfigSummary> {
+    return apiRequest<Ifrs18ConfigSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/ifrs18/config`,
+      {
+        method: 'PUT',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  upsertIfrs18Classification(
+    organisationId: string,
+    entityId: string,
+    input: UpsertIfrs18ClassificationInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/ifrs18/classifications`,
+      {
+        method: 'PUT',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  createIfrs18Mpm(
+    organisationId: string,
+    entityId: string,
+    input: CreateIfrs18MpmInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/ifrs18/mpms`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  getIfrs18Statement(
+    organisationId: string,
+    entityId: string,
+    periodStartDate?: string,
+  ): Promise<Ifrs18StatementPackage> {
+    const qs = periodStartDate
+      ? `?periodStartDate=${encodeURIComponent(periodStartDate)}`
+      : '';
+    return apiRequest<Ifrs18StatementPackage>(
+      `/organisations/${organisationId}/entities/${entityId}/ifrs18/statement${qs}`,
+      { organisationId },
     );
   },
 };

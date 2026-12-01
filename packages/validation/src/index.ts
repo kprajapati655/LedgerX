@@ -306,6 +306,46 @@ export const upsertCaroClauseSchema = z.object({
   remarks: z.string().trim().max(4000).default(''),
 });
 
+export const ifrs18CategorySchema = z.enum([
+  'OPERATING',
+  'INVESTING',
+  'FINANCING',
+  'INCOME_TAXES',
+  'DISCONTINUED_OPERATIONS',
+]);
+
+export const ifrs18ComparableSubtotalSchema = z.enum([
+  'OPERATING_PROFIT',
+  'PROFIT_BEFORE_FINANCING_AND_TAX',
+  'PROFIT_FOR_THE_YEAR',
+]);
+
+export const upsertIfrs18ConfigSchema = z.object({
+  earlyApplication: z.boolean(),
+  transitionNotes: z.string().trim().max(4000).default(''),
+});
+
+export const upsertIfrs18ClassificationSchema = z.object({
+  accountId: z.string().min(1),
+  category: ifrs18CategorySchema,
+  disaggregationGroup: z.string().trim().max(120).nullable().optional(),
+});
+
+export const createIfrs18MpmSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  comparableSubtotal: ifrs18ComparableSubtotalSchema,
+  adjustments: z
+    .array(
+      z.object({
+        label: z.string().trim().min(2).max(160),
+        amountMinor: z.number().int().refine(Number.isSafeInteger),
+        taxEffectMinor: z.number().int().refine(Number.isSafeInteger).default(0),
+        nciEffectMinor: z.number().int().refine(Number.isSafeInteger).default(0),
+      }),
+    )
+    .min(1, 'At least one reconciling adjustment is required'),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -334,5 +374,10 @@ export type UpsertComplianceProfileInput = z.infer<
   typeof upsertComplianceProfileSchema
 >;
 export type UpsertCaroClauseInput = z.infer<typeof upsertCaroClauseSchema>;
+export type UpsertIfrs18ConfigInput = z.infer<typeof upsertIfrs18ConfigSchema>;
+export type UpsertIfrs18ClassificationInput = z.infer<
+  typeof upsertIfrs18ClassificationSchema
+>;
+export type CreateIfrs18MpmInput = z.infer<typeof createIfrs18MpmSchema>;
 
 export { z };

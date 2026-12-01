@@ -356,3 +356,11 @@ export interface CaroClauseAssessmentSummary {
   remarks: string;
   updatedAt: string;
 }
+
+export interface Ifrs18ConfigSummary {
+  id: string;
+  entityId: string;
+  earlyApplication: boolean;
+  transitionNotes: string;
+  updatedAt: string;
+}

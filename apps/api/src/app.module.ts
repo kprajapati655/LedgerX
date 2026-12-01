@@ -7,6 +7,7 @@ import { DatabaseModule } from './modules/database/database.module';
 import { EntitiesModule } from './modules/entities/entities.module';
 import { FinancialStatementsModule } from './modules/financial-statements/financial-statements.module';
 import { HealthModule } from './modules/health/health.module';
+import { Ifrs18Module } from './modules/ifrs18/ifrs18.module';
 import { LedgerModule } from './modules/ledger/ledger.module';
 import { OrganisationsModule } from './modules/organisations/organisations.module';
 import { ReconciliationModule } from './modules/reconciliation/reconciliation.module';
@@ -35,6 +36,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     ReconciliationModule,
     StandardsModule,
     ScheduleIiiModule,
+    Ifrs18Module,
   ],
 })
 export class AppModule {}

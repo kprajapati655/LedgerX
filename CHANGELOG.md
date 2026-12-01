@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.9.0] - 2026-12-01 (Milestone 9 — Phase 11)
+
+### Added
+- **Separate IFRS 18 Reporting Engine (`@ledgerx/reporting-core`):**
+  - Implemented `buildIfrs18Statement` and `evaluateIfrs18Applicability` supporting Operating, Investing, Financing, Income Taxes, and Discontinued Operations categories, mandatory Operating Profit and Profit Before Financing & Income Taxes subtotals, 1 January 2027 effective date + early application tracking, and MPM reconciliations.
+- **Database Schema & API (`apps/api`):**
+  - Modeled and migrated `Ifrs18EntityConfig`, `Ifrs18AccountClassification`, and `Ifrs18Mpm` (`add_phase11_ifrs18`), and implemented `Ifrs18Module` (`/config`, `/classifications`, `/mpms`, `/statement`).
+- **IFRS 18 Presentation UI (`apps/web`):**
+  - Built `Ifrs18Page` (`/modules/ifrs18`) with IFRS 18 P&L, Category Classification, MPMs & Reconciliations, and Transition & 2027 Effective Date tabs.
+
 ## [0.8.0] - 2026-12-01 (Milestone 8 — Phase 10)
 
 ### Added

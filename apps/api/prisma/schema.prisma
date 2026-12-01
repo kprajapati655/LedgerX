@@ -131,6 +131,20 @@ enum CaroClauseStatus {
   NOT_APPLICABLE
 }
 
+enum Ifrs18Category {
+  OPERATING
+  INVESTING
+  FINANCING
+  INCOME_TAXES
+  DISCONTINUED_OPERATIONS
+}
+
+enum Ifrs18ComparableSubtotal {
+  OPERATING_PROFIT
+  PROFIT_BEFORE_FINANCING_AND_TAX
+  PROFIT_FOR_THE_YEAR
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -249,6 +263,9 @@ model Entity {
   accountingPolicies  AccountingPolicy[]
   complianceProfile   EntityComplianceProfile?
   caroAssessments     CaroClauseAssessment[]
+  ifrs18Config        Ifrs18EntityConfig?
+  ifrs18Classes       Ifrs18AccountClassification[]
+  ifrs18Mpms          Ifrs18Mpm[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -350,6 +367,7 @@ model Account {
   debitSchedules      AdjustmentSchedule[] @relation("AdjustmentDebitAccount")
   creditSchedules     AdjustmentSchedule[] @relation("AdjustmentCreditAccount")
   statementMapping    AccountMapping?
+  ifrs18Class         Ifrs18AccountClassification?
 
   @@unique([entityId, code])
   @@index([entityId, type])
@@ -626,5 +644,48 @@ model CaroClauseAssessment {
   entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
 
   @@unique([entityId, clauseNumber])
+  @@index([entityId])
+}
+
+model Ifrs18EntityConfig {
+  id               String   @id @default(cuid())
+  entityId         String   @unique
+  earlyApplication Boolean  @default(false)
+  transitionNotes  String   @default("")
+  updatedBy        String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+}
+
+model Ifrs18AccountClassification {
+  id                  String         @id @default(cuid())
+  entityId            String
+  accountId           String         @unique
+  category            Ifrs18Category
+  disaggregationGroup String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  entity  Entity  @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, category])
+}
+
+model Ifrs18Mpm {
+  id                 String                   @id @default(cuid())
+  entityId           String
+  name               String
+  comparableSubtotal Ifrs18ComparableSubtotal
+  adjustmentsJson    Json
+  createdById        String
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, name])
   @@index([entityId])
 }

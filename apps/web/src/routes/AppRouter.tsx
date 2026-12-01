@@ -7,6 +7,7 @@ import { RegisterPage } from '../features/auth/RegisterPage';
 import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccountsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { FinancialStatementStudioPage } from '../features/financial-statements/FinancialStatementStudioPage';
+import { Ifrs18Page } from '../features/ifrs18/Ifrs18Page';
 import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
 import { ReconciliationPage } from '../features/reconciliation/ReconciliationPage';
 import { ScheduleIIIPage } from '../features/schedule-iii/ScheduleIIIPage';
@@ -38,6 +39,7 @@ export function AppRoutes() {
         <Route path="/modules/reconciliation" element={<ReconciliationPage />} />
         <Route path="/modules/standards" element={<StandardsIntelligencePage />} />
         <Route path="/modules/schedule-iii" element={<ScheduleIIIPage />} />
+        <Route path="/modules/ifrs18" element={<Ifrs18Page />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
