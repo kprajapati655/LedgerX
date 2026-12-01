@@ -1,12 +1,16 @@
 import type {
   CrossStatementReconciliationReport,
   FinancialStatementPackage,
+  ScheduleIIIDivision,
+  ScheduleIIIStatementPackage,
 } from '@ledgerx/reporting-core';
 import type {
   AccountMappingSummary,
   AccountSummary,
   AdjustmentScheduleSummary,
+  CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
+  EntityComplianceProfileSummary,
   LedgerReportResponse,
   ReconciliationRunSummary,
   TrialBalanceReportResponse,
@@ -19,6 +23,8 @@ import type {
   ReverseVoucherInput,
   RunAdjustmentInput,
   UpsertAccountMappingInput,
+  UpsertCaroClauseInput,
+  UpsertComplianceProfileInput,
   UpsertDisclosureNoteInput,
 } from '@ledgerx/validation';
 import { apiRequest } from './apiClient';
@@ -259,6 +265,68 @@ export const accountingService = {
     return apiRequest<ReconciliationRunSummary[]>(
       `/organisations/${organisationId}/entities/${entityId}/reconciliation/history`,
       { organisationId },
+    );
+  },
+
+  getScheduleIIIProfile(
+    organisationId: string,
+    entityId: string,
+  ): Promise<EntityComplianceProfileSummary | null> {
+    return apiRequest<EntityComplianceProfileSummary | null>(
+      `/organisations/${organisationId}/entities/${entityId}/schedule-iii/profile`,
+      { organisationId },
+    );
+  },
+
+  upsertScheduleIIIProfile(
+    organisationId: string,
+    entityId: string,
+    input: UpsertComplianceProfileInput,
+  ): Promise<EntityComplianceProfileSummary> {
+    return apiRequest<EntityComplianceProfileSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/schedule-iii/profile`,
+      {
+        method: 'PUT',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  getScheduleIIIStatements(
+    organisationId: string,
+    entityId: string,
+    division?: ScheduleIIIDivision,
+  ): Promise<ScheduleIIIStatementPackage> {
+    const qs = division ? `?division=${division}` : '';
+    return apiRequest<ScheduleIIIStatementPackage>(
+      `/organisations/${organisationId}/entities/${entityId}/schedule-iii/statements${qs}`,
+      { organisationId },
+    );
+  },
+
+  listCaroAssessments(
+    organisationId: string,
+    entityId: string,
+  ): Promise<CaroClauseAssessmentSummary[]> {
+    return apiRequest<CaroClauseAssessmentSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/schedule-iii/caro`,
+      { organisationId },
+    );
+  },
+
+  upsertCaroAssessment(
+    organisationId: string,
+    entityId: string,
+    input: UpsertCaroClauseInput,
+  ): Promise<CaroClauseAssessmentSummary> {
+    return apiRequest<CaroClauseAssessmentSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/schedule-iii/caro`,
+      {
+        method: 'PUT',
+        organisationId,
+        body: JSON.stringify(input),
+      },
     );
   },
 };

@@ -28,4 +28,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 7 (Financial Statement Studio — Balance Sheet, P&L + OCI, Equity, Cash Flow, Notes):** `Validated`
 - **Phase 8 (Cross-Statement Reconciliation — Tie-Outs & Release Gate):** `Validated`
 - **Phase 9 (Standards Intelligence — Catalogue, Search, Verification, Policies):** `Validated`
-- **Phase 10–19:** `Not Started`
+- **Phase 10 (Schedule III & CARO 2020 — Divisions I/II/III, Comparatives, Applicability):** `Validated`
+- **Phase 11–19:** `Not Started`

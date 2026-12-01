@@ -332,3 +332,27 @@ export interface AccountingPolicySummary {
   effectiveDate: string;
   updatedAt: string;
 }
+
+export interface EntityComplianceProfileSummary {
+  id: string;
+  entityId: string;
+  division: 'DIVISION_I' | 'DIVISION_II' | 'DIVISION_III';
+  amendmentVersion: string;
+  companyType: 'PUBLIC' | 'PRIVATE' | 'OPC' | 'SECTION_8' | 'BANKING' | 'INSURANCE' | 'NBFC';
+  isIndAsApplicable: boolean;
+  isNbfc: boolean;
+  isSmallCompany: boolean;
+  paidUpCapitalAndReservesMinor: number;
+  totalBorrowingsMinor: number;
+  turnoverMinor: number;
+}
+
+export interface CaroClauseAssessmentSummary {
+  id: string;
+  entityId: string;
+  clauseNumber: string;
+  title: string;
+  status: 'COMPLIANT' | 'EXCEPTION' | 'NOT_APPLICABLE';
+  remarks: string;
+  updatedAt: string;
+}

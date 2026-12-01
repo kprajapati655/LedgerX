@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.8.0] - 2026-12-01 (Milestone 8 — Phase 10)
+
+### Added
+- **Pure Schedule III & CARO Engine (`@ledgerx/reporting-core`):**
+  - Implemented `evaluateScheduleIIIAndCaroApplicability` and `buildScheduleIIIStatementPackage` supporting Division I (AS), Division II (Ind AS), and Division III (NBFC Ind AS) with comparative columns and statutory CARO 2020 exemptions/thresholds.
+- **Database Schema & API (`apps/api`):**
+  - Modeled and migrated `EntityComplianceProfile` and `CaroClauseAssessment` (`add_phase10_schedule_iii_caro`), and implemented `ScheduleIiiModule` (`/profile`, `/statements`, `/caro`).
+- **Schedule III & CARO UI (`apps/web`):**
+  - Built `ScheduleIIIPage` (`/modules/schedule-iii`) with Applicability & CARO Profile, Division-specific Balance Sheet & P&L (with comparative columns), and CARO 2020 Checklist tabs.
+
 ## [0.7.0] - 2026-12-01 (Milestone 7 — Phase 9)
 
 ### Added

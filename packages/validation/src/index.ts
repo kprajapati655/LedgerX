@@ -271,6 +271,41 @@ export const createAccountingPolicySchema = z.object({
   effectiveDate: isoDateSchema,
 });
 
+export const scheduleIIIDivisionSchema = z.enum([
+  'DIVISION_I',
+  'DIVISION_II',
+  'DIVISION_III',
+]);
+
+export const companyTypeSchema = z.enum([
+  'PUBLIC',
+  'PRIVATE',
+  'OPC',
+  'SECTION_8',
+  'BANKING',
+  'INSURANCE',
+  'NBFC',
+]);
+
+export const upsertComplianceProfileSchema = z.object({
+  division: scheduleIIIDivisionSchema,
+  amendmentVersion: z.string().trim().min(2).max(40).default('MCA-2021'),
+  companyType: companyTypeSchema,
+  isIndAsApplicable: z.boolean(),
+  isNbfc: z.boolean(),
+  isSmallCompany: z.boolean(),
+  paidUpCapitalAndReservesMinor: nonNegativeMinorUnitSchema,
+  totalBorrowingsMinor: nonNegativeMinorUnitSchema,
+  turnoverMinor: nonNegativeMinorUnitSchema,
+});
+
+export const upsertCaroClauseSchema = z.object({
+  clauseNumber: z.string().trim().min(2).max(20),
+  title: z.string().trim().min(2).max(160),
+  status: z.enum(['COMPLIANT', 'EXCEPTION', 'NOT_APPLICABLE']),
+  remarks: z.string().trim().max(4000).default(''),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -295,5 +330,9 @@ export type VerifyStandardInput = z.infer<typeof verifyStandardSchema>;
 export type CreateAccountingPolicyInput = z.infer<
   typeof createAccountingPolicySchema
 >;
+export type UpsertComplianceProfileInput = z.infer<
+  typeof upsertComplianceProfileSchema
+>;
+export type UpsertCaroClauseInput = z.infer<typeof upsertCaroClauseSchema>;
 
 export { z };

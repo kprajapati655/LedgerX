@@ -109,6 +109,28 @@ enum SourceVerificationStatus {
   SUPERSEDED
 }
 
+enum ScheduleIIIDivision {
+  DIVISION_I
+  DIVISION_II
+  DIVISION_III
+}
+
+enum CompanyClassification {
+  PUBLIC
+  PRIVATE
+  OPC
+  SECTION_8
+  BANKING
+  INSURANCE
+  NBFC
+}
+
+enum CaroClauseStatus {
+  COMPLIANT
+  EXCEPTION
+  NOT_APPLICABLE
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -225,6 +247,8 @@ model Entity {
   disclosureNotes     DisclosureNote[]
   reconciliationRuns  ReconciliationRun[]
   accountingPolicies  AccountingPolicy[]
+  complianceProfile   EntityComplianceProfile?
+  caroAssessments     CaroClauseAssessment[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -566,5 +590,41 @@ model AccountingPolicy {
   standard Standard @relation(fields: [standardId], references: [id], onDelete: Restrict)
 
   @@unique([entityId, standardId])
+  @@index([entityId])
+}
+
+model EntityComplianceProfile {
+  id                             String                @id @default(cuid())
+  entityId                       String                @unique
+  division                       ScheduleIIIDivision
+  amendmentVersion               String                @default("MCA-2021")
+  companyType                    CompanyClassification
+  isIndAsApplicable              Boolean
+  isNbfc                         Boolean               @default(false)
+  isSmallCompany                 Boolean               @default(false)
+  paidUpCapitalAndReservesMinor  BigInt                @default(0)
+  totalBorrowingsMinor           BigInt                @default(0)
+  turnoverMinor                  BigInt                @default(0)
+  updatedBy                      String
+  createdAt                      DateTime              @default(now())
+  updatedAt                      DateTime              @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+}
+
+model CaroClauseAssessment {
+  id           String           @id @default(cuid())
+  entityId     String
+  clauseNumber String
+  title        String
+  status       CaroClauseStatus
+  remarks      String
+  updatedBy    String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, clauseNumber])
   @@index([entityId])
 }
