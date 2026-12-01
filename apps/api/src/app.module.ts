@@ -4,6 +4,7 @@ import { AdjustmentsModule } from './modules/adjustments/adjustments.module';
 import { AnalysisModule } from './modules/analysis/analysis.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/authentication/auth.module';
+import { BusinessModule } from './modules/business/business.module';
 import { ChartOfAccountsModule } from './modules/chart-of-accounts/chart-of-accounts.module';
 import { DatabaseModule } from './modules/database/database.module';
 import { EntitiesModule } from './modules/entities/entities.module';
@@ -45,6 +46,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     AuditModule,
     TaxationModule,
     AnalysisModule,
+    BusinessModule,
   ],
 })
 export class AppModule {}

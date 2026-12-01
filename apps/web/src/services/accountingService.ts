@@ -14,20 +14,28 @@ import type {
   AuditEngagementSummary,
   AuditLogVerificationSummary,
   BudgetPlanSummary,
+  BusinessOrderSummary,
+  BusinessPartySummary,
   CapitalBudgetProjectSummary,
   CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
+  FixedAssetSummary,
   GstReconciliationEntrySummary,
   Ifrs18ConfigSummary,
   IncomeTaxComputationSummary,
+  InventoryItemSummary,
   LedgerReportResponse,
+  PayrollRunSummary,
   ReconciliationRunSummary,
+  ResponsibilityCentreSummary,
   SourceDocumentSummary,
   TaxRuleSummary,
   TaxTransactionSummary,
+  TreasuryAccountSummary,
   TrialBalanceReportResponse,
   VoucherSummary,
+  WarehouseSummary,
 } from '@ledgerx/shared';
 import type {
   CostingRequestInput,
@@ -40,19 +48,28 @@ import type {
   CreateAuditRiskInput,
   CreateAuditWorkingPaperInput,
   CreateBudgetPlanInput,
+  CreateBusinessOrderInput,
+  CreateBusinessPartyInput,
   CreateCapitalProjectInput,
+  CreateFixedAssetInput,
   CreateGstReconciliationInput,
   CreateIfrs18MpmInput,
   CreateIncomeTaxComputationInput,
+  CreateInventoryItemInput,
+  CreatePayrollRunInput,
+  CreateResponsibilityCentreInput,
   CreateSourceDocumentInput,
   CreateTaxRuleInput,
   CreateTaxTransactionInput,
+  CreateTreasuryAccountInput,
   CreateVoucherInput,
+  CreateWarehouseInput,
   ForecastRequestInput,
   PostSourceDocumentInput,
   RespondAuditObservationInput,
   ReverseVoucherInput,
   RunAdjustmentInput,
+  SettleBusinessOrderInput,
   UpdateAuditProgrammeItemInput,
   UpsertAccountMappingInput,
   UpsertCaroClauseInput,
@@ -850,6 +867,186 @@ export const accountingService = {
   ): Promise<CapitalBudgetProjectSummary & { metrics: ExplainedMetric[] }> {
     return apiRequest(
       `/organisations/${organisationId}/entities/${entityId}/analysis/capital-budgeting`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listBusinessParties(
+    organisationId: string,
+    entityId: string,
+  ): Promise<BusinessPartySummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/parties`,
+      { organisationId },
+    );
+  },
+
+  createBusinessParty(
+    organisationId: string,
+    entityId: string,
+    input: CreateBusinessPartyInput,
+  ): Promise<BusinessPartySummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/parties`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listWarehouses(
+    organisationId: string,
+    entityId: string,
+  ): Promise<WarehouseSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/warehouses`,
+      { organisationId },
+    );
+  },
+
+  createWarehouse(
+    organisationId: string,
+    entityId: string,
+    input: CreateWarehouseInput,
+  ): Promise<WarehouseSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/warehouses`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listInventory(
+    organisationId: string,
+    entityId: string,
+  ): Promise<InventoryItemSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/inventory`,
+      { organisationId },
+    );
+  },
+
+  createInventoryItem(
+    organisationId: string,
+    entityId: string,
+    input: CreateInventoryItemInput,
+  ): Promise<InventoryItemSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/inventory`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listBusinessOrders(
+    organisationId: string,
+    entityId: string,
+  ): Promise<BusinessOrderSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/orders`,
+      { organisationId },
+    );
+  },
+
+  createBusinessOrder(
+    organisationId: string,
+    entityId: string,
+    input: CreateBusinessOrderInput,
+  ): Promise<BusinessOrderSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/orders`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  settleBusinessOrder(
+    organisationId: string,
+    entityId: string,
+    orderId: string,
+    input: SettleBusinessOrderInput,
+  ): Promise<BusinessOrderSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/orders/${orderId}/settle`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listTreasuryAccounts(
+    organisationId: string,
+    entityId: string,
+  ): Promise<TreasuryAccountSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/treasury`,
+      { organisationId },
+    );
+  },
+
+  createTreasuryAccount(
+    organisationId: string,
+    entityId: string,
+    input: CreateTreasuryAccountInput,
+  ): Promise<TreasuryAccountSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/treasury`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listFixedAssets(
+    organisationId: string,
+    entityId: string,
+  ): Promise<FixedAssetSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/fixed-assets`,
+      { organisationId },
+    );
+  },
+
+  createFixedAsset(
+    organisationId: string,
+    entityId: string,
+    input: CreateFixedAssetInput,
+  ): Promise<FixedAssetSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/fixed-assets`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listPayrollRuns(
+    organisationId: string,
+    entityId: string,
+  ): Promise<PayrollRunSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/payroll`,
+      { organisationId },
+    );
+  },
+
+  createPayrollRun(
+    organisationId: string,
+    entityId: string,
+    input: CreatePayrollRunInput,
+  ): Promise<PayrollRunSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/payroll`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listResponsibilityCentres(
+    organisationId: string,
+    entityId: string,
+  ): Promise<ResponsibilityCentreSummary[]> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/centres`,
+      { organisationId },
+    );
+  },
+
+  createResponsibilityCentre(
+    organisationId: string,
+    entityId: string,
+    input: CreateResponsibilityCentreInput,
+  ): Promise<ResponsibilityCentreSummary> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/business/centres`,
       { method: 'POST', organisationId, body: JSON.stringify(input) },
     );
   },

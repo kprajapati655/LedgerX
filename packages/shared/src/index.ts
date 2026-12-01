@@ -495,3 +495,87 @@ export interface CapitalBudgetProjectSummary {
   paybackPeriods: number;
   createdAt: string;
 }
+
+export interface BusinessPartySummary {
+  id: string;
+  entityId: string;
+  partyType: 'CUSTOMER' | 'VENDOR';
+  name: string;
+  taxId: string;
+  creditLimitMinor: number;
+  outstandingMinor: number;
+}
+
+export interface WarehouseSummary {
+  id: string;
+  entityId: string;
+  code: string;
+  name: string;
+  isActive: boolean;
+}
+
+export interface InventoryItemSummary {
+  id: string;
+  entityId: string;
+  warehouseId: string;
+  sku: string;
+  name: string;
+  valuationMethod: 'FIFO' | 'WEIGHTED_AVERAGE';
+  qtyOnHand: number;
+  totalValueMinor: number;
+}
+
+export interface BusinessOrderSummary {
+  id: string;
+  entityId: string;
+  partyId: string;
+  orderKind: 'SALES_ORDER' | 'PURCHASE_ORDER' | 'SALES_BILL' | 'PURCHASE_BILL';
+  orderNumber: string;
+  orderDate: string;
+  totalMinor: number;
+  paidMinor: number;
+  status: 'OPEN' | 'BILLED' | 'SETTLED';
+  linkedVoucherId: string | null;
+}
+
+export interface TreasuryAccountSummary {
+  id: string;
+  entityId: string;
+  accountKind: 'CASH' | 'BANK';
+  accountName: string;
+  bankName: string;
+  balanceMinor: number;
+}
+
+export interface FixedAssetSummary {
+  id: string;
+  entityId: string;
+  assetCode: string;
+  name: string;
+  acquisitionDate: string;
+  costMinor: number;
+  accumulatedDepMinor: number;
+  usefulLifeMonths: number;
+  linkedVoucherId: string | null;
+}
+
+export interface PayrollRunSummary {
+  id: string;
+  entityId: string;
+  periodLabel: string;
+  employeeCount: number;
+  grossPayMinor: number;
+  deductionsMinor: number;
+  netPayMinor: number;
+  linkedVoucherId: string | null;
+}
+
+export interface ResponsibilityCentreSummary {
+  id: string;
+  entityId: string;
+  centreType: 'COST_CENTRE' | 'PROFIT_CENTRE';
+  code: string;
+  name: string;
+  budgetMinor: number;
+  actualMinor: number;
+}

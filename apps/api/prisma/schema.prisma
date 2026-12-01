@@ -303,6 +303,14 @@ model Entity {
   incomeTaxComputations IncomeTaxComputation[]
   budgetPlans         BudgetPlan[]
   capitalProjects     CapitalBudgetProject[]
+  businessParties     BusinessParty[]
+  warehouses          Warehouse[]
+  inventoryItems      InventoryItem[]
+  businessOrders      BusinessOrder[]
+  treasuryAccounts    TreasuryAccount[]
+  fixedAssets         FixedAssetItem[]
+  payrollRuns         PayrollRun[]
+  responsibilityCentres ResponsibilityCentre[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -1037,4 +1045,135 @@ model CapitalBudgetProject {
   entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
 
   @@index([entityId])
+}
+
+model BusinessParty {
+  id               String   @id @default(cuid())
+  entityId         String
+  partyType        String   // CUSTOMER | VENDOR
+  name             String
+  taxId            String   @default("")
+  creditLimitMinor BigInt   @default(0)
+  outstandingMinor BigInt   @default(0)
+  createdAt        DateTime @default(now())
+
+  entity Entity          @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  orders BusinessOrder[]
+
+  @@index([entityId, partyType])
+}
+
+model Warehouse {
+  id        String   @id @default(cuid())
+  entityId  String
+  code      String
+  name      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  entity Entity          @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  items  InventoryItem[]
+
+  @@unique([entityId, code])
+}
+
+model InventoryItem {
+  id              String   @id @default(cuid())
+  entityId        String
+  warehouseId     String
+  sku             String
+  name            String
+  valuationMethod String   @default("FIFO")
+  qtyOnHand       Int      @default(0)
+  totalValueMinor BigInt   @default(0)
+  createdAt       DateTime @default(now())
+
+  entity    Entity    @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, sku])
+}
+
+model BusinessOrder {
+  id              String   @id @default(cuid())
+  entityId        String
+  partyId         String
+  orderKind       String   // SALES_ORDER | PURCHASE_ORDER | SALES_BILL | PURCHASE_BILL
+  orderNumber     String
+  orderDate       DateTime
+  totalMinor      BigInt
+  paidMinor       BigInt   @default(0)
+  status          String   @default("OPEN") // OPEN | BILLED | SETTLED
+  linkedVoucherId String?
+  createdById     String
+  createdAt       DateTime @default(now())
+
+  entity Entity        @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  party  BusinessParty @relation(fields: [partyId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, orderKind])
+}
+
+model TreasuryAccount {
+  id           String   @id @default(cuid())
+  entityId     String
+  accountKind  String   // CASH | BANK
+  accountName  String
+  bankName     String   @default("")
+  balanceMinor BigInt   @default(0)
+  createdAt    DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, accountKind])
+}
+
+model FixedAssetItem {
+  id                  String   @id @default(cuid())
+  entityId            String
+  assetCode           String
+  name                String
+  acquisitionDate     DateTime
+  costMinor           BigInt
+  accumulatedDepMinor BigInt   @default(0)
+  usefulLifeMonths    Int      @default(60)
+  linkedVoucherId     String?
+  createdById         String
+  createdAt           DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, assetCode])
+}
+
+model PayrollRun {
+  id              String   @id @default(cuid())
+  entityId        String
+  periodLabel     String
+  employeeCount   Int
+  grossPayMinor   BigInt
+  deductionsMinor BigInt   @default(0)
+  netPayMinor     BigInt
+  linkedVoucherId String?
+  createdById     String
+  createdAt       DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId])
+}
+
+model ResponsibilityCentre {
+  id          String   @id @default(cuid())
+  entityId    String
+  centreType  String   // COST_CENTRE | PROFIT_CENTRE
+  code        String
+  name        String
+  budgetMinor BigInt   @default(0)
+  actualMinor BigInt   @default(0)
+  createdAt   DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, code])
 }

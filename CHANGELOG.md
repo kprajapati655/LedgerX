@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.14.0] - 2026-12-01 (Milestone 14 — Phase 16)
+
+### Added
+- **Pure Business Operations & Stock Valuation Engine (`@ledgerx/accounting-core`):**
+  - Implemented `computeStockValuation` (FIFO & Weighted Average), `computePartyAging` (0-30/31-60/61-90/90+ days), and `buildBusinessVoucherDraft` for Sale, Purchase, Receipt, Payment, Payroll, and Fixed Asset acquisitions.
+- **Database Schema & API (`apps/api`):**
+  - Added `BusinessParty`, `Warehouse`, `InventoryItem`, `BusinessOrder`, `TreasuryAccount`, `FixedAssetItem`, `PayrollRun`, and `ResponsibilityCentre` (`add_phase16_business_management`) and implemented `BusinessModule` (`/business/*`) with automatic Voucher/Ledger integration.
+- **Business Management UI (`apps/web`):**
+  - Built `BusinessManagementPage` (`/modules/business`) covering all 18 PART 16 modules across Customers/Vendors/AR/AP, Sales/Purchases/Orders/Billing, Inventory/Warehouses/Valuation, Cash/Bank/Fixed Assets/Payroll, and Cost/Profit Centres/Budgets.
+
 ## [0.13.0] - 2026-12-01 (Milestone 13 — Phase 15)
 
 ### Added

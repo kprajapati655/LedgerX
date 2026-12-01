@@ -558,6 +558,71 @@ export const createCapitalProjectSchema = z.object({
   cashFlowsMinor: z.array(z.number().int().refine(Number.isSafeInteger)).min(1),
 });
 
+export const createBusinessPartySchema = z.object({
+  partyType: z.enum(['CUSTOMER', 'VENDOR']),
+  name: z.string().trim().min(2).max(160),
+  taxId: z.string().trim().max(32).default(''),
+  creditLimitMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const createWarehouseSchema = z.object({
+  code: z.string().trim().min(2).max(32),
+  name: z.string().trim().min(2).max(160),
+});
+
+export const createInventoryItemSchema = z.object({
+  warehouseId: z.string().min(1),
+  sku: z.string().trim().min(2).max(48),
+  name: z.string().trim().min(2).max(160),
+  valuationMethod: z.enum(['FIFO', 'WEIGHTED_AVERAGE']).default('FIFO'),
+  qtyOnHand: z.number().int().min(0).default(0),
+  unitCostMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const createBusinessOrderSchema = z.object({
+  partyId: z.string().min(1),
+  orderKind: z.enum(['SALES_ORDER', 'PURCHASE_ORDER', 'SALES_BILL', 'PURCHASE_BILL']),
+  orderNumber: z.string().trim().min(2).max(48),
+  orderDate: isoDateSchema,
+  totalMinor: nonNegativeMinorUnitSchema,
+  postToAccounting: z.boolean().default(true),
+});
+
+export const settleBusinessOrderSchema = z.object({
+  amountMinor: nonNegativeMinorUnitSchema,
+  treasuryAccountId: z.string().min(1).optional(),
+});
+
+export const createTreasuryAccountSchema = z.object({
+  accountKind: z.enum(['CASH', 'BANK']),
+  accountName: z.string().trim().min(2).max(160),
+  bankName: z.string().trim().max(160).default(''),
+  openingBalanceMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const createFixedAssetSchema = z.object({
+  assetCode: z.string().trim().min(2).max(32),
+  name: z.string().trim().min(2).max(160),
+  acquisitionDate: isoDateSchema,
+  costMinor: nonNegativeMinorUnitSchema,
+  usefulLifeMonths: z.number().int().min(1).max(600).default(60),
+});
+
+export const createPayrollRunSchema = z.object({
+  periodLabel: z.string().trim().min(2).max(64),
+  employeeCount: z.number().int().min(1),
+  grossPayMinor: nonNegativeMinorUnitSchema,
+  deductionsMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const createResponsibilityCentreSchema = z.object({
+  centreType: z.enum(['COST_CENTRE', 'PROFIT_CENTRE']),
+  code: z.string().trim().min(2).max(32),
+  name: z.string().trim().min(2).max(160),
+  budgetMinor: nonNegativeMinorUnitSchema.default(0),
+  actualMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -629,6 +694,27 @@ export type ForecastRequestInput = z.infer<typeof forecastRequestSchema>;
 export type CostingRequestInput = z.infer<typeof costingRequestSchema>;
 export type CreateCapitalProjectInput = z.infer<
   typeof createCapitalProjectSchema
+>;
+export type CreateBusinessPartyInput = z.infer<
+  typeof createBusinessPartySchema
+>;
+export type CreateWarehouseInput = z.infer<typeof createWarehouseSchema>;
+export type CreateInventoryItemInput = z.infer<
+  typeof createInventoryItemSchema
+>;
+export type CreateBusinessOrderInput = z.infer<
+  typeof createBusinessOrderSchema
+>;
+export type SettleBusinessOrderInput = z.infer<
+  typeof settleBusinessOrderSchema
+>;
+export type CreateTreasuryAccountInput = z.infer<
+  typeof createTreasuryAccountSchema
+>;
+export type CreateFixedAssetInput = z.infer<typeof createFixedAssetSchema>;
+export type CreatePayrollRunInput = z.infer<typeof createPayrollRunSchema>;
+export type CreateResponsibilityCentreInput = z.infer<
+  typeof createResponsibilityCentreSchema
 >;
 
 export { z };

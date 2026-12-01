@@ -4,6 +4,7 @@ import { AdministrationPage } from '../features/administration/AdministrationPag
 import { AdjustmentsPage } from '../features/adjustments/AdjustmentsPage';
 import { FinancialAnalysisPage } from '../features/analysis/FinancialAnalysisPage';
 import { AuditAssurancePage } from '../features/audit/AuditAssurancePage';
+import { BusinessManagementPage } from '../features/business/BusinessManagementPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccountsPage';
@@ -48,6 +49,7 @@ export function AppRoutes() {
         <Route path="/modules/audit" element={<AuditAssurancePage />} />
         <Route path="/modules/taxation" element={<TaxationPage />} />
         <Route path="/modules/analysis" element={<FinancialAnalysisPage />} />
+        <Route path="/modules/business" element={<BusinessManagementPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

@@ -179,6 +179,15 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         description: 'Ratio analysis, cost accounting, and budgeting.',
       },
       {
+        id: 'business',
+        label: 'Business Management',
+        path: '/modules/business',
+        phase: 'Phase 16',
+        implemented: true,
+        description:
+          'Customers, vendors, sales/purchases, inventory, treasury, fixed assets, payroll & centres.',
+      },
+      {
         id: 'learning',
         label: 'Commerce Academy',
         path: '/modules/learning',
