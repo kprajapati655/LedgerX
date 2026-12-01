@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.13.0] - 2026-12-01 (Milestone 13 — Phase 15)
+
+### Added
+- **Pure Financial & Management Analysis Engine (`@ledgerx/reporting-core`):**
+  - Implemented `computeRatioAnalysisSuite` (Working Capital, Current/Quick Ratios, Debt-to-Equity, Gross/Net Margin, EBITDA, EPS, ROE, ROA, ROCE), `computeBudgetVariance`, `computeGrowthForecast`, `computeCostingAndCvpAnalysis` (Marginal vs Absorption, Standard Costing Variances, Break-even/CVP), and `computeCapitalBudgeting` (NPV, IRR, Payback) — every calculation exposes its formula and source figures.
+- **Database Schema & API (`apps/api`):**
+  - Added `BudgetPlan` and `CapitalBudgetProject` (`add_phase15_financial_analysis`) and implemented `AnalysisModule` (`/analysis/ratios`, `/budgets`, `/forecast`, `/costing`, `/capital-budgeting`).
+- **Financial & Management Analysis UI (`apps/web`):**
+  - Built `FinancialAnalysisPage` (`/modules/analysis`) displaying formulas and source figures across Ratios/Returns, Budgeting/Forecasting/Variance, Cost Accounting/CVP, and Capital Budgeting (NPV & IRR).
+
 ## [0.12.0] - 2026-12-01 (Milestone 12 — Phase 14)
 
 ### Added

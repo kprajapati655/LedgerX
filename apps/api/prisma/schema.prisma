@@ -301,6 +301,8 @@ model Entity {
   taxTransactions     TaxTransaction[]
   gstReconciliations  GstReconciliationEntry[]
   incomeTaxComputations IncomeTaxComputation[]
+  budgetPlans         BudgetPlan[]
+  capitalProjects     CapitalBudgetProject[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -998,4 +1000,41 @@ model IncomeTaxComputation {
   entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
 
   @@index([entityId, financialYearLabel])
+}
+
+model BudgetPlan {
+  id                 String   @id @default(cuid())
+  entityId           String
+  title              String
+  financialYearLabel String
+  accountCode        String
+  accountName        String
+  isRevenueLine      Boolean  @default(false)
+  budgetAmountMinor  BigInt
+  actualAmountMinor  BigInt   @default(0)
+  createdById        String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, financialYearLabel])
+}
+
+model CapitalBudgetProject {
+  id                 String   @id @default(cuid())
+  entityId           String
+  projectName        String
+  discountRateBps    Int
+  initialOutlayMinor BigInt
+  cashFlowsJson      Json
+  npvMinor           BigInt
+  irrBps             Int
+  paybackPeriods     Float
+  createdById        String
+  createdAt          DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId])
 }

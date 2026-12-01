@@ -518,6 +518,46 @@ export const createIncomeTaxComputationSchema = z.object({
   taxRateBps: z.number().int().min(0).max(10000).default(2517),
 });
 
+export const createBudgetPlanSchema = z.object({
+  title: z.string().trim().min(2).max(160),
+  financialYearLabel: z.string().trim().min(2).max(32),
+  accountCode: z.string().trim().min(1).max(32),
+  accountName: z.string().trim().min(2).max(160),
+  isRevenueLine: z.boolean().default(false),
+  budgetAmountMinor: nonNegativeMinorUnitSchema,
+  actualAmountMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const forecastRequestSchema = z.object({
+  baseAmountMinor: nonNegativeMinorUnitSchema,
+  growthRateBps: z.number().int().min(-5000).max(10000),
+  horizonPeriods: z.number().int().min(1).max(12),
+});
+
+export const costingRequestSchema = z.object({
+  unitsProduced: z.number().int().min(1),
+  unitsSold: z.number().int().min(0),
+  sellingPricePerUnitMinor: nonNegativeMinorUnitSchema,
+  variableCostPerUnitMinor: nonNegativeMinorUnitSchema,
+  fixedOverheadMinor: nonNegativeMinorUnitSchema,
+  standardQtyPerUnit: z.number().min(0).default(1),
+  actualQtyUsed: z.number().min(0).default(1),
+  standardMaterialPriceMinor: nonNegativeMinorUnitSchema.default(0),
+  actualMaterialPriceMinor: nonNegativeMinorUnitSchema.default(0),
+  standardHoursPerUnit: z.number().min(0).default(1),
+  actualHoursWorked: z.number().min(0).default(1),
+  standardLaborRateMinor: nonNegativeMinorUnitSchema.default(0),
+  actualLaborRateMinor: nonNegativeMinorUnitSchema.default(0),
+  targetProfitMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const createCapitalProjectSchema = z.object({
+  projectName: z.string().trim().min(2).max(160),
+  discountRateBps: z.number().int().min(0).max(5000),
+  initialOutlayMinor: nonNegativeMinorUnitSchema,
+  cashFlowsMinor: z.array(z.number().int().refine(Number.isSafeInteger)).min(1),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -583,6 +623,12 @@ export type CreateGstReconciliationInput = z.infer<
 >;
 export type CreateIncomeTaxComputationInput = z.infer<
   typeof createIncomeTaxComputationSchema
+>;
+export type CreateBudgetPlanInput = z.infer<typeof createBudgetPlanSchema>;
+export type ForecastRequestInput = z.infer<typeof forecastRequestSchema>;
+export type CostingRequestInput = z.infer<typeof costingRequestSchema>;
+export type CreateCapitalProjectInput = z.infer<
+  typeof createCapitalProjectSchema
 >;
 
 export { z };

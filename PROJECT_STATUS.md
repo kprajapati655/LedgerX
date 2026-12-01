@@ -33,4 +33,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 12 (Source Document Simulator & Voucher Lab — 12 Types, 5 Modes, Verification Gate):** `Validated`
 - **Phase 13 (Audit & Assurance — Planning, Risk/Materiality, Sampling, Working Papers, Observations, Reports, Tamper-Evident Logs):** `Validated`
 - **Phase 14 (Compliance & Taxation — Versioned Tax Rules, GST/CGST/SGST/IGST/ITC, GST Reconciliation, TDS/TCS, Current & Deferred Tax):** `Validated`
-- **Phase 15–19:** `Not Started`
+- **Phase 15 (Financial & Management Analysis — Ratios, Profitability, Liquidity, Solvency, EBITDA/EPS/ROE/ROA/ROCE, Budgeting, Forecasting, Costing/CVP, NPV/IRR):** `Validated`
+- **Phase 16–19:** `Not Started`

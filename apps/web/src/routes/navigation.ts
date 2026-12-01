@@ -175,7 +175,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Financial Analysis',
         path: '/modules/analysis',
         phase: 'Phase 15',
-        implemented: false,
+        implemented: true,
         description: 'Ratio analysis, cost accounting, and budgeting.',
       },
       {

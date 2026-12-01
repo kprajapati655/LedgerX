@@ -24,4 +24,5 @@
 
 - **Audit & Assurance (Phase 13 — Implemented):** `AuditLog` (extended with `sequenceNumber`, `previousHash`, `entryHash` tamper-evident hash chain), `AuditEngagement`, `AuditRiskAssessment`, `AuditProgrammeItem`, `AuditWorkingPaper`, `AuditObservation`, `AuditReport`
 - **Compliance & Taxation (Phase 14 — Implemented):** `TaxRule` (version-controlled by jurisdiction & period), `TaxTransaction`, `GstReconciliationEntry`, `IncomeTaxComputation`
+- **Financial & Management Analysis (Phase 15 — Implemented):** `BudgetPlan`, `CapitalBudgetProject`
 - **Learning & Business (Future Phases):** `Approvals`, `Learning Courses`, `Questions`, `Exam Attempts`

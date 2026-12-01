@@ -466,3 +466,32 @@ export interface IncomeTaxComputationSummary {
   effectiveTaxRateBps: number;
   createdAt: string;
 }
+
+export interface BudgetPlanSummary {
+  id: string;
+  entityId: string;
+  title: string;
+  financialYearLabel: string;
+  accountCode: string;
+  accountName: string;
+  isRevenueLine: boolean;
+  budgetAmountMinor: number;
+  actualAmountMinor: number;
+  varianceMinor: number;
+  variancePct: number;
+  status: string;
+  formula: string;
+}
+
+export interface CapitalBudgetProjectSummary {
+  id: string;
+  entityId: string;
+  projectName: string;
+  discountRateBps: number;
+  initialOutlayMinor: number;
+  cashFlowsMinor: number[];
+  npvMinor: number;
+  irrBps: number;
+  paybackPeriods: number;
+  createdAt: string;
+}

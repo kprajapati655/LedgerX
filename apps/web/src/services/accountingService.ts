@@ -1,6 +1,7 @@
 import type { VoucherLabScenario } from '@ledgerx/accounting-core';
 import type {
   CrossStatementReconciliationReport,
+  ExplainedMetric,
   FinancialStatementPackage,
   Ifrs18StatementPackage,
   ScheduleIIIDivision,
@@ -12,6 +13,8 @@ import type {
   AdjustmentScheduleSummary,
   AuditEngagementSummary,
   AuditLogVerificationSummary,
+  BudgetPlanSummary,
+  CapitalBudgetProjectSummary,
   CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
@@ -27,6 +30,7 @@ import type {
   VoucherSummary,
 } from '@ledgerx/shared';
 import type {
+  CostingRequestInput,
   CreateAccountInput,
   CreateAdjustmentScheduleInput,
   CreateAuditEngagementInput,
@@ -35,6 +39,8 @@ import type {
   CreateAuditReportInput,
   CreateAuditRiskInput,
   CreateAuditWorkingPaperInput,
+  CreateBudgetPlanInput,
+  CreateCapitalProjectInput,
   CreateGstReconciliationInput,
   CreateIfrs18MpmInput,
   CreateIncomeTaxComputationInput,
@@ -42,6 +48,7 @@ import type {
   CreateTaxRuleInput,
   CreateTaxTransactionInput,
   CreateVoucherInput,
+  ForecastRequestInput,
   PostSourceDocumentInput,
   RespondAuditObservationInput,
   ReverseVoucherInput,
@@ -764,6 +771,85 @@ export const accountingService = {
   ): Promise<IncomeTaxComputationSummary> {
     return apiRequest<IncomeTaxComputationSummary>(
       `/organisations/${organisationId}/entities/${entityId}/taxation/income-tax`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  getAnalysisRatios(
+    organisationId: string,
+    entityId: string,
+    shares = 10000,
+  ): Promise<ExplainedMetric[]> {
+    return apiRequest<ExplainedMetric[]>(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/ratios?shares=${shares}`,
+      { organisationId },
+    );
+  },
+
+  listBudgets(
+    organisationId: string,
+    entityId: string,
+  ): Promise<BudgetPlanSummary[]> {
+    return apiRequest<BudgetPlanSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/budgets`,
+      { organisationId },
+    );
+  },
+
+  createBudget(
+    organisationId: string,
+    entityId: string,
+    input: CreateBudgetPlanInput,
+  ): Promise<BudgetPlanSummary> {
+    return apiRequest<BudgetPlanSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/budgets`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  runForecast(
+    organisationId: string,
+    entityId: string,
+    input: ForecastRequestInput,
+  ): Promise<{
+    periods: Array<{ periodNumber: number; projectedMinor: number }>;
+    formula: string;
+    sourceFigures: Record<string, number>;
+  }> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/forecast`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  runCosting(
+    organisationId: string,
+    entityId: string,
+    input: CostingRequestInput,
+  ): Promise<{ pvRatioPct: number; metrics: ExplainedMetric[] }> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/costing`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listCapitalProjects(
+    organisationId: string,
+    entityId: string,
+  ): Promise<CapitalBudgetProjectSummary[]> {
+    return apiRequest<CapitalBudgetProjectSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/capital-budgeting`,
+      { organisationId },
+    );
+  },
+
+  createCapitalProject(
+    organisationId: string,
+    entityId: string,
+    input: CreateCapitalProjectInput,
+  ): Promise<CapitalBudgetProjectSummary & { metrics: ExplainedMetric[] }> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/analysis/capital-budgeting`,
       { method: 'POST', organisationId, body: JSON.stringify(input) },
     );
   },
