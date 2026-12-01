@@ -26,12 +26,11 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       >
         <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4">
           <div className="flex items-center gap-2.5">
-            <div
-              className="flex h-7 w-7 items-center justify-center rounded bg-[#1e3a5f] text-xs font-bold tracking-tight text-white"
-              aria-hidden="true"
-            >
-              AR
-            </div>
+            <img
+              src="/favicon.png"
+              alt="Arthos"
+              className="h-7 w-7 rounded object-cover"
+            />
             <div>
               <span className="block text-sm font-semibold tracking-tight text-slate-900">
                 Arthos

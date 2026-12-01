@@ -35,10 +35,12 @@ export function RegisterPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-4 py-12">
       <div className="w-full max-w-md space-y-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded bg-[#1e3a5f] text-xs font-bold text-white">
-            LX
-          </div>
+        <div className="flex flex-col items-center gap-3 text-center">
+          <img
+            src="/arthos-logo.png"
+            alt="Arthos Finance OS"
+            className="h-24 w-auto rounded-lg shadow-sm"
+          />
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900">
               Create your Arthos account

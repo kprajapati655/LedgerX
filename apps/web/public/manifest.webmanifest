@@ -1,0 +1,16 @@
+{
+  "name": "Arthos",
+  "short_name": "Arthos",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1E36",
+  "theme_color": "#0F1E36",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
