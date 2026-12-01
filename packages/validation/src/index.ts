@@ -643,6 +643,42 @@ export const submitExamAttemptSchema = z.object({
     .min(1),
 });
 
+export const createFxRateSchema = z.object({
+  fromCurrency: currencyCodeSchema,
+  toCurrency: currencyCodeSchema,
+  effectiveDate: isoDateSchema,
+  closingRate: z.number().positive(),
+  averageRate: z.number().positive(),
+});
+
+export const createConsolidationGroupSchema = z.object({
+  name: z.string().trim().min(2).max(160),
+  reportingCurrency: currencyCodeSchema,
+  reportingFramework: z.string().trim().min(2).max(32).default('IFRS'),
+  locale: z.enum(['en-IN', 'en-US', 'en-GB', 'hi-IN', 'de-DE', 'ja-JP']).default('en-IN'),
+});
+
+export const addConsolidationMemberSchema = z.object({
+  entityId: z.string().min(1),
+  ownershipPctBps: z.number().int().min(100).max(10000).default(10000),
+  consolidationMethod: z.enum(['FULL', 'EQUITY', 'PROPORTIONATE']).default('FULL'),
+});
+
+export const createIntercompanySchema = z.object({
+  fromEntityId: z.string().min(1),
+  toEntityId: z.string().min(1),
+  eliminationType: z.enum([
+    'INTERCOMPANY_REVENUE_EXPENSE',
+    'INTERCOMPANY_RECEIVABLE_PAYABLE',
+    'INTERCOMPANY_DIVIDEND',
+    'UNREALIZED_INVENTORY_PROFIT',
+  ]),
+  amountMinor: nonNegativeMinorUnitSchema,
+  currency: currencyCodeSchema,
+  eliminated: z.boolean().default(true),
+  description: z.string().trim().min(2).max(240),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -740,5 +776,13 @@ export type UpsertLearningProgressInput = z.infer<
   typeof upsertLearningProgressSchema
 >;
 export type SubmitExamAttemptInput = z.infer<typeof submitExamAttemptSchema>;
+export type CreateFxRateInput = z.infer<typeof createFxRateSchema>;
+export type CreateConsolidationGroupInput = z.infer<
+  typeof createConsolidationGroupSchema
+>;
+export type AddConsolidationMemberInput = z.infer<
+  typeof addConsolidationMemberSchema
+>;
+export type CreateIntercompanyInput = z.infer<typeof createIntercompanySchema>;
 
 export { z };

@@ -8,6 +8,7 @@ import { BusinessManagementPage } from '../features/business/BusinessManagementP
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccountsPage';
+import { ConsolidationPage } from '../features/consolidation/ConsolidationPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { FinancialStatementStudioPage } from '../features/financial-statements/FinancialStatementStudioPage';
 import { Ifrs18Page } from '../features/ifrs18/Ifrs18Page';
@@ -52,6 +53,7 @@ export function AppRoutes() {
         <Route path="/modules/analysis" element={<FinancialAnalysisPage />} />
         <Route path="/modules/business" element={<BusinessManagementPage />} />
         <Route path="/modules/learning" element={<LearningAcademyPage />} />
+        <Route path="/modules/consolidation" element={<ConsolidationPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

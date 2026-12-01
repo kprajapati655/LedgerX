@@ -246,8 +246,10 @@ model Organisation {
 
   createdBy User                   @relation("OrganisationCreator", fields: [createdById], references: [id])
   members   UserOrganisationRole[]
-  entities  Entity[]
-  auditLogs AuditLog[]
+  entities            Entity[]
+  auditLogs           AuditLog[]
+  fxRates             FxRate[]
+  consolidationGroups ConsolidationGroup[]
 
   @@index([createdById])
 }
@@ -311,6 +313,7 @@ model Entity {
   fixedAssets         FixedAssetItem[]
   payrollRuns         PayrollRun[]
   responsibilityCentres ResponsibilityCentre[]
+  consolidationMembers ConsolidationMember[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -1238,4 +1241,69 @@ model ExamAttempt {
   createdAt     DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+model FxRate {
+  id             String   @id @default(cuid())
+  organisationId String
+  fromCurrency   String
+  toCurrency     String
+  effectiveDate  DateTime
+  closingRate    Float
+  averageRate    Float
+  createdAt      DateTime @default(now())
+
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  @@unique([organisationId, fromCurrency, toCurrency, effectiveDate])
+  @@index([organisationId, fromCurrency, toCurrency])
+}
+
+model ConsolidationGroup {
+  id                 String   @id @default(cuid())
+  organisationId     String
+  name               String
+  reportingCurrency  String
+  reportingFramework String   @default("IFRS")
+  locale             String   @default("en-IN")
+  createdById        String
+  createdAt          DateTime @default(now())
+
+  organisation            Organisation              @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  members                 ConsolidationMember[]
+  intercompanyTransactions IntercompanyTransaction[]
+
+  @@unique([organisationId, name])
+}
+
+model ConsolidationMember {
+  id                  String   @id @default(cuid())
+  groupId             String
+  entityId            String
+  ownershipPctBps     Int      @default(10000)
+  consolidationMethod String   @default("FULL") // FULL | EQUITY | PROPORTIONATE
+  createdAt           DateTime @default(now())
+
+  group  ConsolidationGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  entity Entity             @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, entityId])
+}
+
+model IntercompanyTransaction {
+  id              String   @id @default(cuid())
+  groupId         String
+  fromEntityId    String
+  toEntityId      String
+  eliminationType String
+  amountMinor     BigInt
+  currency        String
+  eliminated      Boolean  @default(true)
+  description     String
+  createdById     String
+  createdAt       DateTime @default(now())
+
+  group ConsolidationGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId])
 }

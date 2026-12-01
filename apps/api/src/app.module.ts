@@ -6,6 +6,7 @@ import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/authentication/auth.module';
 import { BusinessModule } from './modules/business/business.module';
 import { ChartOfAccountsModule } from './modules/chart-of-accounts/chart-of-accounts.module';
+import { ConsolidationModule } from './modules/consolidation/consolidation.module';
 import { DatabaseModule } from './modules/database/database.module';
 import { EntitiesModule } from './modules/entities/entities.module';
 import { FinancialStatementsModule } from './modules/financial-statements/financial-statements.module';
@@ -49,6 +50,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     AnalysisModule,
     BusinessModule,
     LearningModule,
+    ConsolidationModule,
   ],
 })
 export class AppModule {}

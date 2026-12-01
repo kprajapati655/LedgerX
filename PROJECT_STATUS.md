@@ -36,4 +36,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 15 (Financial & Management Analysis — Ratios, Profitability, Liquidity, Solvency, EBITDA/EPS/ROE/ROA/ROCE, Budgeting, Forecasting, Costing/CVP, NPV/IRR):** `Validated`
 - **Phase 16 (Business Management — Customers/Vendors, Sales/Purchases/Orders/Billing, Inventory/Warehouses/Valuation, Cash/Bank, Fixed Assets, Payroll, Cost/Profit Centres):** `Validated`
 - **Phase 17 (Commerce Learning Academy — CA/ACCA/CMA/CPA/B.Com/M.Com/Pro Finance, MCQs, Numericals, Mock Tests, Simulations):** `Validated`
-- **Phase 18–19:** `Not Started`
+- **Phase 18 (Multi-Entity & Consolidation — Multi-Entity/Branch/Currency/Framework/Jurisdiction, FX, Eliminations, Localized Dates/Languages):** `Validated`
+- **Phase 19 (Production Security & Deployment):** `Not Started`

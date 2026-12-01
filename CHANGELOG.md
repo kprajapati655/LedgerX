@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.16.0] - 2026-12-01 (Milestone 16 — Phase 18)
+
+### Added
+- **Pure Consolidation, FX & Localization Engine (`@ledgerx/reporting-core`):**
+  - Implemented `translateAmountMinor`, `buildConsolidatedGroupReport` (FX closing/average translation, FCTR, NCI, intercompany eliminations), `formatLocalizedDate`, and `GLOBAL_LOCALE_LABELS` across `en-IN`, `en-US`, `en-GB`, `hi-IN`, `de-DE`, and `ja-JP`.
+- **Database Schema & API (`apps/api`):**
+  - Added `FxRate`, `ConsolidationGroup`, `ConsolidationMember`, and `IntercompanyTransaction` (`add_phase18_multi_entity_consolidation`) and implemented `ConsolidationModule` (`/organisations/:organisationId/consolidation/*`).
+- **Global & Consolidation UI (`apps/web`):**
+  - Built `ConsolidationPage` (`/modules/consolidation`) with Groups/Entities, FX Rates, Intercompany Eliminations, Consolidated Group Report, and live Multi-Language/Localized Date Formatting.
+
 ## [0.15.0] - 2026-12-01 (Milestone 15 — Phase 17)
 
 ### Added

@@ -195,6 +195,15 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         implemented: true,
         description: 'CA, ACCA, CMA, and CPA structured learning tracks.',
       },
+      {
+        id: 'consolidation',
+        label: 'Global & Consolidation',
+        path: '/modules/consolidation',
+        phase: 'Phase 18',
+        implemented: true,
+        description:
+          'Multi-entity, FX translation, intercompany eliminations, and localized reporting.',
+      },
     ],
   },
   {

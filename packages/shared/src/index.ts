@@ -622,3 +622,35 @@ export interface ExamAttemptSummary {
   weakAreas: string[];
   createdAt: string;
 }
+
+export interface FxRateSummary {
+  id: string;
+  organisationId: string;
+  fromCurrency: string;
+  toCurrency: string;
+  effectiveDate: string;
+  closingRate: number;
+  averageRate: number;
+}
+
+export interface ConsolidationGroupSummary {
+  id: string;
+  organisationId: string;
+  name: string;
+  reportingCurrency: string;
+  reportingFramework: string;
+  locale: string;
+  memberCount: number;
+}
+
+export interface IntercompanyTxSummary {
+  id: string;
+  groupId: string;
+  fromEntityId: string;
+  toEntityId: string;
+  eliminationType: string;
+  amountMinor: number;
+  currency: string;
+  eliminated: boolean;
+  description: string;
+}

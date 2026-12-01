@@ -27,4 +27,5 @@
 - **Financial & Management Analysis (Phase 15 — Implemented):** `BudgetPlan`, `CapitalBudgetProject`
 - **Business Management (Phase 16 — Implemented):** `BusinessParty`, `Warehouse`, `InventoryItem`, `BusinessOrder`, `TreasuryAccount`, `FixedAssetItem`, `PayrollRun`, `ResponsibilityCentre`
 - **Commerce Learning Academy (Phase 17 — Implemented):** `LearningCourse`, `LearningQuestion`, `LearningProgress`, `ExamAttempt`
-- **Global & Governance (Future Phases):** `Consolidation Groups`, `Approvals`
+- **Multi-Entity Consolidation & Global (Phase 18 — Implemented):** `FxRate`, `ConsolidationGroup`, `ConsolidationMember`, `IntercompanyTransaction`
+- **Governance & Production (Phase 19):** `Approvals`

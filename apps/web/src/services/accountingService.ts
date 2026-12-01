@@ -1,5 +1,6 @@
 import type { VoucherLabScenario } from '@ledgerx/accounting-core';
 import type {
+  ConsolidatedSubsidiaryBreakdown,
   CrossStatementReconciliationReport,
   ExplainedMetric,
   FinancialStatementPackage,
@@ -18,13 +19,16 @@ import type {
   BusinessPartySummary,
   CapitalBudgetProjectSummary,
   CaroClauseAssessmentSummary,
+  ConsolidationGroupSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
   ExamAttemptSummary,
   FixedAssetSummary,
+  FxRateSummary,
   GstReconciliationEntrySummary,
   Ifrs18ConfigSummary,
   IncomeTaxComputationSummary,
+  IntercompanyTxSummary,
   InventoryItemSummary,
   LearningCourseSummary,
   LearningProgressSummary,
@@ -42,6 +46,7 @@ import type {
   WarehouseSummary,
 } from '@ledgerx/shared';
 import type {
+  AddConsolidationMemberInput,
   CostingRequestInput,
   CreateAccountInput,
   CreateAdjustmentScheduleInput,
@@ -55,10 +60,13 @@ import type {
   CreateBusinessOrderInput,
   CreateBusinessPartyInput,
   CreateCapitalProjectInput,
+  CreateConsolidationGroupInput,
   CreateFixedAssetInput,
+  CreateFxRateInput,
   CreateGstReconciliationInput,
   CreateIfrs18MpmInput,
   CreateIncomeTaxComputationInput,
+  CreateIntercompanyInput,
   CreateInventoryItemInput,
   CreatePayrollRunInput,
   CreateResponsibilityCentreInput,
@@ -1099,5 +1107,101 @@ export const accountingService = {
       method: 'POST',
       body: JSON.stringify(input),
     });
+  },
+
+  listFxRates(organisationId: string): Promise<FxRateSummary[]> {
+    return apiRequest<FxRateSummary[]>(
+      `/organisations/${organisationId}/consolidation/fx-rates`,
+      { organisationId },
+    );
+  },
+
+  createFxRate(
+    organisationId: string,
+    input: CreateFxRateInput,
+  ): Promise<FxRateSummary> {
+    return apiRequest<FxRateSummary>(
+      `/organisations/${organisationId}/consolidation/fx-rates`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listConsolidationGroups(
+    organisationId: string,
+  ): Promise<ConsolidationGroupSummary[]> {
+    return apiRequest<ConsolidationGroupSummary[]>(
+      `/organisations/${organisationId}/consolidation/groups`,
+      { organisationId },
+    );
+  },
+
+  createConsolidationGroup(
+    organisationId: string,
+    input: CreateConsolidationGroupInput,
+  ): Promise<ConsolidationGroupSummary> {
+    return apiRequest<ConsolidationGroupSummary>(
+      `/organisations/${organisationId}/consolidation/groups`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  addConsolidationMember(
+    organisationId: string,
+    groupId: string,
+    input: AddConsolidationMemberInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/consolidation/groups/${groupId}/members`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listIntercompany(
+    organisationId: string,
+    groupId: string,
+  ): Promise<IntercompanyTxSummary[]> {
+    return apiRequest<IntercompanyTxSummary[]>(
+      `/organisations/${organisationId}/consolidation/groups/${groupId}/intercompany`,
+      { organisationId },
+    );
+  },
+
+  createIntercompany(
+    organisationId: string,
+    groupId: string,
+    input: CreateIntercompanyInput,
+  ): Promise<IntercompanyTxSummary> {
+    return apiRequest<IntercompanyTxSummary>(
+      `/organisations/${organisationId}/consolidation/groups/${groupId}/intercompany`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  getConsolidatedReport(
+    organisationId: string,
+    groupId: string,
+  ): Promise<{
+    groupId: string;
+    groupName: string;
+    reportingFramework: string;
+    locale: string;
+    localizedReportDate: string;
+    reportingCurrency: string;
+    totalAssetsMinor: number;
+    totalLiabilitiesMinor: number;
+    totalEquityMinor: number;
+    totalRevenueMinor: number;
+    totalExpensesMinor: number;
+    netIncomeMinor: number;
+    totalNciMinor: number;
+    totalFctrMinor: number;
+    eliminatedRevenueExpenseMinor: number;
+    eliminatedAssetLiabilityMinor: number;
+    subsidiaries: ConsolidatedSubsidiaryBreakdown[];
+  }> {
+    return apiRequest(
+      `/organisations/${organisationId}/consolidation/groups/${groupId}/report`,
+      { organisationId },
+    );
   },
 };
