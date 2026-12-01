@@ -297,6 +297,7 @@ model Entity {
   ifrs18Classes       Ifrs18AccountClassification[]
   ifrs18Mpms          Ifrs18Mpm[]
   sourceDocuments     SourceDocument[]
+  auditEngagements    AuditEngagement[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -364,6 +365,9 @@ model AuditLog {
   resourceType   String
   resourceId     String
   metadata       Json?
+  sequenceNumber Int?
+  previousHash   String?
+  entryHash      String?
   createdAt      DateTime @default(now())
 
   organisation Organisation? @relation(fields: [organisationId], references: [id], onDelete: SetNull)
@@ -371,6 +375,7 @@ model AuditLog {
 
   @@index([organisationId, createdAt])
   @@index([userId, createdAt])
+  @@index([sequenceNumber])
 }
 
 model Account {
@@ -745,4 +750,159 @@ model SourceDocument {
   entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
 
   @@index([entityId, status])
+}
+
+enum AuditEngagementStatus {
+  PLANNING
+  FIELDWORK
+  REVIEW
+  COMPLETED
+}
+
+enum AuditRiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AuditProcedureType {
+  CONTROL_TEST
+  SUBSTANTIVE
+  VOUCHING
+  VERIFICATION
+}
+
+enum AuditProgrammeStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  EXCEPTION
+}
+
+enum AuditObservationStatus {
+  OPEN
+  RESPONDED
+  RESOLVED
+  WAIVED
+}
+
+enum AuditOpinionType {
+  UNMODIFIED
+  QUALIFIED
+  ADVERSE
+  DISCLAIMER
+}
+
+model AuditEngagement {
+  id                         String                @id @default(cuid())
+  entityId                   String
+  financialYearId            String?
+  title                      String
+  scopeSummary               String
+  materialityBenchmark       String
+  benchmarkAmountMinor       BigInt
+  overallMaterialityMinor    BigInt
+  performanceMaterialityMinor BigInt
+  clearlyTrivialMinor        BigInt
+  status                     AuditEngagementStatus @default(PLANNING)
+  createdById                String
+  createdAt                  DateTime              @default(now())
+  updatedAt                  DateTime              @updatedAt
+
+  entity          Entity                @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  riskAssessments AuditRiskAssessment[]
+  programmeItems  AuditProgrammeItem[]
+  workingPapers   AuditWorkingPaper[]
+  observations    AuditObservation[]
+  reports         AuditReport[]
+
+  @@index([entityId, status])
+}
+
+model AuditRiskAssessment {
+  id                     String         @id @default(cuid())
+  engagementId           String
+  area                   String
+  assertion              String
+  controlDesignEffective Boolean        @default(true)
+  internalControlNotes   String         @default("")
+  inherentRisk           AuditRiskLevel
+  controlRisk            AuditRiskLevel
+  detectionRisk          AuditRiskLevel
+  auditApproach          String
+  createdAt              DateTime       @default(now())
+
+  engagement AuditEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+
+  @@index([engagementId])
+}
+
+model AuditProgrammeItem {
+  id                   String               @id @default(cuid())
+  engagementId         String
+  procedureType        AuditProcedureType
+  area                 String
+  procedureText        String
+  samplingMethod       String               @default("RANDOM")
+  populationCount      Int                  @default(0)
+  populationValueMinor BigInt               @default(0)
+  recommendedSampleSize Int                 @default(0)
+  status               AuditProgrammeStatus @default(PLANNED)
+  conclusion           String               @default("")
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  engagement    AuditEngagement     @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  workingPapers AuditWorkingPaper[]
+
+  @@index([engagementId, procedureType])
+}
+
+model AuditWorkingPaper {
+  id              String   @id @default(cuid())
+  engagementId    String
+  programmeItemId String?
+  refCode         String
+  title           String
+  evidenceSummary String
+  linkedVoucherId String?
+  preparedById    String
+  createdAt       DateTime @default(now())
+
+  engagement    AuditEngagement     @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  programmeItem AuditProgrammeItem? @relation(fields: [programmeItemId], references: [id], onDelete: SetNull)
+
+  @@index([engagementId])
+}
+
+model AuditObservation {
+  id                   String                 @id @default(cuid())
+  engagementId         String
+  area                 String
+  severity             AuditRiskLevel
+  exceptionAmountMinor BigInt                 @default(0)
+  observationText      String
+  managementResponse   String                 @default("")
+  status               AuditObservationStatus @default(OPEN)
+  createdById          String
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+
+  engagement AuditEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+
+  @@index([engagementId, status])
+}
+
+model AuditReport {
+  id              String           @id @default(cuid())
+  engagementId    String
+  opinionType     AuditOpinionType
+  basisForOpinion String
+  keyAuditMatters String           @default("")
+  issuedById      String
+  issuedAt        DateTime         @default(now())
+
+  engagement AuditEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+
+  @@index([engagementId])
 }

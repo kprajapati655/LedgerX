@@ -10,6 +10,8 @@ import type {
   AccountMappingSummary,
   AccountSummary,
   AdjustmentScheduleSummary,
+  AuditEngagementSummary,
+  AuditLogVerificationSummary,
   CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
@@ -23,12 +25,20 @@ import type {
 import type {
   CreateAccountInput,
   CreateAdjustmentScheduleInput,
+  CreateAuditEngagementInput,
+  CreateAuditObservationInput,
+  CreateAuditProgrammeItemInput,
+  CreateAuditReportInput,
+  CreateAuditRiskInput,
+  CreateAuditWorkingPaperInput,
   CreateIfrs18MpmInput,
   CreateSourceDocumentInput,
   CreateVoucherInput,
   PostSourceDocumentInput,
+  RespondAuditObservationInput,
   ReverseVoucherInput,
   RunAdjustmentInput,
+  UpdateAuditProgrammeItemInput,
   UpsertAccountMappingInput,
   UpsertCaroClauseInput,
   UpsertComplianceProfileInput,
@@ -473,6 +483,194 @@ export const accountingService = {
         organisationId,
         body: JSON.stringify(input),
       },
+    );
+  },
+
+  listAuditEngagements(
+    organisationId: string,
+    entityId: string,
+  ): Promise<AuditEngagementSummary[]> {
+    return apiRequest<AuditEngagementSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/audit/engagements`,
+      { organisationId },
+    );
+  },
+
+  createAuditEngagement(
+    organisationId: string,
+    entityId: string,
+    input: CreateAuditEngagementInput,
+  ): Promise<AuditEngagementSummary> {
+    return apiRequest<AuditEngagementSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/audit/engagements`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  getAuditWorkspace(
+    organisationId: string,
+    entityId: string,
+    engagementId: string,
+  ): Promise<{
+    id: string;
+    title: string;
+    scopeSummary: string;
+    overallMaterialityMinor: number;
+    performanceMaterialityMinor: number;
+    clearlyTrivialMinor: number;
+    status: string;
+    riskAssessments: Array<{
+      id: string;
+      area: string;
+      assertion: string;
+      controlDesignEffective: boolean;
+      inherentRisk: string;
+      controlRisk: string;
+      detectionRisk: string;
+      auditApproach: string;
+    }>;
+    programmeItems: Array<{
+      id: string;
+      procedureType: string;
+      area: string;
+      procedureText: string;
+      samplingMethod: string;
+      recommendedSampleSize: number;
+      status: string;
+      conclusion: string;
+    }>;
+    workingPapers: Array<{
+      id: string;
+      refCode: string;
+      title: string;
+      evidenceSummary: string;
+      createdAt: string;
+    }>;
+    observations: Array<{
+      id: string;
+      area: string;
+      severity: string;
+      exceptionAmountMinor: number;
+      observationText: string;
+      managementResponse: string;
+      status: string;
+    }>;
+    reports: Array<{
+      id: string;
+      opinionType: string;
+      basisForOpinion: string;
+      keyAuditMatters: string;
+      issuedAt: string;
+    }>;
+  }> {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/engagements/${engagementId}`,
+      { organisationId },
+    );
+  },
+
+  createAuditRisk(
+    organisationId: string,
+    entityId: string,
+    input: CreateAuditRiskInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/risks`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  createAuditProgrammeItem(
+    organisationId: string,
+    entityId: string,
+    input: CreateAuditProgrammeItemInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/programme`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  updateAuditProgrammeItem(
+    organisationId: string,
+    entityId: string,
+    itemId: string,
+    input: UpdateAuditProgrammeItemInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/programme/${itemId}`,
+      { method: 'PATCH', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  createAuditWorkingPaper(
+    organisationId: string,
+    entityId: string,
+    input: CreateAuditWorkingPaperInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/working-papers`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  createAuditObservation(
+    organisationId: string,
+    entityId: string,
+    input: CreateAuditObservationInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/observations`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  respondAuditObservation(
+    organisationId: string,
+    entityId: string,
+    observationId: string,
+    input: RespondAuditObservationInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/observations/${observationId}/respond`,
+      { method: 'PATCH', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  createAuditReport(
+    organisationId: string,
+    entityId: string,
+    input: CreateAuditReportInput,
+  ) {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/reports`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  verifyAuditLogs(
+    organisationId: string,
+    entityId: string,
+  ): Promise<
+    AuditLogVerificationSummary & {
+      recentLogs: Array<{
+        id: string;
+        sequenceNumber: number | null;
+        action: string;
+        resourceType: string;
+        resourceId: string;
+        entryHash: string | null;
+        createdAt: string;
+      }>;
+    }
+  > {
+    return apiRequest(
+      `/organisations/${organisationId}/entities/${entityId}/audit/logs/verify`,
+      { organisationId },
     );
   },
 };

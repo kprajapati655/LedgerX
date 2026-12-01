@@ -22,4 +22,5 @@
 
 ## Planned Core Entities for Phase 13+ (`MASTER_SPEC.md` PART 19)
 
-- **Audit, Tax & Learning:** `Tax Rules`, `Approvals`, `Learning Courses`, `Questions`, `Exam Attempts`
+- **Audit & Assurance (Phase 13 — Implemented):** `AuditLog` (extended with `sequenceNumber`, `previousHash`, `entryHash` tamper-evident hash chain), `AuditEngagement`, `AuditRiskAssessment`, `AuditProgrammeItem`, `AuditWorkingPaper`, `AuditObservation`, `AuditReport`
+- **Tax & Learning (Future Phases):** `Tax Rules`, `Approvals`, `Learning Courses`, `Questions`, `Exam Attempts`

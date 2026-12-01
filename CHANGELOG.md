@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.11.0] - 2026-12-01 (Milestone 11 — Phase 13)
+
+### Added
+- **Pure Audit & Assurance Engine (`@ledgerx/reporting-core`):**
+  - Implemented `computeMateriality`, `evaluateRiskAssessment`, `computeSampleSize`, `evaluateAuditOpinion`, `computeAuditLogHash`, and `verifyAuditLogChain` (pure-TS SHA-256 tamper-evident hash-chain verification).
+- **Database Schema & API (`apps/api`):**
+  - Extended `AuditLog` with `sequenceNumber`, `previousHash`, `entryHash` and added `AuditEngagement`, `AuditRiskAssessment`, `AuditProgrammeItem`, `AuditWorkingPaper`, `AuditObservation`, and `AuditReport` (`add_phase13_audit_assurance`); implemented `AuditModule` (`/audit/*`) with tamper-evident log verification.
+- **Audit & Assurance UI (`apps/web`):**
+  - Built `AuditAssurancePage` (`/modules/audit`) covering Audit Planning & Materiality, Risk & Internal Controls, Audit Programme (Control Testing, Substantive Procedures, Sampling, Vouching, Verification), Working Papers & Evidence, Exceptions/Observations & Management Responses, Audit Reports, and Tamper-Evident Audit Log verification.
+
 ## [0.10.0] - 2026-12-01 (Milestone 10 — Phase 12)
 
 ### Added

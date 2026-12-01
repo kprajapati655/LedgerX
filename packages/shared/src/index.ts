@@ -388,3 +388,25 @@ export interface SourceDocumentSummary {
   postedVoucherId: string | null;
   createdAt: string;
 }
+
+export interface AuditEngagementSummary {
+  id: string;
+  entityId: string;
+  title: string;
+  scopeSummary: string;
+  materialityBenchmark: 'REVENUE' | 'TOTAL_ASSETS' | 'PROFIT_BEFORE_TAX' | 'EQUITY';
+  benchmarkAmountMinor: number;
+  overallMaterialityMinor: number;
+  performanceMaterialityMinor: number;
+  clearlyTrivialMinor: number;
+  status: 'PLANNING' | 'FIELDWORK' | 'REVIEW' | 'COMPLETED';
+  createdAt: string;
+}
+
+export interface AuditLogVerificationSummary {
+  isValid: boolean;
+  checkedCount: number;
+  legacyUnchainedCount: number;
+  brokenAtLogId: string | null;
+  reason: string | null;
+}

@@ -389,6 +389,85 @@ export const verifyExtractionSchema = z.object({
 
 export const postSourceDocumentSchema = createVoucherSchema;
 
+export const materialityBenchmarkSchema = z.enum([
+  'REVENUE',
+  'TOTAL_ASSETS',
+  'PROFIT_BEFORE_TAX',
+  'EQUITY',
+]);
+
+export const riskLevelSchema = z.enum(['LOW', 'MEDIUM', 'HIGH']);
+
+export const createAuditEngagementSchema = z.object({
+  title: z.string().trim().min(3).max(160),
+  scopeSummary: z.string().trim().min(5).max(4000),
+  financialYearId: z.string().min(1).optional(),
+  materialityBenchmark: materialityBenchmarkSchema,
+  benchmarkAmountMinor: nonNegativeMinorUnitSchema,
+  percentageBps: z.number().int().min(10).max(2000).optional(),
+});
+
+export const createAuditRiskSchema = z.object({
+  engagementId: z.string().min(1),
+  area: z.string().trim().min(2).max(160),
+  assertion: z.string().trim().min(2).max(120),
+  controlDesignEffective: z.boolean().default(true),
+  internalControlNotes: z.string().trim().max(2000).default(''),
+  inherentRisk: riskLevelSchema,
+  controlRisk: riskLevelSchema,
+});
+
+export const createAuditProgrammeItemSchema = z.object({
+  engagementId: z.string().min(1),
+  procedureType: z.enum([
+    'CONTROL_TEST',
+    'SUBSTANTIVE',
+    'VOUCHING',
+    'VERIFICATION',
+  ]),
+  area: z.string().trim().min(2).max(160),
+  procedureText: z.string().trim().min(4).max(2000),
+  samplingMethod: z.enum(['MONETARY_UNIT', 'STRATIFIED', 'RANDOM']).default('RANDOM'),
+  populationCount: z.number().int().min(0).default(0),
+  populationValueMinor: nonNegativeMinorUnitSchema.default(0),
+  riskLevel: riskLevelSchema.default('MEDIUM'),
+});
+
+export const updateAuditProgrammeItemSchema = z.object({
+  status: z.enum(['PLANNED', 'IN_PROGRESS', 'COMPLETED', 'EXCEPTION']),
+  conclusion: z.string().trim().max(2000).default(''),
+});
+
+export const createAuditWorkingPaperSchema = z.object({
+  engagementId: z.string().min(1),
+  programmeItemId: z.string().min(1).optional(),
+  refCode: z.string().trim().min(2).max(32),
+  title: z.string().trim().min(3).max(160),
+  evidenceSummary: z.string().trim().min(4).max(4000),
+  linkedVoucherId: z.string().min(1).optional(),
+});
+
+export const createAuditObservationSchema = z.object({
+  engagementId: z.string().min(1),
+  area: z.string().trim().min(2).max(160),
+  severity: riskLevelSchema,
+  exceptionAmountMinor: nonNegativeMinorUnitSchema.default(0),
+  observationText: z.string().trim().min(4).max(4000),
+});
+
+export const respondAuditObservationSchema = z.object({
+  managementResponse: z.string().trim().min(3).max(4000),
+  status: z.enum(['OPEN', 'RESPONDED', 'RESOLVED', 'WAIVED']).default('RESPONDED'),
+});
+
+export const createAuditReportSchema = z.object({
+  engagementId: z.string().min(1),
+  pervasive: z.boolean().default(false),
+  scopeLimitation: z.boolean().default(false),
+  basisForOpinion: z.string().trim().min(5).max(4000),
+  keyAuditMatters: z.string().trim().max(4000).default(''),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -425,5 +504,25 @@ export type CreateIfrs18MpmInput = z.infer<typeof createIfrs18MpmSchema>;
 export type CreateSourceDocumentInput = z.infer<typeof createSourceDocumentSchema>;
 export type VerifyExtractionInput = z.infer<typeof verifyExtractionSchema>;
 export type PostSourceDocumentInput = z.infer<typeof postSourceDocumentSchema>;
+export type CreateAuditEngagementInput = z.infer<
+  typeof createAuditEngagementSchema
+>;
+export type CreateAuditRiskInput = z.infer<typeof createAuditRiskSchema>;
+export type CreateAuditProgrammeItemInput = z.infer<
+  typeof createAuditProgrammeItemSchema
+>;
+export type UpdateAuditProgrammeItemInput = z.infer<
+  typeof updateAuditProgrammeItemSchema
+>;
+export type CreateAuditWorkingPaperInput = z.infer<
+  typeof createAuditWorkingPaperSchema
+>;
+export type CreateAuditObservationInput = z.infer<
+  typeof createAuditObservationSchema
+>;
+export type RespondAuditObservationInput = z.infer<
+  typeof respondAuditObservationSchema
+>;
+export type CreateAuditReportInput = z.infer<typeof createAuditReportSchema>;
 
 export { z };
