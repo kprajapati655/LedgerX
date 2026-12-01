@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FileSpreadsheet } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import {
   CATEGORY_LABELS,
   type StatementLineCategory,
@@ -65,6 +66,16 @@ export function FinancialStatementStudioPage() {
     queryKey: ['mappings', activeOrganisation?.id, activeEntity?.id],
     queryFn: () =>
       accountingService.listAccountMappings(
+        activeOrganisation!.id,
+        activeEntity!.id,
+      ),
+    enabled: Boolean(isAuthenticated && activeOrganisation && activeEntity),
+  });
+
+  const reconciliationQuery = useQuery({
+    queryKey: ['reconciliation-live', activeOrganisation?.id, activeEntity?.id],
+    queryFn: () =>
+      accountingService.getLiveReconciliation(
         activeOrganisation!.id,
         activeEntity!.id,
       ),
@@ -145,6 +156,7 @@ export function FinancialStatementStudioPage() {
   }
 
   const studio = studioQuery.data;
+  const reconciliation = reconciliationQuery.data;
   const postableAccounts = (accountsQuery.data ?? []).filter((a) => !a.isGroup);
   const mappings = mappingsQuery.data ?? [];
 
@@ -155,13 +167,24 @@ export function FinancialStatementStudioPage() {
         title="Financial Statement Studio"
         description={`${activeEntity.legalName} · Framework: ${activeEntity.accountingFramework} · Currency: ${activeEntity.baseCurrency}`}
         actions={
-          studio ? (
-            <Badge tone={studio.balanceSheet.isBalanced ? 'success' : 'error'}>
-              {studio.balanceSheet.isBalanced
-                ? 'Statements Balanced'
-                : `Imbalance: ${formatMinor(studio.balanceSheet.differenceMinor)}`}
-            </Badge>
-          ) : undefined
+          <div className="flex items-center gap-2">
+            {reconciliation && (
+              <Link to="/modules/reconciliation">
+                <Badge tone={reconciliation.isReadyForRelease ? 'success' : 'error'}>
+                  {reconciliation.isReadyForRelease
+                    ? 'Reconciliation: Ready'
+                    : `Reconciliation: Blocked (${reconciliation.failedCount} Failed)`}
+                </Badge>
+              </Link>
+            )}
+            {studio && (
+              <Badge tone={studio.balanceSheet.isBalanced ? 'success' : 'error'}>
+                {studio.balanceSheet.isBalanced
+                  ? 'Statements Balanced'
+                  : `Imbalance: ${formatMinor(studio.balanceSheet.differenceMinor)}`}
+              </Badge>
+            )}
+          </div>
         }
       />
 

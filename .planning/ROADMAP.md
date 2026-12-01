@@ -11,6 +11,7 @@
 - [x] **Phase 3: Accounting Core** (Milestone 3 — Validated)
 - [x] **Phase 6: Accounting Adjustments** (Milestone 4 — Validated)
 - [x] **Phase 7: Financial Statement Studio** (Milestone 5 — Validated)
+- [x] **Phase 8: Cross-Statement Reconciliation** (Milestone 6 — Validated)
 
 ---
 

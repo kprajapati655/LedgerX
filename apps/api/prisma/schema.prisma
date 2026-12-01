@@ -201,6 +201,7 @@ model Entity {
   adjustmentSchedules AdjustmentSchedule[]
   accountMappings     AccountMapping[]
   disclosureNotes     DisclosureNote[]
+  reconciliationRuns  ReconciliationRun[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -457,4 +458,21 @@ model DisclosureNote {
 
   @@unique([entityId, noteKey])
   @@index([entityId])
+}
+
+model ReconciliationRun {
+  id                String   @id @default(cuid())
+  entityId          String
+  asOfDate          String?
+  isReadyForRelease Boolean
+  passedCount       Int
+  failedCount       Int
+  warningCount      Int
+  reportJson        Json
+  runById           String
+  createdAt         DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, createdAt])
 }

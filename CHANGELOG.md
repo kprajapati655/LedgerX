@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.6.0] - 2026-12-01 (Milestone 6 — Phase 8)
+
+### Added
+- **Cross-Statement Reconciliation Engine (`@ledgerx/reporting-core`):**
+  - Implemented `runCrossStatementReconciliation` verifying 7 tie-outs (TB→BS, P&L→Equity, OCI→SoCE, Cash Flow→Cash, PPE Note→BS, Tax Expense→Disclosures, Equity Movements→SoCE), unmapped account detection, incomplete disclosure detection, and strict `isReadyForRelease` gating.
+- **Database Schema & API (`apps/api`):**
+  - Modeled and migrated `ReconciliationRun` (`add_phase8_reconciliation`) and implemented `ReconciliationModule` (`/live`, `/run`, `/history`) with `AuditLog` recording.
+- **Frontend Reconciliation & Studio Gate (`apps/web`):**
+  - Built `ReconciliationPage` (`/modules/reconciliation`) and integrated live release-readiness badge into `FinancialStatementStudioPage`.
+
 ## [0.5.0] - 2026-12-01 (Milestone 5 — Phase 7)
 
 ### Added

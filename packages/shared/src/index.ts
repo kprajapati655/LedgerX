@@ -307,3 +307,14 @@ export interface DisclosureNoteSummary {
   content: string;
   updatedAt: string;
 }
+
+export interface ReconciliationRunSummary {
+  id: string;
+  entityId: string;
+  asOfDate: string | null;
+  isReadyForRelease: boolean;
+  passedCount: number;
+  failedCount: number;
+  warningCount: number;
+  createdAt: string;
+}

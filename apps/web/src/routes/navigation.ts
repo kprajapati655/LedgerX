@@ -103,6 +103,14 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         description: 'Balance Sheet, Profit & Loss, OCI, Equity, and Cash Flow.',
       },
       {
+        id: 'reconciliation',
+        label: 'Cross-Statement Reconciliation',
+        path: '/modules/reconciliation',
+        phase: 'Phase 8',
+        implemented: true,
+        description: 'Mandatory cross-statement tie-outs and release-readiness gate.',
+      },
+      {
         id: 'standards',
         label: 'Standards Intelligence',
         path: '/modules/standards',

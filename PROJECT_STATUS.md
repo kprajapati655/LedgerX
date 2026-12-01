@@ -26,4 +26,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 3 (Accounting Core — CoA, Vouchers, General Ledger & Trial Balance):** `Validated`
 - **Phase 6 (Accounting Adjustments — Depreciation, Amortisation, Accruals, Prepayments, ECL):** `Validated`
 - **Phase 7 (Financial Statement Studio — Balance Sheet, P&L + OCI, Equity, Cash Flow, Notes):** `Validated`
-- **Phase 8–19:** `Not Started`
+- **Phase 8 (Cross-Statement Reconciliation — Tie-Outs & Release Gate):** `Validated`
+- **Phase 9–19:** `Not Started`

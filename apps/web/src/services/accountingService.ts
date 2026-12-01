@@ -1,10 +1,14 @@
-import type { FinancialStatementPackage } from '@ledgerx/reporting-core';
+import type {
+  CrossStatementReconciliationReport,
+  FinancialStatementPackage,
+} from '@ledgerx/reporting-core';
 import type {
   AccountMappingSummary,
   AccountSummary,
   AdjustmentScheduleSummary,
   DisclosureNoteSummary,
   LedgerReportResponse,
+  ReconciliationRunSummary,
   TrialBalanceReportResponse,
   VoucherSummary,
 } from '@ledgerx/shared';
@@ -216,6 +220,45 @@ export const accountingService = {
         organisationId,
         body: JSON.stringify(input),
       },
+    );
+  },
+
+  getLiveReconciliation(
+    organisationId: string,
+    entityId: string,
+  ): Promise<CrossStatementReconciliationReport> {
+    return apiRequest<CrossStatementReconciliationReport>(
+      `/organisations/${organisationId}/entities/${entityId}/reconciliation/live`,
+      { organisationId },
+    );
+  },
+
+  recordReconciliationRun(
+    organisationId: string,
+    entityId: string,
+  ): Promise<{
+    run: ReconciliationRunSummary;
+    report: CrossStatementReconciliationReport;
+  }> {
+    return apiRequest<{
+      run: ReconciliationRunSummary;
+      report: CrossStatementReconciliationReport;
+    }>(
+      `/organisations/${organisationId}/entities/${entityId}/reconciliation/run`,
+      {
+        method: 'POST',
+        organisationId,
+      },
+    );
+  },
+
+  listReconciliationHistory(
+    organisationId: string,
+    entityId: string,
+  ): Promise<ReconciliationRunSummary[]> {
+    return apiRequest<ReconciliationRunSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/reconciliation/history`,
+      { organisationId },
     );
   },
 };

@@ -8,6 +8,7 @@ import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccoun
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { FinancialStatementStudioPage } from '../features/financial-statements/FinancialStatementStudioPage';
 import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
+import { ReconciliationPage } from '../features/reconciliation/ReconciliationPage';
 import { TrialBalancePage } from '../features/trial-balance/TrialBalancePage';
 import { VouchersPage } from '../features/vouchers/VouchersPage';
 import { ModulePlaceholderPage } from '../features/workspace/ModulePlaceholderPage';
@@ -32,6 +33,7 @@ export function AppRoutes() {
           path="/modules/financial-statements"
           element={<FinancialStatementStudioPage />}
         />
+        <Route path="/modules/reconciliation" element={<ReconciliationPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
