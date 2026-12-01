@@ -364,3 +364,27 @@ export interface Ifrs18ConfigSummary {
   transitionNotes: string;
   updatedAt: string;
 }
+
+export type SourceDocumentStatusCode =
+  | 'UPLOADED'
+  | 'EXTRACTED'
+  | 'VERIFIED'
+  | 'POSTED';
+
+export interface SourceDocumentSummary {
+  id: string;
+  entityId: string;
+  documentType: string;
+  labMode: string;
+  documentNumber: string;
+  counterparty: string;
+  documentDate: string;
+  currency: string;
+  subtotalMinor: number;
+  taxMinor: number;
+  totalMinor: number;
+  extractionVerified: boolean;
+  status: SourceDocumentStatusCode;
+  postedVoucherId: string | null;
+  createdAt: string;
+}

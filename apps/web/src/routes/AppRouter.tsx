@@ -13,6 +13,7 @@ import { ReconciliationPage } from '../features/reconciliation/ReconciliationPag
 import { ScheduleIIIPage } from '../features/schedule-iii/ScheduleIIIPage';
 import { StandardsIntelligencePage } from '../features/standards/StandardsIntelligencePage';
 import { TrialBalancePage } from '../features/trial-balance/TrialBalancePage';
+import { VoucherLabPage } from '../features/voucher-lab/VoucherLabPage';
 import { VouchersPage } from '../features/vouchers/VouchersPage';
 import { ModulePlaceholderPage } from '../features/workspace/ModulePlaceholderPage';
 
@@ -40,6 +41,7 @@ export function AppRoutes() {
         <Route path="/modules/standards" element={<StandardsIntelligencePage />} />
         <Route path="/modules/schedule-iii" element={<ScheduleIIIPage />} />
         <Route path="/modules/ifrs18" element={<Ifrs18Page />} />
+        <Route path="/modules/voucher-lab" element={<VoucherLabPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

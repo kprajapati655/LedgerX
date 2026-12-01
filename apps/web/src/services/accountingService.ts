@@ -1,3 +1,4 @@
+import type { VoucherLabScenario } from '@ledgerx/accounting-core';
 import type {
   CrossStatementReconciliationReport,
   FinancialStatementPackage,
@@ -15,6 +16,7 @@ import type {
   Ifrs18ConfigSummary,
   LedgerReportResponse,
   ReconciliationRunSummary,
+  SourceDocumentSummary,
   TrialBalanceReportResponse,
   VoucherSummary,
 } from '@ledgerx/shared';
@@ -22,7 +24,9 @@ import type {
   CreateAccountInput,
   CreateAdjustmentScheduleInput,
   CreateIfrs18MpmInput,
+  CreateSourceDocumentInput,
   CreateVoucherInput,
+  PostSourceDocumentInput,
   ReverseVoucherInput,
   RunAdjustmentInput,
   UpsertAccountMappingInput,
@@ -31,6 +35,7 @@ import type {
   UpsertDisclosureNoteInput,
   UpsertIfrs18ClassificationInput,
   UpsertIfrs18ConfigInput,
+  VerifyExtractionInput,
 } from '@ledgerx/validation';
 import { apiRequest } from './apiClient';
 
@@ -401,6 +406,73 @@ export const accountingService = {
     return apiRequest<Ifrs18StatementPackage>(
       `/organisations/${organisationId}/entities/${entityId}/ifrs18/statement${qs}`,
       { organisationId },
+    );
+  },
+
+  listVoucherLabScenarios(
+    organisationId: string,
+    entityId: string,
+  ): Promise<VoucherLabScenario[]> {
+    return apiRequest<VoucherLabScenario[]>(
+      `/organisations/${organisationId}/entities/${entityId}/voucher-lab/scenarios`,
+      { organisationId },
+    );
+  },
+
+  listSourceDocuments(
+    organisationId: string,
+    entityId: string,
+  ): Promise<SourceDocumentSummary[]> {
+    return apiRequest<SourceDocumentSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/voucher-lab/documents`,
+      { organisationId },
+    );
+  },
+
+  createSourceDocument(
+    organisationId: string,
+    entityId: string,
+    input: CreateSourceDocumentInput,
+  ): Promise<SourceDocumentSummary> {
+    return apiRequest<SourceDocumentSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/voucher-lab/documents`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  verifySourceDocument(
+    organisationId: string,
+    entityId: string,
+    documentId: string,
+    input: VerifyExtractionInput,
+  ): Promise<SourceDocumentSummary> {
+    return apiRequest<SourceDocumentSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/voucher-lab/documents/${documentId}/verify`,
+      {
+        method: 'PATCH',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  postSourceDocument(
+    organisationId: string,
+    entityId: string,
+    documentId: string,
+    input: PostSourceDocumentInput,
+  ): Promise<SourceDocumentSummary> {
+    return apiRequest<SourceDocumentSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/voucher-lab/documents/${documentId}/post`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
     );
   },
 };

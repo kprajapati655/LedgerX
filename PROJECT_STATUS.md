@@ -30,4 +30,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 9 (Standards Intelligence — Catalogue, Search, Verification, Policies):** `Validated`
 - **Phase 10 (Schedule III & CARO 2020 — Divisions I/II/III, Comparatives, Applicability):** `Validated`
 - **Phase 11 (IFRS & IFRS 18 — 5 Categories, Mandatory Subtotals, MPMs, 2027 Effective Date):** `Validated`
-- **Phase 12–19:** `Not Started`
+- **Phase 12 (Source Document Simulator & Voucher Lab — 12 Types, 5 Modes, Verification Gate):** `Validated`
+- **Phase 13–19:** `Not Started`

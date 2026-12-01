@@ -14,6 +14,7 @@ import { ReconciliationModule } from './modules/reconciliation/reconciliation.mo
 import { ScheduleIiiModule } from './modules/schedule-iii/schedule-iii.module';
 import { StandardsModule } from './modules/standards/standards.module';
 import { TrialBalanceModule } from './modules/trial-balance/trial-balance.module';
+import { VoucherLabModule } from './modules/voucher-lab/voucher-lab.module';
 import { VouchersModule } from './modules/vouchers/vouchers.module';
 
 @Module({
@@ -37,6 +38,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     StandardsModule,
     ScheduleIiiModule,
     Ifrs18Module,
+    VoucherLabModule,
   ],
 })
 export class AppModule {}

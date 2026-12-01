@@ -88,6 +88,14 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         implemented: true,
         description: 'Depreciation, amortisation, accruals, prepayments, and ECL schedules.',
       },
+      {
+        id: 'voucher-lab',
+        label: 'Voucher Lab',
+        path: '/modules/voucher-lab',
+        phase: 'Phase 12',
+        implemented: true,
+        description: 'Source document extraction simulator and verified posting.',
+      },
     ],
   },
   {

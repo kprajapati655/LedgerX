@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.10.0] - 2026-12-01 (Milestone 10 — Phase 12)
+
+### Added
+- **Pure Voucher Lab Engine (`@ledgerx/accounting-core`):**
+  - Implemented `STARTER_VOUCHER_LAB_SCENARIOS`, `buildExtractionDraft`, and `evaluateVoucherLabAttempt` across 12 source document types and 5 lab modes (`GUIDED`, `PRACTICE`, `EXAMINATION`, `PROFESSIONAL`, `CASE_STUDY`), enforcing `extractionVerified` before posting.
+- **Database Schema & API (`apps/api`):**
+  - Modeled and migrated `SourceDocument` (`add_phase12_voucher_lab`) and implemented `VoucherLabModule` (`/scenarios`, `/documents`, `/verify`, `/post`).
+- **Voucher Lab UI (`apps/web`):**
+  - Built `VoucherLabPage` (`/modules/voucher-lab`) with mode selector, scenario loader, extraction simulator, verification gate, and posting to Vouchers/General Ledger.
+
 ## [0.9.0] - 2026-12-01 (Milestone 9 — Phase 11)
 
 ### Added

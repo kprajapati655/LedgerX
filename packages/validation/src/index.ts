@@ -346,6 +346,49 @@ export const createIfrs18MpmSchema = z.object({
     .min(1, 'At least one reconciling adjustment is required'),
 });
 
+export const sourceDocumentTypeSchema = z.enum([
+  'SALES_INVOICE',
+  'PURCHASE_INVOICE',
+  'RECEIPT',
+  'PAYMENT',
+  'BANK_STATEMENT',
+  'EXPENSE_BILL',
+  'FIXED_ASSET_INVOICE',
+  'CREDIT_NOTE',
+  'DEBIT_NOTE',
+  'LOAN_AGREEMENT',
+  'PAYROLL_DOCUMENT',
+  'CONTRACT',
+]);
+
+export const voucherLabModeSchema = z.enum([
+  'GUIDED',
+  'PRACTICE',
+  'EXAMINATION',
+  'PROFESSIONAL',
+  'CASE_STUDY',
+]);
+
+export const createSourceDocumentSchema = z.object({
+  documentType: sourceDocumentTypeSchema,
+  labMode: voucherLabModeSchema.default('GUIDED'),
+  documentNumber: z.string().trim().min(2).max(64),
+  counterparty: z.string().trim().min(2).max(160),
+  documentDate: isoDateSchema,
+  currency: currencyCodeSchema,
+  subtotalMinor: nonNegativeMinorUnitSchema,
+  taxMinor: nonNegativeMinorUnitSchema.default(0),
+});
+
+export const verifyExtractionSchema = z.object({
+  subtotalMinor: nonNegativeMinorUnitSchema,
+  taxMinor: nonNegativeMinorUnitSchema,
+  documentNumber: z.string().trim().min(2).max(64),
+  counterparty: z.string().trim().min(2).max(160),
+});
+
+export const postSourceDocumentSchema = createVoucherSchema;
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -379,5 +422,8 @@ export type UpsertIfrs18ClassificationInput = z.infer<
   typeof upsertIfrs18ClassificationSchema
 >;
 export type CreateIfrs18MpmInput = z.infer<typeof createIfrs18MpmSchema>;
+export type CreateSourceDocumentInput = z.infer<typeof createSourceDocumentSchema>;
+export type VerifyExtractionInput = z.infer<typeof verifyExtractionSchema>;
+export type PostSourceDocumentInput = z.infer<typeof postSourceDocumentSchema>;
 
 export { z };

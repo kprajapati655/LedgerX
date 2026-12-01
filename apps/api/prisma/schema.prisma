@@ -145,6 +145,36 @@ enum Ifrs18ComparableSubtotal {
   PROFIT_FOR_THE_YEAR
 }
 
+enum SourceDocumentType {
+  SALES_INVOICE
+  PURCHASE_INVOICE
+  RECEIPT
+  PAYMENT
+  BANK_STATEMENT
+  EXPENSE_BILL
+  FIXED_ASSET_INVOICE
+  CREDIT_NOTE
+  DEBIT_NOTE
+  LOAN_AGREEMENT
+  PAYROLL_DOCUMENT
+  CONTRACT
+}
+
+enum VoucherLabMode {
+  GUIDED
+  PRACTICE
+  EXAMINATION
+  PROFESSIONAL
+  CASE_STUDY
+}
+
+enum SourceDocumentStatus {
+  UPLOADED
+  EXTRACTED
+  VERIFIED
+  POSTED
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -266,6 +296,7 @@ model Entity {
   ifrs18Config        Ifrs18EntityConfig?
   ifrs18Classes       Ifrs18AccountClassification[]
   ifrs18Mpms          Ifrs18Mpm[]
+  sourceDocuments     SourceDocument[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -688,4 +719,30 @@ model Ifrs18Mpm {
 
   @@unique([entityId, name])
   @@index([entityId])
+}
+
+model SourceDocument {
+  id                 String               @id @default(cuid())
+  entityId           String
+  documentType       SourceDocumentType
+  labMode            VoucherLabMode       @default(GUIDED)
+  documentNumber     String
+  counterparty       String
+  documentDate       DateTime
+  currency           String
+  subtotalMinor      BigInt
+  taxMinor           BigInt               @default(0)
+  totalMinor         BigInt
+  extractionVerified Boolean              @default(false)
+  verifiedById       String?
+  verifiedAt         DateTime?
+  status             SourceDocumentStatus @default(EXTRACTED)
+  postedVoucherId    String?              @unique
+  createdById        String
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, status])
 }
