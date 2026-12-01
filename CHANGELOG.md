@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.12.0] - 2026-12-01 (Milestone 12 — Phase 14)
+
+### Added
+- **Pure Version-Controlled Tax Engine (`@ledgerx/accounting-core`):**
+  - Implemented `STARTER_TAX_RULES`, `resolveTaxRuleVersion`, `computeGstBreakdown`, `evaluateGstReconciliationLine`, `computeWithholdingTax`, and `computeCurrentAndDeferredTax` covering India GST/CGST/SGST/IGST/ITC, TDS/TCS, Current/Deferred Tax, and international VAT/Sales Tax/Corporate Tax/Withholding Tax rules.
+- **Database Schema & API (`apps/api`):**
+  - Added `TaxRule`, `TaxTransaction`, `GstReconciliationEntry`, and `IncomeTaxComputation` (`add_phase14_taxation`) and implemented `TaxationModule` (`/taxation/rules`, `/transactions`, `/gst-reconciliation`, `/income-tax`).
+- **Taxation UI (`apps/web`):**
+  - Built `TaxationPage` (`/modules/taxation`) with tabs for Versioned Tax Rules, GST & ITC / TDS & TCS, GST ITC Reconciliation, and Current & Deferred Income Tax.
+
 ## [0.11.0] - 2026-12-01 (Milestone 11 — Phase 13)
 
 ### Added

@@ -153,7 +153,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Audit & Assurance',
         path: '/modules/audit',
         phase: 'Phase 13',
-        implemented: false,
+        implemented: true,
         description: 'Immutable audit trail, working papers, and CARO checks.',
       },
       {
@@ -161,7 +161,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Taxation',
         path: '/modules/taxation',
         phase: 'Phase 14',
-        implemented: false,
+        implemented: true,
         description: 'GST, Income Tax, TDS/TCS, and Deferred Tax.',
       },
     ],

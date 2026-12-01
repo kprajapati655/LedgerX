@@ -298,6 +298,9 @@ model Entity {
   ifrs18Mpms          Ifrs18Mpm[]
   sourceDocuments     SourceDocument[]
   auditEngagements    AuditEngagement[]
+  taxTransactions     TaxTransaction[]
+  gstReconciliations  GstReconciliationEntry[]
+  incomeTaxComputations IncomeTaxComputation[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -905,4 +908,94 @@ model AuditReport {
   engagement AuditEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
 
   @@index([engagementId])
+}
+
+enum TaxCategory {
+  GST
+  TDS
+  TCS
+  INCOME_TAX
+  DEFERRED_TAX
+  VAT
+  SALES_TAX
+  CORPORATE_TAX
+  WITHHOLDING_TAX
+}
+
+model TaxRule {
+  id             String      @id @default(cuid())
+  jurisdiction   String
+  taxCategory    TaxCategory
+  ruleCode       String
+  title          String
+  versionNumber  Int
+  rateBps        Int
+  thresholdMinor BigInt      @default(0)
+  effectiveFrom  DateTime
+  effectiveTo    DateTime?
+  isActive       Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+
+  @@unique([jurisdiction, ruleCode, versionNumber])
+  @@index([jurisdiction, taxCategory, effectiveFrom])
+}
+
+model TaxTransaction {
+  id                 String      @id @default(cuid())
+  entityId           String
+  taxCategory        TaxCategory
+  ruleCode           String
+  counterpartyName   String
+  counterpartyTaxId  String      @default("")
+  transactionDate    DateTime
+  taxableAmountMinor BigInt
+  cgstMinor          BigInt      @default(0)
+  sgstMinor          BigInt      @default(0)
+  igstMinor          BigInt      @default(0)
+  itcEligible        Boolean     @default(true)
+  withholdingMinor   BigInt      @default(0)
+  totalTaxMinor      BigInt
+  createdById        String
+  createdAt          DateTime    @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, taxCategory, transactionDate])
+}
+
+model GstReconciliationEntry {
+  id             String   @id @default(cuid())
+  entityId       String
+  invoiceNumber  String
+  supplierGstin  String
+  booksTaxMinor  BigInt
+  portalTaxMinor BigInt
+  varianceMinor  BigInt
+  matchStatus    String
+  createdById    String
+  createdAt      DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, matchStatus])
+}
+
+model IncomeTaxComputation {
+  id                        String   @id @default(cuid())
+  entityId                  String
+  financialYearLabel        String
+  accountingProfitMinor     BigInt
+  permanentDiffMinor        BigInt   @default(0)
+  temporaryDiffMinor        BigInt   @default(0)
+  taxableIncomeMinor        BigInt
+  currentTaxMinor           BigInt
+  deferredTaxAssetMinor     BigInt   @default(0)
+  deferredTaxLiabilityMinor BigInt   @default(0)
+  effectiveTaxRateBps       Int
+  createdById               String
+  createdAt                 DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, financialYearLabel])
 }

@@ -15,10 +15,14 @@ import type {
   CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
+  GstReconciliationEntrySummary,
   Ifrs18ConfigSummary,
+  IncomeTaxComputationSummary,
   LedgerReportResponse,
   ReconciliationRunSummary,
   SourceDocumentSummary,
+  TaxRuleSummary,
+  TaxTransactionSummary,
   TrialBalanceReportResponse,
   VoucherSummary,
 } from '@ledgerx/shared';
@@ -31,8 +35,12 @@ import type {
   CreateAuditReportInput,
   CreateAuditRiskInput,
   CreateAuditWorkingPaperInput,
+  CreateGstReconciliationInput,
   CreateIfrs18MpmInput,
+  CreateIncomeTaxComputationInput,
   CreateSourceDocumentInput,
+  CreateTaxRuleInput,
+  CreateTaxTransactionInput,
   CreateVoucherInput,
   PostSourceDocumentInput,
   RespondAuditObservationInput,
@@ -671,6 +679,92 @@ export const accountingService = {
     return apiRequest(
       `/organisations/${organisationId}/entities/${entityId}/audit/logs/verify`,
       { organisationId },
+    );
+  },
+
+  listTaxRules(
+    organisationId: string,
+    entityId: string,
+    jurisdiction?: string,
+  ): Promise<TaxRuleSummary[]> {
+    const query = jurisdiction ? `?jurisdiction=${encodeURIComponent(jurisdiction)}` : '';
+    return apiRequest<TaxRuleSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/rules${query}`,
+      { organisationId },
+    );
+  },
+
+  createTaxRule(
+    organisationId: string,
+    entityId: string,
+    input: CreateTaxRuleInput,
+  ): Promise<TaxRuleSummary> {
+    return apiRequest<TaxRuleSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/rules`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listTaxTransactions(
+    organisationId: string,
+    entityId: string,
+  ): Promise<TaxTransactionSummary[]> {
+    return apiRequest<TaxTransactionSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/transactions`,
+      { organisationId },
+    );
+  },
+
+  createTaxTransaction(
+    organisationId: string,
+    entityId: string,
+    input: CreateTaxTransactionInput,
+  ): Promise<TaxTransactionSummary> {
+    return apiRequest<TaxTransactionSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/transactions`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listGstReconciliation(
+    organisationId: string,
+    entityId: string,
+  ): Promise<GstReconciliationEntrySummary[]> {
+    return apiRequest<GstReconciliationEntrySummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/gst-reconciliation`,
+      { organisationId },
+    );
+  },
+
+  createGstReconciliation(
+    organisationId: string,
+    entityId: string,
+    input: CreateGstReconciliationInput,
+  ): Promise<GstReconciliationEntrySummary> {
+    return apiRequest<GstReconciliationEntrySummary>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/gst-reconciliation`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  listIncomeTaxComputations(
+    organisationId: string,
+    entityId: string,
+  ): Promise<IncomeTaxComputationSummary[]> {
+    return apiRequest<IncomeTaxComputationSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/income-tax`,
+      { organisationId },
+    );
+  },
+
+  createIncomeTaxComputation(
+    organisationId: string,
+    entityId: string,
+    input: CreateIncomeTaxComputationInput,
+  ): Promise<IncomeTaxComputationSummary> {
+    return apiRequest<IncomeTaxComputationSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/taxation/income-tax`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
     );
   },
 };

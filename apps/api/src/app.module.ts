@@ -14,6 +14,7 @@ import { OrganisationsModule } from './modules/organisations/organisations.modul
 import { ReconciliationModule } from './modules/reconciliation/reconciliation.module';
 import { ScheduleIiiModule } from './modules/schedule-iii/schedule-iii.module';
 import { StandardsModule } from './modules/standards/standards.module';
+import { TaxationModule } from './modules/taxation/taxation.module';
 import { TrialBalanceModule } from './modules/trial-balance/trial-balance.module';
 import { VoucherLabModule } from './modules/voucher-lab/voucher-lab.module';
 import { VouchersModule } from './modules/vouchers/vouchers.module';
@@ -41,6 +42,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     Ifrs18Module,
     VoucherLabModule,
     AuditModule,
+    TaxationModule,
   ],
 })
 export class AppModule {}

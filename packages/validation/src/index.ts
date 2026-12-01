@@ -468,6 +468,56 @@ export const createAuditReportSchema = z.object({
   keyAuditMatters: z.string().trim().max(4000).default(''),
 });
 
+export const taxCategorySchema = z.enum([
+  'GST',
+  'TDS',
+  'TCS',
+  'INCOME_TAX',
+  'DEFERRED_TAX',
+  'VAT',
+  'SALES_TAX',
+  'CORPORATE_TAX',
+  'WITHHOLDING_TAX',
+]);
+
+export const createTaxRuleSchema = z.object({
+  jurisdiction: z.string().trim().min(2).max(10).transform((s) => s.toUpperCase()),
+  taxCategory: taxCategorySchema,
+  ruleCode: z.string().trim().min(2).max(48).transform((s) => s.toUpperCase()),
+  title: z.string().trim().min(3).max(160),
+  rateBps: z.number().int().min(0).max(10000),
+  thresholdMinor: nonNegativeMinorUnitSchema.default(0),
+  effectiveFrom: isoDateSchema,
+  effectiveTo: isoDateSchema.nullable().optional(),
+});
+
+export const createTaxTransactionSchema = z.object({
+  ruleCode: z.string().trim().min(2).max(48),
+  jurisdiction: z.string().trim().min(2).max(10).default('IN'),
+  transactionDate: isoDateSchema,
+  counterpartyName: z.string().trim().min(2).max(160),
+  counterpartyTaxId: z.string().trim().max(32).default(''),
+  taxableAmountMinor: nonNegativeMinorUnitSchema,
+  supplierStateCode: z.string().trim().min(2).max(10).default('MH'),
+  recipientStateCode: z.string().trim().min(2).max(10).default('MH'),
+  itcEligible: z.boolean().default(true),
+});
+
+export const createGstReconciliationSchema = z.object({
+  invoiceNumber: z.string().trim().min(1).max(64),
+  supplierGstin: z.string().trim().min(2).max(32),
+  booksTaxMinor: nonNegativeMinorUnitSchema,
+  portalTaxMinor: nonNegativeMinorUnitSchema,
+});
+
+export const createIncomeTaxComputationSchema = z.object({
+  financialYearLabel: z.string().trim().min(2).max(32),
+  accountingProfitMinor: z.number().int().refine(Number.isSafeInteger),
+  permanentDiffMinor: z.number().int().refine(Number.isSafeInteger).default(0),
+  temporaryDiffMinor: z.number().int().refine(Number.isSafeInteger).default(0),
+  taxRateBps: z.number().int().min(0).max(10000).default(2517),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -524,5 +574,15 @@ export type RespondAuditObservationInput = z.infer<
   typeof respondAuditObservationSchema
 >;
 export type CreateAuditReportInput = z.infer<typeof createAuditReportSchema>;
+export type CreateTaxRuleInput = z.infer<typeof createTaxRuleSchema>;
+export type CreateTaxTransactionInput = z.infer<
+  typeof createTaxTransactionSchema
+>;
+export type CreateGstReconciliationInput = z.infer<
+  typeof createGstReconciliationSchema
+>;
+export type CreateIncomeTaxComputationInput = z.infer<
+  typeof createIncomeTaxComputationSchema
+>;
 
 export { z };

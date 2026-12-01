@@ -13,6 +13,7 @@ import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
 import { ReconciliationPage } from '../features/reconciliation/ReconciliationPage';
 import { ScheduleIIIPage } from '../features/schedule-iii/ScheduleIIIPage';
 import { StandardsIntelligencePage } from '../features/standards/StandardsIntelligencePage';
+import { TaxationPage } from '../features/taxation/TaxationPage';
 import { TrialBalancePage } from '../features/trial-balance/TrialBalancePage';
 import { VoucherLabPage } from '../features/voucher-lab/VoucherLabPage';
 import { VouchersPage } from '../features/vouchers/VouchersPage';
@@ -44,6 +45,7 @@ export function AppRoutes() {
         <Route path="/modules/ifrs18" element={<Ifrs18Page />} />
         <Route path="/modules/voucher-lab" element={<VoucherLabPage />} />
         <Route path="/modules/audit" element={<AuditAssurancePage />} />
+        <Route path="/modules/taxation" element={<TaxationPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

@@ -410,3 +410,59 @@ export interface AuditLogVerificationSummary {
   brokenAtLogId: string | null;
   reason: string | null;
 }
+
+export interface TaxRuleSummary {
+  id: string;
+  jurisdiction: string;
+  taxCategory: string;
+  ruleCode: string;
+  title: string;
+  versionNumber: number;
+  rateBps: number;
+  thresholdMinor: number;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  isActive: boolean;
+}
+
+export interface TaxTransactionSummary {
+  id: string;
+  entityId: string;
+  taxCategory: string;
+  ruleCode: string;
+  counterpartyName: string;
+  counterpartyTaxId: string;
+  transactionDate: string;
+  taxableAmountMinor: number;
+  cgstMinor: number;
+  sgstMinor: number;
+  igstMinor: number;
+  itcEligible: boolean;
+  withholdingMinor: number;
+  totalTaxMinor: number;
+}
+
+export interface GstReconciliationEntrySummary {
+  id: string;
+  entityId: string;
+  invoiceNumber: string;
+  supplierGstin: string;
+  booksTaxMinor: number;
+  portalTaxMinor: number;
+  varianceMinor: number;
+  matchStatus: string;
+  createdAt: string;
+}
+
+export interface IncomeTaxComputationSummary {
+  id: string;
+  entityId: string;
+  financialYearLabel: string;
+  accountingProfitMinor: number;
+  taxableIncomeMinor: number;
+  currentTaxMinor: number;
+  deferredTaxAssetMinor: number;
+  deferredTaxLiabilityMinor: number;
+  effectiveTaxRateBps: number;
+  createdAt: string;
+}
