@@ -5,6 +5,7 @@ import { AuthModule } from './modules/authentication/auth.module';
 import { ChartOfAccountsModule } from './modules/chart-of-accounts/chart-of-accounts.module';
 import { DatabaseModule } from './modules/database/database.module';
 import { EntitiesModule } from './modules/entities/entities.module';
+import { FinancialStatementsModule } from './modules/financial-statements/financial-statements.module';
 import { HealthModule } from './modules/health/health.module';
 import { LedgerModule } from './modules/ledger/ledger.module';
 import { OrganisationsModule } from './modules/organisations/organisations.module';
@@ -27,6 +28,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     LedgerModule,
     TrialBalanceModule,
     AdjustmentsModule,
+    FinancialStatementsModule,
   ],
 })
 export class AppModule {}

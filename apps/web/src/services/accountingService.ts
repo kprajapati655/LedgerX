@@ -1,6 +1,9 @@
+import type { FinancialStatementPackage } from '@ledgerx/reporting-core';
 import type {
+  AccountMappingSummary,
   AccountSummary,
   AdjustmentScheduleSummary,
+  DisclosureNoteSummary,
   LedgerReportResponse,
   TrialBalanceReportResponse,
   VoucherSummary,
@@ -11,6 +14,8 @@ import type {
   CreateVoucherInput,
   ReverseVoucherInput,
   RunAdjustmentInput,
+  UpsertAccountMappingInput,
+  UpsertDisclosureNoteInput,
 } from '@ledgerx/validation';
 import { apiRequest } from './apiClient';
 
@@ -156,6 +161,56 @@ export const accountingService = {
   ): Promise<AdjustmentScheduleSummary> {
     return apiRequest<AdjustmentScheduleSummary>(
       `/organisations/${organisationId}/entities/${entityId}/adjustments/${scheduleId}/run`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  getFinancialStatementStudio(
+    organisationId: string,
+    entityId: string,
+  ): Promise<FinancialStatementPackage> {
+    return apiRequest<FinancialStatementPackage>(
+      `/organisations/${organisationId}/entities/${entityId}/financial-statements/studio`,
+      { organisationId },
+    );
+  },
+
+  listAccountMappings(
+    organisationId: string,
+    entityId: string,
+  ): Promise<AccountMappingSummary[]> {
+    return apiRequest<AccountMappingSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/financial-statements/mappings`,
+      { organisationId },
+    );
+  },
+
+  upsertAccountMapping(
+    organisationId: string,
+    entityId: string,
+    input: UpsertAccountMappingInput,
+  ): Promise<AccountMappingSummary> {
+    return apiRequest<AccountMappingSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/financial-statements/mappings`,
+      {
+        method: 'PUT',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  upsertDisclosureNote(
+    organisationId: string,
+    entityId: string,
+    input: UpsertDisclosureNoteInput,
+  ): Promise<DisclosureNoteSummary> {
+    return apiRequest<DisclosureNoteSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/financial-statements/notes`,
       {
         method: 'POST',
         organisationId,

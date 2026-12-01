@@ -6,6 +6,7 @@ import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccountsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { FinancialStatementStudioPage } from '../features/financial-statements/FinancialStatementStudioPage';
 import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
 import { TrialBalancePage } from '../features/trial-balance/TrialBalancePage';
 import { VouchersPage } from '../features/vouchers/VouchersPage';
@@ -27,6 +28,10 @@ export function AppRoutes() {
         <Route path="/modules/general-ledger" element={<GeneralLedgerPage />} />
         <Route path="/modules/trial-balance" element={<TrialBalancePage />} />
         <Route path="/modules/adjustments" element={<AdjustmentsPage />} />
+        <Route
+          path="/modules/financial-statements"
+          element={<FinancialStatementStudioPage />}
+        />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

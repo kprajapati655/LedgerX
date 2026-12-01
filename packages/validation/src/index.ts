@@ -209,6 +209,19 @@ export const runAdjustmentSchema = z.object({
   overrideAmountMinor: nonNegativeMinorUnitSchema.optional(),
 });
 
+export const upsertAccountMappingSchema = z.object({
+  accountId: z.string().min(1, 'Account is required'),
+  lineCategory: z.string().trim().min(2).max(80),
+  noteNumber: z.string().trim().max(24).nullable().optional(),
+  displayOrder: z.number().int().min(0).max(10000).default(0),
+});
+
+export const upsertDisclosureNoteSchema = z.object({
+  noteKey: z.string().trim().min(2).max(64),
+  title: z.string().trim().min(2).max(160),
+  content: z.string().trim().min(1).max(10000),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -222,5 +235,11 @@ export type CreateAdjustmentScheduleInput = z.infer<
   typeof createAdjustmentScheduleSchema
 >;
 export type RunAdjustmentInput = z.infer<typeof runAdjustmentSchema>;
+export type UpsertAccountMappingInput = z.infer<
+  typeof upsertAccountMappingSchema
+>;
+export type UpsertDisclosureNoteInput = z.infer<
+  typeof upsertDisclosureNoteSchema
+>;
 
 export { z };

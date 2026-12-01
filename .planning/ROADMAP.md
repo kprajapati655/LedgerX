@@ -10,6 +10,7 @@
 - [x] **Phase 2: Authentication, Organisations & Entities** (Milestone 2 — Validated)
 - [x] **Phase 3: Accounting Core** (Milestone 3 — Validated)
 - [x] **Phase 6: Accounting Adjustments** (Milestone 4 — Validated)
+- [x] **Phase 7: Financial Statement Studio** (Milestone 5 — Validated)
 
 ---
 

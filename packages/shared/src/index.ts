@@ -42,7 +42,9 @@ export type PermissionCode =
   | 'ledger:read'
   | 'adjustment:read'
   | 'adjustment:manage'
-  | 'adjustment:post';
+  | 'adjustment:post'
+  | 'reporting:read'
+  | 'reporting:manage';
 
 export type AccountingFrameworkCode = 'IFRS' | 'IND_AS' | 'US_GAAP';
 export type FinancialYearStatusCode = 'OPEN' | 'CLOSED';
@@ -283,4 +285,25 @@ export interface AdjustmentScheduleSummary {
   periodsRun: number;
   isActive: boolean;
   runs: AdjustmentRunSummary[];
+}
+
+export interface AccountMappingSummary {
+  id: string;
+  entityId: string;
+  accountId: string;
+  accountCode: string;
+  accountName: string;
+  accountType: AccountTypeCode;
+  lineCategory: string;
+  noteNumber: string | null;
+  displayOrder: number;
+}
+
+export interface DisclosureNoteSummary {
+  id: string;
+  entityId: string;
+  noteKey: string;
+  title: string;
+  content: string;
+  updatedAt: string;
 }

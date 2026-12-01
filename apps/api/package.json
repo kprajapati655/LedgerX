@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@ledgerx/accounting-core": "*",
+    "@ledgerx/reporting-core": "*",
     "@ledgerx/shared": "*",
     "@ledgerx/validation": "*",
     "@nestjs/common": "^11.0.0",

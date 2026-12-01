@@ -199,6 +199,8 @@ model Entity {
   vouchers            Voucher[]
   ledgerEntries       LedgerEntry[]
   adjustmentSchedules AdjustmentSchedule[]
+  accountMappings     AccountMapping[]
+  disclosureNotes     DisclosureNote[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -299,6 +301,7 @@ model Account {
   ledgerEntries       LedgerEntry[]
   debitSchedules      AdjustmentSchedule[] @relation("AdjustmentDebitAccount")
   creditSchedules     AdjustmentSchedule[] @relation("AdjustmentCreditAccount")
+  statementMapping    AccountMapping?
 
   @@unique([entityId, code])
   @@index([entityId, type])
@@ -422,4 +425,36 @@ model AdjustmentRun {
 
   @@unique([scheduleId, accountingPeriodId])
   @@index([accountingPeriodId])
+}
+
+model AccountMapping {
+  id           String   @id @default(cuid())
+  entityId     String
+  accountId    String   @unique
+  lineCategory String
+  noteNumber   String?
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  entity  Entity  @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, lineCategory])
+}
+
+model DisclosureNote {
+  id        String   @id @default(cuid())
+  entityId  String
+  noteKey   String
+  title     String
+  content   String
+  updatedBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, noteKey])
+  @@index([entityId])
 }

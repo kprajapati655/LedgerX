@@ -2,6 +2,18 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.5.0] - 2026-12-01 (Milestone 5 — Phase 7)
+
+### Added
+- **Pure Reporting Engine (`@ledgerx/reporting-core`):**
+  - Implemented `buildFinancialStatementPackage` and `inferStatementCategory` generating Balance Sheet, Profit & Loss + OCI, Statement of Changes in Equity, Indirect Cash Flow Statement, and Notes to Accounts schedules with unit tests.
+- **Database Schema & RBAC (`apps/api`):**
+  - Modeled and migrated `AccountMapping` and `DisclosureNote` (`add_phase7_financial_statements`) and seeded `reporting:read` and `reporting:manage` permissions.
+- **Financial Statements API (`apps/api`):**
+  - Implemented `FinancialStatementsModule` (`/api/organisations/:organisationId/entities/:entityId/financial-statements/studio`, `mappings`, `notes`) backed by `TrialBalanceService`.
+- **Financial Statement Studio UI (`apps/web`):**
+  - Built tabbed `FinancialStatementStudioPage` (`/modules/financial-statements`) with right-aligned `tabular-nums` financial tables and account mapping / disclosure note editors.
+
 ## [0.4.0] - 2026-12-01 (Milestone 4 — Phase 6)
 
 ### Added

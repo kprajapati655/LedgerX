@@ -1,12 +1,12 @@
 # LedgerX — Database Schema
 
-**Status:** `Validated` for **Phase 2**, **Phase 3**, and **Phase 6**. Phases 7–19 tables remain `Not Started`.
+**Status:** `Validated` for **Phase 2**, **Phase 3**, **Phase 6**, and **Phase 7**. Phases 8–19 tables remain `Not Started`.
 
 ## Technology
 
 - **Database:** PostgreSQL (`localhost:5432/ledgerx`)
 - **ORM:** Prisma (`apps/api/prisma/schema.prisma`)
-- **Migrations:** `init_phase2_identity_orgs`, `add_phase3_accounting_core`, `add_phase6_adjustments` + RBAC seed (`apps/api/prisma/seed.ts`)
+- **Migrations:** `init_phase2_identity_orgs`, `add_phase3_accounting_core`, `add_phase6_adjustments`, `add_phase7_financial_statements` + RBAC seed (`apps/api/prisma/seed.ts`)
 
 ## Implemented Phase 2 Tables
 
@@ -23,9 +23,13 @@
 
 ## Implemented Phase 6 Tables
 
-- **Accounting Adjustments:** `AdjustmentSchedule` (`AdjustmentType`, `DepreciationMethod`, `standardReference`, debit/credit account FKs, `BigInt totalAmountMinor`, `BigInt residualValueMinor`, `usefulLifePeriods`, `annualRateBps`, `BigInt recognizedMinor`), `AdjustmentRun` (links `scheduleId`, `accountingPeriodId`, and posted `voucherId`, unique per `[scheduleId, accountingPeriodId]`)
+- **Accounting Adjustments:** `AdjustmentSchedule`, `AdjustmentRun` (unique per `[scheduleId, accountingPeriodId]`, linked to posted `Voucher`)
 
-## Planned Core Entities for Phase 7+ (`MASTER_SPEC.md` PART 19)
+## Implemented Phase 7 Tables
 
-- **Standards & Reporting:** `Standards`, `Standard Versions`, `Official Sources`, `Accounting Policies`, `Account Mappings`, `Financial Statements`, `Equity Movements`, `Disclosures`, `Reconciliations`
+- **Financial Statement Studio:** `AccountMapping` (account-to-statement line category and note number), `DisclosureNote` (entity-level structured notes to accounts)
+
+## Planned Core Entities for Phase 8+ (`MASTER_SPEC.md` PART 19)
+
+- **Standards & Reconciliation:** `Standards`, `Standard Versions`, `Official Sources`, `Accounting Policies`, `Reconciliations`
 - **Tax, Compliance & Learning:** `Tax Rules`, `Compliance Rules`, `Documents`, `Approvals`, `Learning Courses`, `Questions`, `Exam Attempts`

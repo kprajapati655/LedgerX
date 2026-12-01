@@ -20,6 +20,8 @@ const PERMISSIONS = [
   { code: 'adjustment:read', description: 'View accounting adjustment schedules and runs' },
   { code: 'adjustment:manage', description: 'Create accounting adjustment schedules' },
   { code: 'adjustment:post', description: 'Execute period adjustment runs and post adjustment vouchers' },
+  { code: 'reporting:read', description: 'View Financial Statement Studio and Notes to Accounts' },
+  { code: 'reporting:manage', description: 'Configure statement account mappings and disclosure notes' },
 ] as const;
 
 const ROLE_DEFINITIONS = [
@@ -53,6 +55,8 @@ const ROLE_DEFINITIONS = [
       'adjustment:read',
       'adjustment:manage',
       'adjustment:post',
+      'reporting:read',
+      'reporting:manage',
     ],
   },
   {
@@ -67,6 +71,7 @@ const ROLE_DEFINITIONS = [
       'voucher:read',
       'ledger:read',
       'adjustment:read',
+      'reporting:read',
     ],
   },
   {
@@ -80,6 +85,7 @@ const ROLE_DEFINITIONS = [
       'voucher:read',
       'ledger:read',
       'adjustment:read',
+      'reporting:read',
     ],
   },
 ] as const;

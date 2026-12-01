@@ -99,7 +99,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Statement Studio',
         path: '/modules/financial-statements',
         phase: 'Phase 7',
-        implemented: false,
+        implemented: true,
         description: 'Balance Sheet, Profit & Loss, OCI, Equity, and Cash Flow.',
       },
       {
