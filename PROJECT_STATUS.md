@@ -24,4 +24,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 1 (Design System & App Shell):** `Validated`
 - **Phase 2 (Authentication, Organisations & Entities):** `Validated`
 - **Phase 3 (Accounting Core — CoA, Vouchers, General Ledger & Trial Balance):** `Validated`
-- **Phase 4–19:** `Not Started`
+- **Phase 6 (Accounting Adjustments — Depreciation, Amortisation, Accruals, Prepayments, ECL):** `Validated`
+- **Phase 7–19:** `Not Started`

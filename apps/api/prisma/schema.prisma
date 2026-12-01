@@ -64,6 +64,29 @@ enum VoucherStatus {
   REVERSED
 }
 
+enum AdjustmentType {
+  DEPRECIATION
+  AMORTISATION
+  ACCRUAL
+  PREPAYMENT
+  PROVISION
+  BAD_DEBTS
+  ECL
+  IMPAIRMENT
+  INVENTORY
+  DEFERRED_TAX
+  CURRENT_TAX
+  FOREIGN_EXCHANGE
+  LEASE
+  EMPLOYEE_BENEFITS
+  FAIR_VALUE
+}
+
+enum DepreciationMethod {
+  STRAIGHT_LINE
+  WRITTEN_DOWN_VALUE
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -172,9 +195,10 @@ model Entity {
   organisation   Organisation    @relation(fields: [organisationId], references: [id], onDelete: Cascade)
   branches       Branch[]
   financialYears FinancialYear[]
-  accounts       Account[]
-  vouchers       Voucher[]
-  ledgerEntries  LedgerEntry[]
+  accounts            Account[]
+  vouchers            Voucher[]
+  ledgerEntries       LedgerEntry[]
+  adjustmentSchedules AdjustmentSchedule[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -225,9 +249,10 @@ model AccountingPeriod {
   createdAt       DateTime               @default(now())
   updatedAt       DateTime               @updatedAt
 
-  financialYear FinancialYear @relation(fields: [financialYearId], references: [id], onDelete: Cascade)
-  vouchers      Voucher[]
-  ledgerEntries LedgerEntry[]
+  financialYear  FinancialYear    @relation(fields: [financialYearId], references: [id], onDelete: Cascade)
+  vouchers       Voucher[]
+  ledgerEntries  LedgerEntry[]
+  adjustmentRuns AdjustmentRun[]
 
   @@unique([financialYearId, periodNumber])
   @@index([financialYearId])
@@ -270,8 +295,10 @@ model Account {
   entity        Entity        @relation(fields: [entityId], references: [id], onDelete: Cascade)
   parent        Account?      @relation("AccountHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
   children      Account[]     @relation("AccountHierarchy")
-  voucherLines  VoucherLine[]
-  ledgerEntries LedgerEntry[]
+  voucherLines        VoucherLine[]
+  ledgerEntries       LedgerEntry[]
+  debitSchedules      AdjustmentSchedule[] @relation("AdjustmentDebitAccount")
+  creditSchedules     AdjustmentSchedule[] @relation("AdjustmentCreditAccount")
 
   @@unique([entityId, code])
   @@index([entityId, type])
@@ -306,6 +333,7 @@ model Voucher {
   reversesVoucher   Voucher?         @relation("VoucherReversal")
   lines             VoucherLine[]
   ledgerEntries     LedgerEntry[]
+  adjustmentRun     AdjustmentRun?
 
   @@unique([entityId, voucherNumber])
   @@index([entityId, entryDate])
@@ -349,4 +377,49 @@ model LedgerEntry {
 
   @@index([entityId, accountId, entryDate])
   @@index([voucherId])
+}
+
+model AdjustmentSchedule {
+  id                 String              @id @default(cuid())
+  entityId           String
+  name               String
+  adjustmentType     AdjustmentType
+  method             DepreciationMethod?
+  standardReference  String?
+  debitAccountId     String
+  creditAccountId    String
+  totalAmountMinor   BigInt
+  residualValueMinor BigInt              @default(0)
+  usefulLifePeriods  Int
+  annualRateBps      Int?
+  recognizedMinor    BigInt              @default(0)
+  isActive           Boolean             @default(true)
+  createdById        String
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  entity        Entity          @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  debitAccount  Account         @relation("AdjustmentDebitAccount", fields: [debitAccountId], references: [id], onDelete: Restrict)
+  creditAccount Account         @relation("AdjustmentCreditAccount", fields: [creditAccountId], references: [id], onDelete: Restrict)
+  runs          AdjustmentRun[]
+
+  @@index([entityId, adjustmentType])
+}
+
+model AdjustmentRun {
+  id                 String   @id @default(cuid())
+  scheduleId         String
+  accountingPeriodId String
+  voucherId          String   @unique
+  amountMinor        BigInt
+  runDate            DateTime
+  createdById        String
+  createdAt          DateTime @default(now())
+
+  schedule         AdjustmentSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  accountingPeriod AccountingPeriod   @relation(fields: [accountingPeriodId], references: [id])
+  voucher          Voucher            @relation(fields: [voucherId], references: [id], onDelete: Restrict)
+
+  @@unique([scheduleId, accountingPeriodId])
+  @@index([accountingPeriodId])
 }

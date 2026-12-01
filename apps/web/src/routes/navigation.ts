@@ -80,6 +80,14 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         implemented: true,
         description: 'Unadjusted, adjusted, and post-closing trial balances.',
       },
+      {
+        id: 'adjustments',
+        label: 'Accounting Adjustments',
+        path: '/modules/adjustments',
+        phase: 'Phase 6',
+        implemented: true,
+        description: 'Depreciation, amortisation, accruals, prepayments, and ECL schedules.',
+      },
     ],
   },
   {

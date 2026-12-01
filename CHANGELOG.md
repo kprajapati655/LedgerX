@@ -2,6 +2,18 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.4.0] - 2026-12-01 (Milestone 4 — Phase 6)
+
+### Added
+- **Pure Adjustment Engines (`@ledgerx/accounting-core`):**
+  - Added `computeStraightLinePeriodAmount`, `computeWrittenDownValuePeriodAmount`, `computeProRataRecognition`, `computeProvisionDelta`, and `buildAdjustmentVoucherLines` with unit tests.
+- **Database Schema & RBAC (`apps/api`):**
+  - Modeled and migrated `AdjustmentSchedule` and `AdjustmentRun` (`add_phase6_adjustments`) and seeded `adjustment:read`, `adjustment:manage`, `adjustment:post` permissions.
+- **Adjustments API (`apps/api`):**
+  - Implemented `AdjustmentsModule` (`/api/organisations/:organisationId/entities/:entityId/adjustments`) supporting schedule creation, duplicate-period/period-lock guards, and transactional `ADJUSTMENT` voucher + `LedgerEntry` posting.
+- **Adjustments UI (`apps/web`):**
+  - Built `AdjustmentsPage` (`/modules/adjustments`) with schedule creation, method/standard metadata, and one-click period execution.
+
 ## [0.3.0] - 2026-11-29 (Milestone 3 — Phase 3)
 
 ### Added

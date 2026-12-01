@@ -9,6 +9,7 @@
 - [x] **Phase 1: Design System, Application Shell & Empty-State Dashboard** (PART 24 Tasks 6, 7, 8, 10)
 - [x] **Phase 2: Authentication, Organisations & Entities** (Milestone 2 — Validated)
 - [x] **Phase 3: Accounting Core** (Milestone 3 — Validated)
+- [x] **Phase 6: Accounting Adjustments** (Milestone 4 — Validated)
 
 ---
 

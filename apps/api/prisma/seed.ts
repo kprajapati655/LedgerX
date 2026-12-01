@@ -17,6 +17,9 @@ const PERMISSIONS = [
   { code: 'voucher:post', description: 'Post balanced vouchers to the General Ledger' },
   { code: 'voucher:reverse', description: 'Reverse posted vouchers' },
   { code: 'ledger:read', description: 'View General Ledger and Trial Balance' },
+  { code: 'adjustment:read', description: 'View accounting adjustment schedules and runs' },
+  { code: 'adjustment:manage', description: 'Create accounting adjustment schedules' },
+  { code: 'adjustment:post', description: 'Execute period adjustment runs and post adjustment vouchers' },
 ] as const;
 
 const ROLE_DEFINITIONS = [
@@ -47,6 +50,9 @@ const ROLE_DEFINITIONS = [
       'voucher:post',
       'voucher:reverse',
       'ledger:read',
+      'adjustment:read',
+      'adjustment:manage',
+      'adjustment:post',
     ],
   },
   {
@@ -60,6 +66,7 @@ const ROLE_DEFINITIONS = [
       'account:read',
       'voucher:read',
       'ledger:read',
+      'adjustment:read',
     ],
   },
   {
@@ -72,6 +79,7 @@ const ROLE_DEFINITIONS = [
       'account:read',
       'voucher:read',
       'ledger:read',
+      'adjustment:read',
     ],
   },
 ] as const;

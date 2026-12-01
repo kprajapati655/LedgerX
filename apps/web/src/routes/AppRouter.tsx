@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '../components/layout/AppShell';
 import { AdministrationPage } from '../features/administration/AdministrationPage';
+import { AdjustmentsPage } from '../features/adjustments/AdjustmentsPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccountsPage';
@@ -25,6 +26,7 @@ export function AppRoutes() {
         <Route path="/modules/vouchers" element={<VouchersPage />} />
         <Route path="/modules/general-ledger" element={<GeneralLedgerPage />} />
         <Route path="/modules/trial-balance" element={<TrialBalancePage />} />
+        <Route path="/modules/adjustments" element={<AdjustmentsPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

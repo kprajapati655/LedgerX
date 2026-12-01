@@ -39,7 +39,10 @@ export type PermissionCode =
   | 'voucher:create'
   | 'voucher:post'
   | 'voucher:reverse'
-  | 'ledger:read';
+  | 'ledger:read'
+  | 'adjustment:read'
+  | 'adjustment:manage'
+  | 'adjustment:post';
 
 export type AccountingFrameworkCode = 'IFRS' | 'IND_AS' | 'US_GAAP';
 export type FinancialYearStatusCode = 'OPEN' | 'CLOSED';
@@ -227,4 +230,57 @@ export interface TrialBalanceReportResponse {
   totalClosingCreditMinor: number;
   differenceMinor: number;
   isBalanced: boolean;
+}
+
+export type AdjustmentTypeCode =
+  | 'DEPRECIATION'
+  | 'AMORTISATION'
+  | 'ACCRUAL'
+  | 'PREPAYMENT'
+  | 'PROVISION'
+  | 'BAD_DEBTS'
+  | 'ECL'
+  | 'IMPAIRMENT'
+  | 'INVENTORY'
+  | 'DEFERRED_TAX'
+  | 'CURRENT_TAX'
+  | 'FOREIGN_EXCHANGE'
+  | 'LEASE'
+  | 'EMPLOYEE_BENEFITS'
+  | 'FAIR_VALUE';
+
+export type DepreciationMethodCode = 'STRAIGHT_LINE' | 'WRITTEN_DOWN_VALUE';
+
+export interface AdjustmentRunSummary {
+  id: string;
+  scheduleId: string;
+  accountingPeriodId: string;
+  periodLabel: string;
+  voucherId: string;
+  voucherNumber: string;
+  amountMinor: number;
+  runDate: string;
+}
+
+export interface AdjustmentScheduleSummary {
+  id: string;
+  entityId: string;
+  name: string;
+  adjustmentType: AdjustmentTypeCode;
+  method: DepreciationMethodCode | null;
+  standardReference: string | null;
+  debitAccountId: string;
+  debitAccountCode: string;
+  debitAccountName: string;
+  creditAccountId: string;
+  creditAccountCode: string;
+  creditAccountName: string;
+  totalAmountMinor: number;
+  residualValueMinor: number;
+  usefulLifePeriods: number;
+  annualRateBps: number | null;
+  recognizedMinor: number;
+  periodsRun: number;
+  isActive: boolean;
+  runs: AdjustmentRunSummary[];
 }

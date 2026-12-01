@@ -164,6 +164,51 @@ export const reverseVoucherSchema = z.object({
   narration: z.string().trim().min(2).max(500).optional(),
 });
 
+export const adjustmentTypeSchema = z.enum([
+  'DEPRECIATION',
+  'AMORTISATION',
+  'ACCRUAL',
+  'PREPAYMENT',
+  'PROVISION',
+  'BAD_DEBTS',
+  'ECL',
+  'IMPAIRMENT',
+  'INVENTORY',
+  'DEFERRED_TAX',
+  'CURRENT_TAX',
+  'FOREIGN_EXCHANGE',
+  'LEASE',
+  'EMPLOYEE_BENEFITS',
+  'FAIR_VALUE',
+]);
+
+export const depreciationMethodSchema = z.enum([
+  'STRAIGHT_LINE',
+  'WRITTEN_DOWN_VALUE',
+]);
+
+export const createAdjustmentScheduleSchema = z.object({
+  name: z.string().trim().min(2, 'Schedule name is required').max(140),
+  adjustmentType: adjustmentTypeSchema,
+  method: depreciationMethodSchema.nullable().optional(),
+  standardReference: z.string().trim().max(80).nullable().optional(),
+  debitAccountId: z.string().min(1, 'Debit account is required'),
+  creditAccountId: z.string().min(1, 'Credit account is required'),
+  totalAmountMinor: nonNegativeMinorUnitSchema.refine(
+    (v) => v > 0,
+    'Total amount must be greater than zero',
+  ),
+  residualValueMinor: nonNegativeMinorUnitSchema.default(0),
+  usefulLifePeriods: z.number().int().min(1).max(600),
+  annualRateBps: z.number().int().min(1).max(10_000).nullable().optional(),
+});
+
+export const runAdjustmentSchema = z.object({
+  accountingPeriodId: z.string().min(1, 'Accounting period is required'),
+  entryDate: isoDateSchema,
+  overrideAmountMinor: nonNegativeMinorUnitSchema.optional(),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -173,5 +218,9 @@ export type CreateFinancialYearInput = z.infer<typeof createFinancialYearSchema>
 export type CreateAccountInput = z.infer<typeof createAccountSchema>;
 export type CreateVoucherInput = z.infer<typeof createVoucherSchema>;
 export type ReverseVoucherInput = z.infer<typeof reverseVoucherSchema>;
+export type CreateAdjustmentScheduleInput = z.infer<
+  typeof createAdjustmentScheduleSchema
+>;
+export type RunAdjustmentInput = z.infer<typeof runAdjustmentSchema>;
 
 export { z };

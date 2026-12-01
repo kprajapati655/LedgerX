@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AdjustmentsModule } from './modules/adjustments/adjustments.module';
 import { AuthModule } from './modules/authentication/auth.module';
 import { ChartOfAccountsModule } from './modules/chart-of-accounts/chart-of-accounts.module';
 import { DatabaseModule } from './modules/database/database.module';
@@ -25,6 +26,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     VouchersModule,
     LedgerModule,
     TrialBalanceModule,
+    AdjustmentsModule,
   ],
 })
 export class AppModule {}

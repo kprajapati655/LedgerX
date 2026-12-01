@@ -1,13 +1,16 @@
 import type {
   AccountSummary,
+  AdjustmentScheduleSummary,
   LedgerReportResponse,
   TrialBalanceReportResponse,
   VoucherSummary,
 } from '@ledgerx/shared';
 import type {
   CreateAccountInput,
+  CreateAdjustmentScheduleInput,
   CreateVoucherInput,
   ReverseVoucherInput,
+  RunAdjustmentInput,
 } from '@ledgerx/validation';
 import { apiRequest } from './apiClient';
 
@@ -117,6 +120,47 @@ export const accountingService = {
     return apiRequest<TrialBalanceReportResponse>(
       `/organisations/${organisationId}/entities/${entityId}/trial-balance`,
       { organisationId },
+    );
+  },
+
+  listAdjustmentSchedules(
+    organisationId: string,
+    entityId: string,
+  ): Promise<AdjustmentScheduleSummary[]> {
+    return apiRequest<AdjustmentScheduleSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/adjustments`,
+      { organisationId },
+    );
+  },
+
+  createAdjustmentSchedule(
+    organisationId: string,
+    entityId: string,
+    input: CreateAdjustmentScheduleInput,
+  ): Promise<AdjustmentScheduleSummary> {
+    return apiRequest<AdjustmentScheduleSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/adjustments`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  runAdjustmentForPeriod(
+    organisationId: string,
+    entityId: string,
+    scheduleId: string,
+    input: RunAdjustmentInput,
+  ): Promise<AdjustmentScheduleSummary> {
+    return apiRequest<AdjustmentScheduleSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/adjustments/${scheduleId}/run`,
+      {
+        method: 'POST',
+        organisationId,
+        body: JSON.stringify(input),
+      },
     );
   },
 };
