@@ -12,6 +12,7 @@ import type {
   AccountMappingSummary,
   AccountSummary,
   AdjustmentScheduleSummary,
+  ApprovalRequestSummary,
   AuditEngagementSummary,
   AuditLogVerificationSummary,
   BudgetPlanSummary,
@@ -37,6 +38,7 @@ import type {
   PayrollRunSummary,
   ReconciliationRunSummary,
   ResponsibilityCentreSummary,
+  SecurityPostureSummary,
   SourceDocumentSummary,
   TaxRuleSummary,
   TaxTransactionSummary,
@@ -50,6 +52,7 @@ import type {
   CostingRequestInput,
   CreateAccountInput,
   CreateAdjustmentScheduleInput,
+  CreateApprovalInput,
   CreateAuditEngagementInput,
   CreateAuditObservationInput,
   CreateAuditProgrammeItemInput,
@@ -76,6 +79,7 @@ import type {
   CreateTreasuryAccountInput,
   CreateVoucherInput,
   CreateWarehouseInput,
+  DecideApprovalInput,
   ForecastRequestInput,
   PostSourceDocumentInput,
   RespondAuditObservationInput,
@@ -1202,6 +1206,43 @@ export const accountingService = {
     return apiRequest(
       `/organisations/${organisationId}/consolidation/groups/${groupId}/report`,
       { organisationId },
+    );
+  },
+
+  getSecurityPosture(): Promise<SecurityPostureSummary> {
+    return apiRequest<SecurityPostureSummary>('/health/security-posture');
+  },
+
+  listApprovals(
+    organisationId: string,
+    entityId: string,
+  ): Promise<ApprovalRequestSummary[]> {
+    return apiRequest<ApprovalRequestSummary[]>(
+      `/organisations/${organisationId}/entities/${entityId}/approvals`,
+      { organisationId },
+    );
+  },
+
+  createApproval(
+    organisationId: string,
+    entityId: string,
+    input: CreateApprovalInput,
+  ): Promise<ApprovalRequestSummary> {
+    return apiRequest<ApprovalRequestSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/approvals`,
+      { method: 'POST', organisationId, body: JSON.stringify(input) },
+    );
+  },
+
+  decideApproval(
+    organisationId: string,
+    entityId: string,
+    approvalId: string,
+    input: DecideApprovalInput,
+  ): Promise<ApprovalRequestSummary> {
+    return apiRequest<ApprovalRequestSummary>(
+      `/organisations/${organisationId}/entities/${entityId}/approvals/${approvalId}/decide`,
+      { method: 'PATCH', organisationId, body: JSON.stringify(input) },
     );
   },
 };

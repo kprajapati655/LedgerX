@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Building2, Calendar, Lock, Unlock } from 'lucide-react';
 import { Badge, Button, EmptyState, PageHeader, Panel } from '@ledgerx/ui';
 import type { AccountingFrameworkCode } from '@ledgerx/shared';
 import { useAuth } from '../../hooks/useAuth';
 import { useTenantContext } from '../../hooks/useTenantContext';
+import { accountingService } from '../../services/accountingService';
 import { ApiError } from '../../services/apiClient';
 import { organisationService } from '../../services/organisationService';
 
@@ -33,8 +34,57 @@ export function AdministrationPage() {
   const [fyLabel, setFyLabel] = useState('FY 2026-27');
   const [fyStart, setFyStart] = useState('2026-04-01');
   const [fyEnd, setFyEnd] = useState('2027-03-31');
+  const [approvalType, setApprovalType] = useState<
+    'VOUCHER_POST' | 'PERIOD_CLOSE' | 'REPORT_RELEASE' | 'TAX_FILING'
+  >('PERIOD_CLOSE');
+  const [approvalRef, setApprovalRef] = useState('FY26-P12');
+  const [approvalSummary, setApprovalSummary] = useState(
+    'Approve period lock and financial statement release',
+  );
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorText, setErrorText] = useState<string | null>(null);
+
+  const securityQuery = useQuery({
+    queryKey: ['security-posture'],
+    queryFn: () => accountingService.getSecurityPosture(),
+    enabled: isAuthenticated,
+  });
+
+  const approvalsQuery = useQuery({
+    queryKey: ['entity-approvals', activeOrganisation?.id, activeEntity?.id],
+    queryFn: () =>
+      accountingService.listApprovals(activeOrganisation!.id, activeEntity!.id),
+    enabled: Boolean(isAuthenticated && activeOrganisation && activeEntity),
+  });
+
+  const createApprovalMutation = useMutation({
+    mutationFn: () =>
+      accountingService.createApproval(
+        activeOrganisation!.id,
+        activeEntity!.id,
+        {
+          approvalType,
+          referenceCode: approvalRef,
+          summary: approvalSummary,
+        },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['entity-approvals'] });
+    },
+  });
+
+  const decideApprovalMutation = useMutation({
+    mutationFn: (params: { id: string; status: 'APPROVED' | 'REJECTED' }) =>
+      accountingService.decideApproval(
+        activeOrganisation!.id,
+        activeEntity!.id,
+        params.id,
+        { status: params.status, decisionRemarks: `Marked ${params.status}` },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['entity-approvals'] });
+    },
+  });
 
   const createOrgMutation = useMutation({
     mutationFn: () =>
@@ -575,6 +625,144 @@ export function AdministrationPage() {
           </div>
         )}
       </Panel>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Panel
+          title="Governance Approvals"
+          description="Maker-checker approvals for voucher posting, period close, report release, and tax filings"
+        >
+          {!activeOrganisation || !activeEntity ? (
+            <EmptyState
+              title="Select an entity first"
+              description="Choose an active legal entity to manage governance approvals."
+            />
+          ) : (
+            <div className="space-y-3 text-xs">
+              <div className="grid grid-cols-2 gap-2">
+                <select
+                  value={approvalType}
+                  onChange={(e) =>
+                    setApprovalType(e.target.value as typeof approvalType)
+                  }
+                  className="rounded border border-slate-300 px-2.5 py-1.5"
+                >
+                  <option value="PERIOD_CLOSE">Period Close</option>
+                  <option value="REPORT_RELEASE">Report Release</option>
+                  <option value="VOUCHER_POST">Voucher Post</option>
+                  <option value="TAX_FILING">Tax Filing</option>
+                </select>
+                <input
+                  value={approvalRef}
+                  onChange={(e) => setApprovalRef(e.target.value)}
+                  placeholder="Reference"
+                  className="rounded border border-slate-300 px-2.5 py-1.5"
+                />
+              </div>
+              <div className="flex gap-2">
+                <input
+                  value={approvalSummary}
+                  onChange={(e) => setApprovalSummary(e.target.value)}
+                  className="flex-1 rounded border border-slate-300 px-2.5 py-1.5"
+                />
+                <Button
+                  size="sm"
+                  onClick={() => createApprovalMutation.mutate()}
+                  disabled={createApprovalMutation.isPending}
+                >
+                  Request
+                </Button>
+              </div>
+              <div className="space-y-2 pt-2">
+                {(approvalsQuery.data ?? []).map((apr) => (
+                  <div
+                    key={apr.id}
+                    className="flex items-center justify-between rounded border border-slate-200 p-2.5"
+                  >
+                    <div>
+                      <div className="font-medium text-slate-900">
+                        [{apr.approvalType}] {apr.referenceCode}
+                      </div>
+                      <div className="text-slate-500">{apr.summary}</div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge
+                        tone={
+                          apr.status === 'APPROVED'
+                            ? 'success'
+                            : apr.status === 'REJECTED'
+                              ? 'warning'
+                              : 'neutral'
+                        }
+                      >
+                        {apr.status}
+                      </Badge>
+                      {apr.status === 'PENDING' ? (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() =>
+                            decideApprovalMutation.mutate({
+                              id: apr.id,
+                              status: 'APPROVED',
+                            })
+                          }
+                        >
+                          Approve
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </Panel>
+
+        <Panel
+          title="Production Security Posture"
+          description="Live verification of database readiness, encryption, HTTP hardening, rate limiting, and audit chain"
+        >
+          {securityQuery.data ? (
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="rounded border border-slate-200 p-2.5">
+                <div className="text-slate-500">Database Connectivity</div>
+                <div className="font-semibold text-slate-900">
+                  {securityQuery.data.databaseConnected ? 'READY' : 'DEGRADED'}
+                </div>
+              </div>
+              <div className="rounded border border-slate-200 p-2.5">
+                <div className="text-slate-500">AES-256-GCM Key</div>
+                <div className="font-semibold text-slate-900">
+                  {securityQuery.data.encryptionConfigured
+                    ? 'CONFIGURED'
+                    : 'DEV DEFAULT'}
+                </div>
+              </div>
+              <div className="rounded border border-slate-200 p-2.5">
+                <div className="text-slate-500">Security Headers & Rate Limit</div>
+                <div className="font-semibold text-slate-900">
+                  {securityQuery.data.securityHeadersEnabled &&
+                  securityQuery.data.rateLimitingEnabled
+                    ? 'ACTIVE'
+                    : 'INACTIVE'}
+                </div>
+              </div>
+              <div className="rounded border border-slate-200 p-2.5">
+                <div className="text-slate-500">Tamper-Evident Audit Chain</div>
+                <div className="font-semibold text-slate-900">
+                  {securityQuery.data.tamperEvidentAuditChain
+                    ? 'ENABLED'
+                    : 'DISABLED'}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="text-xs text-slate-600">
+              Checking live security posture...
+            </p>
+          )}
+        </Panel>
+      </div>
     </div>
   );
 }

@@ -3,9 +3,14 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { rateLimiterMiddleware } from './modules/common/security/rate-limiter.middleware';
+import { securityHeadersMiddleware } from './modules/common/security/security-headers.middleware';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
+  app.use(securityHeadersMiddleware);
+  app.use(rateLimiterMiddleware);
 
   app.setGlobalPrefix('api');
   app.enableCors({

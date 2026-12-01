@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [1.0.0] - 2026-12-01 (Milestone 17 — Phase 19: Production Security & Deployment)
+
+### Added
+- **Security Hardening & Encryption (`apps/api`):**
+  - Implemented AES-256-GCM authenticated encryption utility (`encryption.util.ts`), HTTP security headers (`security-headers.middleware.ts`), API rate limiter (`rate-limiter.middleware.ts`), graceful shutdown hooks, and `/api/health/readiness` + `/api/health/security-posture` endpoints.
+- **Governance Approvals (`apps/api` & `apps/web`):**
+  - Added `ApprovalRequest` (`add_phase19_approvals_security`), `ApprovalsModule` (`/approvals`), and Governance Approvals + Production Security Posture panels in `AdministrationPage`.
+- **Production Deployment, Backups & Recovery (`infrastructure/` & `scripts/`):**
+  - Added multi-stage `Dockerfile.api`, `Dockerfile.web`, `nginx.web.conf`, `docker-compose.prod.yml`, `.env.production.example`, `backup-db.ps1`, `backup-db.sh`, `restore-db.sh`, and `DEPLOYMENT_AND_RECOVERY.md`.
+
 ## [0.16.0] - 2026-12-01 (Milestone 16 — Phase 18)
 
 ### Added

@@ -654,3 +654,26 @@ export interface IntercompanyTxSummary {
   eliminated: boolean;
   description: string;
 }
+
+export interface ApprovalRequestSummary {
+  id: string;
+  entityId: string;
+  approvalType: 'VOUCHER_POST' | 'PERIOD_CLOSE' | 'REPORT_RELEASE' | 'TAX_FILING';
+  referenceCode: string;
+  summary: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  requestedById: string;
+  decidedById: string | null;
+  decisionRemarks: string;
+  createdAt: string;
+}
+
+export interface SecurityPostureSummary {
+  status: 'READY' | 'DEGRADED';
+  databaseConnected: boolean;
+  encryptionConfigured: boolean;
+  securityHeadersEnabled: boolean;
+  rateLimitingEnabled: boolean;
+  tamperEvidentAuditChain: boolean;
+  timestamp: string;
+}

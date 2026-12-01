@@ -314,6 +314,7 @@ model Entity {
   payrollRuns         PayrollRun[]
   responsibilityCentres ResponsibilityCentre[]
   consolidationMembers ConsolidationMember[]
+  approvalRequests     ApprovalRequest[]
 
   @@unique([organisationId, code])
   @@index([organisationId])
@@ -1306,4 +1307,22 @@ model IntercompanyTransaction {
   group ConsolidationGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
   @@index([groupId])
+}
+
+model ApprovalRequest {
+  id              String   @id @default(cuid())
+  entityId        String
+  approvalType    String   // VOUCHER_POST | PERIOD_CLOSE | REPORT_RELEASE | TAX_FILING
+  referenceCode   String
+  summary         String
+  status          String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  requestedById   String
+  decidedById     String?
+  decisionRemarks String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@index([entityId, status])
 }

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AdjustmentsModule } from './modules/adjustments/adjustments.module';
 import { AnalysisModule } from './modules/analysis/analysis.module';
+import { ApprovalsModule } from './modules/approvals/approvals.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/authentication/auth.module';
 import { BusinessModule } from './modules/business/business.module';
@@ -51,6 +52,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     BusinessModule,
     LearningModule,
     ConsolidationModule,
+    ApprovalsModule,
   ],
 })
 export class AppModule {}

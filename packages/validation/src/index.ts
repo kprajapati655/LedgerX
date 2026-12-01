@@ -679,6 +679,22 @@ export const createIntercompanySchema = z.object({
   description: z.string().trim().min(2).max(240),
 });
 
+export const createApprovalSchema = z.object({
+  approvalType: z.enum([
+    'VOUCHER_POST',
+    'PERIOD_CLOSE',
+    'REPORT_RELEASE',
+    'TAX_FILING',
+  ]),
+  referenceCode: z.string().trim().min(2).max(64),
+  summary: z.string().trim().min(4).max(500),
+});
+
+export const decideApprovalSchema = z.object({
+  status: z.enum(['APPROVED', 'REJECTED']),
+  decisionRemarks: z.string().trim().max(500).default(''),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -784,5 +800,7 @@ export type AddConsolidationMemberInput = z.infer<
   typeof addConsolidationMemberSchema
 >;
 export type CreateIntercompanyInput = z.infer<typeof createIntercompanySchema>;
+export type CreateApprovalInput = z.infer<typeof createApprovalSchema>;
+export type DecideApprovalInput = z.infer<typeof decideApprovalSchema>;
 
 export { z };
