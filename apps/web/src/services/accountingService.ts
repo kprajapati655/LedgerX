@@ -20,11 +20,15 @@ import type {
   CaroClauseAssessmentSummary,
   DisclosureNoteSummary,
   EntityComplianceProfileSummary,
+  ExamAttemptSummary,
   FixedAssetSummary,
   GstReconciliationEntrySummary,
   Ifrs18ConfigSummary,
   IncomeTaxComputationSummary,
   InventoryItemSummary,
+  LearningCourseSummary,
+  LearningProgressSummary,
+  LearningQuestionSummary,
   LedgerReportResponse,
   PayrollRunSummary,
   ReconciliationRunSummary,
@@ -70,6 +74,7 @@ import type {
   ReverseVoucherInput,
   RunAdjustmentInput,
   SettleBusinessOrderInput,
+  SubmitExamAttemptInput,
   UpdateAuditProgrammeItemInput,
   UpsertAccountMappingInput,
   UpsertCaroClauseInput,
@@ -77,6 +82,7 @@ import type {
   UpsertDisclosureNoteInput,
   UpsertIfrs18ClassificationInput,
   UpsertIfrs18ConfigInput,
+  UpsertLearningProgressInput,
   VerifyExtractionInput,
 } from '@ledgerx/validation';
 import { apiRequest } from './apiClient';
@@ -1049,5 +1055,49 @@ export const accountingService = {
       `/organisations/${organisationId}/entities/${entityId}/business/centres`,
       { method: 'POST', organisationId, body: JSON.stringify(input) },
     );
+  },
+
+  listLearningCourses(track?: string): Promise<LearningCourseSummary[]> {
+    const query = track ? `?track=${encodeURIComponent(track)}` : '';
+    return apiRequest<LearningCourseSummary[]>(`/learning/courses${query}`);
+  },
+
+  listLearningQuestions(track?: string): Promise<LearningQuestionSummary[]> {
+    const query = track ? `?track=${encodeURIComponent(track)}` : '';
+    return apiRequest<LearningQuestionSummary[]>(`/learning/questions${query}`);
+  },
+
+  listLearningProgress(): Promise<LearningProgressSummary[]> {
+    return apiRequest<LearningProgressSummary[]>('/learning/progress');
+  },
+
+  upsertLearningProgress(
+    input: UpsertLearningProgressInput,
+  ): Promise<LearningProgressSummary> {
+    return apiRequest<LearningProgressSummary>('/learning/progress', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    });
+  },
+
+  listExamAttempts(): Promise<ExamAttemptSummary[]> {
+    return apiRequest<ExamAttemptSummary[]>('/learning/attempts');
+  },
+
+  submitExamAttempt(input: SubmitExamAttemptInput): Promise<{
+    attempt: ExamAttemptSummary;
+    results: Array<{
+      questionKey: string;
+      topicTag: string;
+      isCorrect: boolean;
+      submittedAnswer: string;
+      correctAnswer: string;
+      explanation: string;
+    }>;
+  }> {
+    return apiRequest('/learning/attempts', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    });
   },
 };

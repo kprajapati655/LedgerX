@@ -1177,3 +1177,65 @@ model ResponsibilityCentre {
 
   @@unique([entityId, code])
 }
+
+model LearningCourse {
+  id                 String   @id @default(cuid())
+  courseCode         String   @unique
+  track              String
+  title              String
+  description        String
+  licenseAttribution String
+  subjectsJson       Json
+  createdAt          DateTime @default(now())
+
+  questions LearningQuestion[]
+
+  @@index([track])
+}
+
+model LearningQuestion {
+  id                   String   @id @default(cuid())
+  questionKey          String   @unique
+  courseCode           String
+  track                String
+  questionType         String   // MCQ | NUMERICAL | CASE_STUDY
+  topicTag             String
+  prompt               String
+  optionsJson          Json?
+  correctAnswer        String
+  numericTolerance     Float?
+  explanation          String
+  linkedSimulationPath String
+  createdAt            DateTime @default(now())
+
+  course LearningCourse @relation(fields: [courseCode], references: [courseCode], onDelete: Cascade)
+
+  @@index([track, courseCode])
+}
+
+model LearningProgress {
+  id            String   @id @default(cuid())
+  userId        String
+  courseCode    String
+  lessonKey     String
+  completed     Boolean  @default(false)
+  personalNotes String   @default("")
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, lessonKey])
+  @@index([userId, courseCode])
+}
+
+model ExamAttempt {
+  id            String   @id @default(cuid())
+  userId        String
+  courseCode    String
+  mode          String   // PRACTICE | MOCK_TEST | REVISION
+  score         Int
+  maxScore      Int
+  percentage    Float
+  weakAreasJson Json
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

@@ -2,6 +2,16 @@
 
 All notable changes to LedgerX will be documented in this file.
 
+## [0.15.0] - 2026-12-01 (Milestone 15 — Phase 17)
+
+### Added
+- **Pure Commerce Learning Academy Engine (`@ledgerx/accounting-core`):**
+  - Implemented `STARTER_ACADEMY_COURSES`, `STARTER_ACADEMY_QUESTIONS`, and `evaluateAcademySubmission` across all 8 tracks (`CA`, `ACCA`, `CMA_INDIA`, `US_CMA`, `CPA`, `B_COM`, `M_COM`, `PROFESSIONAL_FINANCE`), with original LedgerX CC-BY-4.0 curriculum attribution and simulation deep-links.
+- **Database Schema & API (`apps/api`):**
+  - Added `LearningCourse`, `LearningQuestion`, `LearningProgress`, and `ExamAttempt` (`add_phase17_learning_academy`) and implemented `LearningModule` (`/learning/*`).
+- **Commerce Learning Academy UI (`apps/web`):**
+  - Built `LearningAcademyPage` (`/modules/learning`) with Courses/Lessons/Simulations, Practice/Numerical/Mock Tests, and Progress/Revision/Performance tabs.
+
 ## [0.14.0] - 2026-12-01 (Milestone 14 — Phase 16)
 
 ### Added

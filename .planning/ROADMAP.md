@@ -20,6 +20,7 @@
 - [x] **Phase 14: Compliance and Taxation** (Milestone 12 — Validated)
 - [x] **Phase 15: Financial and Management Analysis** (Milestone 13 — Validated)
 - [x] **Phase 16: Business Management** (Milestone 14 — Validated)
+- [x] **Phase 17: Commerce Learning Academy** (Milestone 15 — Validated)
 
 ---
 

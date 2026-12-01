@@ -11,6 +11,7 @@ import { ChartOfAccountsPage } from '../features/chart-of-accounts/ChartOfAccoun
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { FinancialStatementStudioPage } from '../features/financial-statements/FinancialStatementStudioPage';
 import { Ifrs18Page } from '../features/ifrs18/Ifrs18Page';
+import { LearningAcademyPage } from '../features/learning/LearningAcademyPage';
 import { GeneralLedgerPage } from '../features/ledger/GeneralLedgerPage';
 import { ReconciliationPage } from '../features/reconciliation/ReconciliationPage';
 import { ScheduleIIIPage } from '../features/schedule-iii/ScheduleIIIPage';
@@ -50,6 +51,7 @@ export function AppRoutes() {
         <Route path="/modules/taxation" element={<TaxationPage />} />
         <Route path="/modules/analysis" element={<FinancialAnalysisPage />} />
         <Route path="/modules/business" element={<BusinessManagementPage />} />
+        <Route path="/modules/learning" element={<LearningAcademyPage />} />
         <Route path="/modules/:moduleSlug" element={<ModulePlaceholderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

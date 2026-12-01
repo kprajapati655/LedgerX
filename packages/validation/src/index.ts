@@ -623,6 +623,26 @@ export const createResponsibilityCentreSchema = z.object({
   actualMinor: nonNegativeMinorUnitSchema.default(0),
 });
 
+export const upsertLearningProgressSchema = z.object({
+  courseCode: z.string().trim().min(2).max(64),
+  lessonKey: z.string().trim().min(2).max(64),
+  completed: z.boolean(),
+  personalNotes: z.string().trim().max(4000).default(''),
+});
+
+export const submitExamAttemptSchema = z.object({
+  courseCode: z.string().trim().min(2).max(64).default('ALL'),
+  mode: z.enum(['PRACTICE', 'MOCK_TEST', 'REVISION']).default('MOCK_TEST'),
+  answers: z
+    .array(
+      z.object({
+        questionKey: z.string().min(1),
+        answer: z.string().max(200),
+      }),
+    )
+    .min(1),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateOrganisationInput = z.infer<typeof createOrganisationSchema>;
@@ -716,5 +736,9 @@ export type CreatePayrollRunInput = z.infer<typeof createPayrollRunSchema>;
 export type CreateResponsibilityCentreInput = z.infer<
   typeof createResponsibilityCentreSchema
 >;
+export type UpsertLearningProgressInput = z.infer<
+  typeof upsertLearningProgressSchema
+>;
+export type SubmitExamAttemptInput = z.infer<typeof submitExamAttemptSchema>;
 
 export { z };

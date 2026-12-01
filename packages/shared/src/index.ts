@@ -579,3 +579,46 @@ export interface ResponsibilityCentreSummary {
   budgetMinor: number;
   actualMinor: number;
 }
+
+export interface LearningCourseSummary {
+  id: string;
+  courseCode: string;
+  track: string;
+  title: string;
+  description: string;
+  licenseAttribution: string;
+  subjectsJson: unknown;
+}
+
+export interface LearningQuestionSummary {
+  id: string;
+  questionKey: string;
+  courseCode: string;
+  track: string;
+  questionType: 'MCQ' | 'NUMERICAL' | 'CASE_STUDY';
+  topicTag: string;
+  prompt: string;
+  options: string[];
+  explanation: string;
+  linkedSimulationPath: string;
+}
+
+export interface LearningProgressSummary {
+  id: string;
+  lessonKey: string;
+  courseCode: string;
+  completed: boolean;
+  personalNotes: string;
+  updatedAt: string;
+}
+
+export interface ExamAttemptSummary {
+  id: string;
+  courseCode: string;
+  mode: 'PRACTICE' | 'MOCK_TEST' | 'REVISION';
+  score: number;
+  maxScore: number;
+  percentage: number;
+  weakAreas: string[];
+  createdAt: string;
+}

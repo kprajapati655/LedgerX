@@ -192,7 +192,7 @@ export const NAVIGATION_GROUPS: readonly NavGroup[] = [
         label: 'Commerce Academy',
         path: '/modules/learning',
         phase: 'Phase 17',
-        implemented: false,
+        implemented: true,
         description: 'CA, ACCA, CMA, and CPA structured learning tracks.',
       },
     ],

@@ -35,4 +35,5 @@ Status values follow `MASTER_SPEC.md` PART 22:
 - **Phase 14 (Compliance & Taxation — Versioned Tax Rules, GST/CGST/SGST/IGST/ITC, GST Reconciliation, TDS/TCS, Current & Deferred Tax):** `Validated`
 - **Phase 15 (Financial & Management Analysis — Ratios, Profitability, Liquidity, Solvency, EBITDA/EPS/ROE/ROA/ROCE, Budgeting, Forecasting, Costing/CVP, NPV/IRR):** `Validated`
 - **Phase 16 (Business Management — Customers/Vendors, Sales/Purchases/Orders/Billing, Inventory/Warehouses/Valuation, Cash/Bank, Fixed Assets, Payroll, Cost/Profit Centres):** `Validated`
-- **Phase 17–19:** `Not Started`
+- **Phase 17 (Commerce Learning Academy — CA/ACCA/CMA/CPA/B.Com/M.Com/Pro Finance, MCQs, Numericals, Mock Tests, Simulations):** `Validated`
+- **Phase 18–19:** `Not Started`

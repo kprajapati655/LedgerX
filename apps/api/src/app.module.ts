@@ -11,6 +11,7 @@ import { EntitiesModule } from './modules/entities/entities.module';
 import { FinancialStatementsModule } from './modules/financial-statements/financial-statements.module';
 import { HealthModule } from './modules/health/health.module';
 import { Ifrs18Module } from './modules/ifrs18/ifrs18.module';
+import { LearningModule } from './modules/learning/learning.module';
 import { LedgerModule } from './modules/ledger/ledger.module';
 import { OrganisationsModule } from './modules/organisations/organisations.module';
 import { ReconciliationModule } from './modules/reconciliation/reconciliation.module';
@@ -47,6 +48,7 @@ import { VouchersModule } from './modules/vouchers/vouchers.module';
     TaxationModule,
     AnalysisModule,
     BusinessModule,
+    LearningModule,
   ],
 })
 export class AppModule {}
